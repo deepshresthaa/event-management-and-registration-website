@@ -9,17 +9,17 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/components/navbar.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='general/css/base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='general/css/components/navbar.css') }}">
 </head>
 <body>
 
-    {% include 'components/navbar.html' %}
+    {% set active_page = 'recommended' %}
+    {% include 'general/components/navbar.html' %}
 
     <main>
         <!-- hero, events, footer components will be included here later -->
     </main>
 
-    <script src="{{ url_for('static', filename='js/components/navbar.js') }}"></script>
 </body>
 </html>
