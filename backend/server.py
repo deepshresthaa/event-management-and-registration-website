@@ -1,21 +1,55 @@
-from flask import Flask, render_template, request, session, redirect, flash
+from flask import Flask, render_template, url_for, request, session, redirect, flash
+from authlib.integrations.flask_client import OAuth
+import os
+from dotenv import load_dotenv
+
 
 app = Flask(
     __name__,
     template_folder="../frontend/templates",
     static_folder="../frontend/static",
 )
-app.secret_key = "dev-only-key"   # needed for session and flash
+load_dotenv()
 
+app.secret_key = os.getenv("FLASK_SECRET_KEY")
+
+oauth = OAuth(app)
+oauth.register(
+    name="google",
+    client_id=os.getenv("GOOGLE_CLIENT_ID"),
+    client_secret=os.getenv("GOOGLE_CLIENT_SECRET"),
+    server_metadata_url="https://accounts.google.com/.well-known/openid-configuration",
+    client_kwargs={
+        "scope": "openid email profile"
+    }
+)
 
 # ---------- Real route ----------
 @app.route("/")
 def home():
     return render_template("general/home.html")
 
+@app.route("/login/google/callback")
+def google_callback():
+    token = oauth.google.authorize_access_token()
 
-# ---------- TEMPORARY STUBS (frontend testing only) ----------
-# ===== TEMPORARY FRONTEND STUBS: backend, replace each with the real logic =====
+    user = token["userinfo"]
+
+    return "Login successful"
+
+
+@app.route("/login/google")
+def google_login():
+
+    redirect_uri = url_for(
+        "google_callback",
+        _external=True
+    )
+
+    return oauth.google.authorize_redirect(
+        redirect_uri
+    )
+
 
 # TODO(backend): real signup, see the notes at the top of signin.html
 @app.route("/signin", methods=["GET", "POST"])
@@ -46,20 +80,8 @@ def resend_code():
     flash("A new code has been sent.", "success")
     return redirect("/verify")
 
-# TODO(backend): implement the Google OAuth flow and callback
-@app.route("/auth/google")
-def google_login():
-    flash("Google sign-in is not connected yet.", "error")
-    return redirect("/signin")
 
 # TODO(backend): add real /profile, /recommended, /upcoming routes
-# ===== END TEMPORARY STUBS =====
-
-@app.route("/fake-logout")
-def fake_logout():
-    session.clear()
-    return redirect("/")
-# --------------------------------------------------------------
 
 
 if __name__ == "__main__":
