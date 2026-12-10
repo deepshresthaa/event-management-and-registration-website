@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify your email | EventHub</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='general/css/base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='general/css/components/navbar.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='general/css/auth.css') }}">
+</head>
+<body>
+
+    {% set active_page = 'signin' %}
+    {% include 'general/components/navbar.html' %}
+
+    <main class="auth">
+        <section class="auth__card">
+
+            <header class="auth__header">
+                <h1 class="auth__title">Check your email</h1>
+                <p class="auth__subtitle">
+                    We sent a 6-digit code to
+                    <strong>{{ session.get('pending_email', 'your email') }}</strong>.
+                </p>
+            </header>
+
+            {% include 'general/components/flash.html' %}
+
+
+            {# BACKEND TODO: POST /verify
+   Receives: code (the 6 digits, joined into one string)
+   Tasks:
+     1. Compare with the stored code, check it has not expired, limit attempts.
+     2. If correct: activate the user, set session["user"] = username,
+        clear session["pending_email"], redirect to "/".
+     3. If wrong: flash("Invalid or expired code", "error"), redirect to /verify.
+   POST /resend-code: generate and email a new code, then redirect to /verify. #}
+   
+            <form id="verifyForm" method="POST" action="/verify">
+                <div class="code-row">
+                    <input class="code-box" type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit 1">
+                    <input class="code-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 2">
+                    <input class="code-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 3">
+                    <input class="code-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 4">
+                    <input class="code-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 5">
+                    <input class="code-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 6">
+                </div>
+
+                <!-- The 6 boxes are joined into this one field, which is what the backend receives -->
+                <input type="hidden" name="code" id="code">
+
+                <div class="form-error" id="formError" role="alert"></div>
+
+                <button type="submit" class="auth-btn auth-btn--primary">Verify and continue</button>
+            </form>
+
+            <div class="auth__footer">
+                <form method="POST" action="/resend-code" class="inline-form">
+                    Didn't get it?
+                    <button type="submit" class="link-btn">Resend code</button>
+                </form>
+                <a href="/signin" class="auth__back">Use a different email</a>
+            </div>
+
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='general/js/verify.js') }}"></script>
+</body>
+</html>
