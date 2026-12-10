@@ -3,9 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>EventHub | Discover Events</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/components/navbar.css') }}">
 </head>
 <body>
-    Home
+
+    {% include 'components/navbar.html' %}
+
+    <main>
+        <!-- hero, events, footer components will be included here later -->
+    </main>
+
+    <script src="{{ url_for('static', filename='js/components/navbar.js') }}"></script>
 </body>
 </html>
