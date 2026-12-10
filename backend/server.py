@@ -1,11 +1,8 @@
-import json
 import os
-from datetime import date, datetime
-from pathlib import Path
 
 from authlib.integrations.flask_client import OAuth
 from dotenv import load_dotenv
-from flask import Flask, flash, redirect, render_template, request, session, url_for
+from flask import Flask, flash, jsonify, redirect, render_template, request, session, url_for
 
 import db
 
@@ -30,9 +27,6 @@ oauth.register(
     server_metadata_url="https://accounts.google.com/.well-known/openid-configuration",
     client_kwargs={"scope": "openid email profile"},
 )
-
-EVENTS_JSON = Path(__file__).resolve().parent.parent / "data" / "all_events.json"
-
 
 # ---------- helpers ----------
 
@@ -62,63 +56,16 @@ def inject_user():
     return {"current_user": current_user()}
 
 
-def load_events():
-    with EVENTS_JSON.open(encoding="utf-8") as event_file:
-        rows = json.load(event_file)
-
-    events = []
-    for row in rows:
-        event_date_range = row.get("event_date") or {}
-        start_date = event_date_range.get("start", "")
-        end_date = event_date_range.get("end", "")
-        try:
-            event_date = datetime.fromisoformat(start_date).date()
-        except (TypeError, ValueError):
-            event_date = None
-        try:
-            event_end_date = datetime.fromisoformat(end_date).date()
-        except (TypeError, ValueError):
-            event_end_date = None
-
-        mode = (row.get("presence") or "").strip().lower()
-        event_types = ["online", "offline"] if mode == "hybrid" else [mode] if mode else []
-
-        if event_date and event_end_date and event_end_date != event_date:
-            date_label = f"{event_date.strftime('%b %d')} - {event_end_date.strftime('%b %d, %Y')}"
-        elif event_date:
-            date_label = event_date.strftime("%b %d, %Y")
-        else:
-            date_label = "Date not specified"
-
-        # Categories come from the JSON "type" list, e.g. ["workshops", "meetups"]
-        raw_categories = row.get("type") or []
-        if isinstance(raw_categories, str):
-            raw_categories = [raw_categories]
-        categories = [str(c).strip().lower() for c in raw_categories]
-
-        # Status comes from the JSON; if it is missing, work it out from the start date
-        status = (row.get("status") or "").strip().lower()
-        if not status:
-            status = "upcoming" if event_date and event_date >= date.today() else "past"
-
-        events.append({
-            "title": row.get("title") or "Untitled event",
-            "location": row.get("location") or "Location not specified",
-            "event_date": event_date.isoformat() if event_date else "",
-            "date_label": date_label,
-            "registration_ends": row.get("registration_ends") or "",
-            "organizer": row.get("organizer") or "",
-            "cost": row.get("cost") or "Not specified",
-            "type": event_types,
-            "tags": row.get("tags") or [],
-            "description": row.get("description") or "",
-            "registration_url": row.get("url_to_the_registration") or row.get("event_url") or "",
-            "image_url": row.get("image_url") or "",
-            "status": status,
-            "categories": categories,
-        })
-
-    return events
+def event_page_args(status=None):
+    status = status or request.args.get("status")
+    query = request.args.get("q", "")
+    mode = request.args.get("mode")
+    category = request.args.get("category")
+    offset = max(0, request.args.get("offset", default=0, type=int))
+    events, total = db.list_events(
+        limit=6, offset=offset, status=status, query=query, mode=mode, category=category
+    )
+    return events, total, offset
 
 
 # ---------- pages ----------
@@ -155,22 +102,33 @@ def profile():
 
 @app.route("/events")
 def events():
+    event_rows, total, _ = event_page_args()
     return render_template(
         "general/events.html",
-        events=load_events(),
-        today=date.today().isoformat(),
+        events=event_rows,
+        total_events=total,
     )
 
 
 @app.route("/upcoming")
 def upcoming():
-    upcoming_events = [e for e in load_events() if e["status"] == "upcoming"]
-    upcoming_events.sort(key=lambda e: e["event_date"] or "9999-12-31")  # soonest first
+    upcoming_events, total, _ = event_page_args(status="upcoming")
     return render_template(
         "general/upcoming.html",
         events=upcoming_events,
-        today=date.today().isoformat(),
+        total_events=total,
     )
+
+
+@app.route("/api/events")
+def events_api():
+    events, total, offset = event_page_args()
+    return jsonify({
+        "html": render_template("general/components/event_cards.html", events=events),
+        "total": total,
+        "next_offset": offset + len(events),
+        "has_more": offset + len(events) < total,
+    })
 
 
 # ---------- Google login ----------

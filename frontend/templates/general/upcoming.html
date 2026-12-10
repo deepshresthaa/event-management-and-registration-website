@@ -20,7 +20,7 @@
     {% set months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'] %}
     {% set next_event = events[0] if events else none %}
 
-    <main class="events-page">
+    <main class="events-page" data-total-events="{{ total_events }}" data-feed-status="upcoming">
 
         <!-- Hero: different from the Events page -->
         <section class="events-hero events-hero--upcoming" aria-labelledby="events-title">
@@ -70,7 +70,7 @@
                 <button type="button" class="category-btn" data-category="community" aria-pressed="false">Community</button>
             </div>
 
-            <p class="results-summary" id="results-summary" aria-live="polite">Showing {{ events|length }} upcoming events</p>
+            <p class="results-summary" id="results-summary" aria-live="polite">Showing {{ events|length }} of {{ total_events }} upcoming events</p>
 
             {% if events %}
             <div class="events-grid" id="events-grid">
@@ -133,6 +133,9 @@
             </div>
             {% endif %}
 
+            <div id="event-load-sentinel" aria-hidden="true"></div>
+            <p id="event-load-status" class="results-summary" aria-live="polite" hidden>Loading more events…</p>
+
             <div class="events-empty events-empty--filtered" id="no-results" hidden>
                 <span class="events-empty__icon" aria-hidden="true">⌕</span>
                 <h3>No matching events</h3>
@@ -141,6 +144,6 @@
         </section>
     </main>
 
-    <script src="{{ url_for('static', filename='general/js/upcoming.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='general/js/event_feed.js') }}" defer></script>
 </body>
 </html>

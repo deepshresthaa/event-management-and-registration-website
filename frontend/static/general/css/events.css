@@ -172,6 +172,8 @@
   gap: 22px;
 }
 
+#event-load-sentinel { min-height: 1px; }
+
 .event-card {
   min-width: 0;
   overflow: hidden;
