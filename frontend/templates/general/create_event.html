@@ -11,6 +11,8 @@
 
     <link rel="stylesheet" href="{{ url_for('static', filename='general/css/base.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='general/css/components/navbar.css') }}">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
     <link rel="stylesheet" href="{{ url_for('static', filename='general/css/create_event.css') }}">
 </head>
 <body>
@@ -53,9 +55,6 @@
 </div>
 {% endmacro %}
 
-{% set countries = ['Nepal', 'India', 'Bangladesh', 'Bhutan', 'Sri Lanka', 'Pakistan', 'United States',
-                    'United Kingdom', 'Canada', 'Australia', 'Germany', 'Other'] %}
-
     {% set active_page = 'create-event' %}
     {% include 'general/components/navbar.html' %}
 
@@ -84,21 +83,6 @@
                 </ol>
             </nav>
 
-            {#
-              BACKEND TODO: GET /create-event  -> render this page.
-              BACKEND TODO: POST /create-event (multipart/form-data, so uploads work)
-                Single values : request.form.get("title"), ...
-                Lists         : request.form.getlist("categories"), getlist("tags"), getlist("topics"),
-                                getlist("skills"), getlist("audience"), getlist("outcomes"),
-                                getlist("topics_other"), getlist("skills_other"),
-                                getlist("faq_question") + getlist("faq_answer") (same order = one pair)
-                Files         : request.files["banner"], request.files.get("organizer_logo")
-                Notes         : - Fields hidden by the form (e.g. venue fields for an online event)
-                                  are NOT submitted, so always use .get().
-                                - Store prices as numbers (regular_price, early_bird_price).
-                                - Validate everything again on the server and sanitise "description".
-                                - Check file type and size of the uploads.
-            #}
             <form id="eventForm" class="ce-form" method="POST" action="/create-event" enctype="multipart/form-data">
 
                 {% include 'general/components/flash.html' %}
@@ -207,6 +191,7 @@
 
                     <div class="field">
                         <label>Participation mode <span class="req">*</span></label>
+                        <span class="field__hint">Choose Offline / Onsite or Hybrid to show the venue details and map picker.</span>
                         {{ choices('participation_mode', [
                             ('online', 'Online'),
                             ('offline', 'Offline / Onsite'),
@@ -228,6 +213,22 @@
                         <div class="field">
                             <label for="city">City <span class="req">*</span></label>
                             <input type="text" id="city" name="city" data-req placeholder="e.g. Kathmandu">
+                        </div>
+                        <div class="field field--wide venue-map-field">
+                            <label>Pin the event venue on the map <span class="req">*</span></label>
+                            <p class="field__hint">Click the map to place a marker, or enter the coordinates below.</p>
+                            <div id="venue-map" class="venue-map" aria-label="Map for selecting the event venue"></div>
+                            <p id="venue-map-status" class="field__hint" role="status" aria-live="polite">No location selected yet.</p>
+                            <div class="row venue-coordinates">
+                                <div class="field">
+                                    <label for="venue_latitude">Latitude <span class="req">*</span></label>
+                                    <input type="number" id="venue_latitude" name="venue_latitude" min="-90" max="90" step="any" data-req placeholder="e.g. 27.7172">
+                                </div>
+                                <div class="field">
+                                    <label for="venue_longitude">Longitude <span class="req">*</span></label>
+                                    <input type="number" id="venue_longitude" name="venue_longitude" min="-180" max="180" step="any" data-req placeholder="e.g. 85.3240">
+                                </div>
+                            </div>
                         </div>
                     </div>
 
@@ -256,13 +257,6 @@
                         </label>
                     </div>
 
-                    <div class="field">
-                        <label for="country">Country <span class="req">*</span></label>
-                        <select id="country" name="country" required>
-                            <option value="" disabled selected>Select a country</option>
-                            {% for c in countries %}<option value="{{ c }}">{{ c }}</option>{% endfor %}
-                        </select>
-                    </div>
                 </section>
 
                 <!-- ============ SECTION 3 ============ -->
@@ -557,6 +551,8 @@
         </div>
     </template>
 
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
     <script src="{{ url_for('static', filename='general/js/create_event.js') }}"></script>
 </body>
 </html>

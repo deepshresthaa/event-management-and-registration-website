@@ -118,12 +118,10 @@
                             {% for tag in event.tags[:3] %}<span>{{ tag }}</span>{% endfor %}
                         </div>
                         {% endif %}
-                        {% if event.registration_url %}
-                        <a class="event-card__link" href="{{ event.registration_url }}" target="_blank" rel="noopener noreferrer">
+                        <a class="event-card__link" href="{{ url_for('event_detail', event_id=event.id) }}">
                             View event
                             <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10 5l5 5-5 5"></path></svg>
                         </a>
-                        {% endif %}
                     </div>
                 </article>
                 {% endfor %}

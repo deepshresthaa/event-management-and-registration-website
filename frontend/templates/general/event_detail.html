@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Event details for {{ event.title }} on EventHub.">
+    <title>{{ event.title }} | EventHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='general/css/base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='general/css/components/navbar.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='general/css/events.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='general/css/event_detail.css') }}">
+    {% if event.map_latitude is defined %}
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+    {% endif %}
+</head>
+<body>
+    {% set active_page = 'events' %}
+    {% include 'general/components/navbar.html' %}
+
+    <main class="event-detail-page">
+        <div class="event-detail-wrap">
+            <a class="event-detail-back" href="{{ url_for('events') }}">← Back to events</a>
+
+            <header class="event-detail-hero">
+                {% if event.banner_url %}
+                <div class="event-detail-hero__image">
+                    <img src="{{ event.banner_url }}" alt="Banner for {{ event.title }}">
+                </div>
+                {% endif %}
+                <div class="event-detail-hero__content">
+                    <p class="events-hero__eyebrow">{{ event.display_categories|join(' · ')|replace('-', ' ')|title if event.display_categories else 'Event details' }}</p>
+                    <h1>{{ event.title }}</h1>
+                    {% if event.tagline %}<p class="event-detail-hero__tagline">{{ event.tagline }}</p>{% endif %}
+                    <div class="event-detail-hero__facts">
+                        {% if event.display_start_date %}<span>{{ event.display_start_date }}{% if event.start_time %} · {{ event.start_time }}{% endif %}</span>{% endif %}
+                        {% if event.location %}<span>{{ event.location }}</span>{% endif %}
+                        {% if event.display_mode %}<span>{{ event.display_mode }}</span>{% endif %}
+                        {% if event.cost %}<span>{{ event.cost }}</span>{% endif %}
+                    </div>
+                    {% if event.display_registration_url %}
+                    <a class="event-detail-register" href="{{ event.display_registration_url }}" target="_blank" rel="noopener noreferrer">Register / visit event</a>
+                    {% endif %}
+                </div>
+            </header>
+
+            <div class="event-detail-layout">
+                <div class="event-detail-sections">
+                    {% if event.organizer_logo_url %}
+                    <section class="event-detail-card event-detail-organizer-logo">
+                        <img src="{{ event.organizer_logo_url }}" alt="{{ event.display_organizer or 'Organizer' }} logo">
+                    </section>
+                    {% endif %}
+
+                    {% for section in event.detail_sections %}
+                    <section class="event-detail-card">
+                        <h2>{{ section.title }}</h2>
+                        <dl class="event-detail-list">
+                            {% for field in section.fields %}
+                            <div class="event-detail-list__row">
+                                <dt>{{ field['label'] }}</dt>
+                                <dd>
+                                    {% if field['choices'] is defined %}
+                                    <ul class="event-detail-tags">
+                                        {% for item in field['choices'] %}<li>{{ item|replace('-', ' ')|title }}</li>{% endfor %}
+                                    </ul>
+                                    {% elif field['href'] %}
+                                    <a href="{{ field['href'] }}" target="_blank" rel="noopener noreferrer">{{ field['value'] }}</a>
+                                    {% else %}
+                                    <span>{{ field['value'] }}</span>
+                                    {% endif %}
+                                </dd>
+                            </div>
+                            {% endfor %}
+                        </dl>
+                    </section>
+                    {% endfor %}
+
+                    {% if event.faqs %}
+                    <section class="event-detail-card">
+                        <h2>Frequently asked questions</h2>
+                        <div class="event-detail-faqs">
+                            {% for faq in event.faqs %}
+                            <article>
+                                <h3>{{ faq.question }}</h3>
+                                <p>{{ faq.answer }}</p>
+                            </article>
+                            {% endfor %}
+                        </div>
+                    </section>
+                    {% endif %}
+
+                    {% if event.map_latitude is defined %}
+                    <section class="event-detail-card">
+                        <h2>Venue map</h2>
+                        <div id="event-detail-map" class="event-detail-map"
+                             data-latitude="{{ event.map_latitude }}" data-longitude="{{ event.map_longitude }}"
+                             aria-label="Map showing the event venue"></div>
+                        <a class="event-detail-map-link" href="https://www.openstreetmap.org/?mlat={{ event.map_latitude }}&amp;mlon={{ event.map_longitude }}#map=16/{{ event.map_latitude }}/{{ event.map_longitude }}"
+                           target="_blank" rel="noopener noreferrer">Open this location in OpenStreetMap</a>
+                    </section>
+                    {% endif %}
+                </div>
+
+                <aside class="event-detail-aside">
+                    <section class="event-detail-card event-detail-card--aside">
+                        <h2>Event at a glance</h2>
+                        <p><strong>{{ event.display_start_date or 'Date to be announced' }}</strong></p>
+                        {% if event.display_end_date and event.display_end_date != event.display_start_date %}<p>Until {{ event.display_end_date }}</p>{% endif %}
+                        {% if event.location %}<p>{{ event.location }}</p>{% endif %}
+                        {% if event.display_organizer %}<p>Organized by {{ event.display_organizer }}</p>{% endif %}
+                        {% if event.display_registration_deadline %}<p>Registration closes {{ event.display_registration_deadline }}</p>{% endif %}
+                        {% if event.display_registration_url %}
+                        <a class="event-detail-register event-detail-register--full" href="{{ event.display_registration_url }}" target="_blank" rel="noopener noreferrer">Register / visit event</a>
+                        {% endif %}
+                    </section>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    {% if event.map_latitude is defined %}
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="{{ url_for('static', filename='general/js/event_detail.js') }}"></script>
+    {% endif %}
+</body>
+</html>

@@ -6,6 +6,11 @@ document.addEventListener("DOMContentLoaded", () => {
   // <div data-show-when="participation_mode:offline,hybrid"> is shown only for those values.
   // Hidden fields are disabled, so they are not validated or submitted.
   const conditionals = Array.from(form.querySelectorAll("[data-show-when]"));
+  const venueMapElement = byId("venue-map");
+  const latitudeInput = byId("venue_latitude");
+  const longitudeInput = byId("venue_longitude");
+  const venueMapStatus = byId("venue-map-status");
+  let venueMap = null;
 
   function updateConditionals() {
     conditionals.forEach((block) => {
@@ -18,10 +23,48 @@ document.addEventListener("DOMContentLoaded", () => {
         el.disabled = !show;
         if (el.hasAttribute("data-req")) el.required = show;
       });
+      if (show && venueMap && block.contains(venueMapElement)) {
+        requestAnimationFrame(() => venueMap.invalidateSize());
+      }
     });
   }
   form.querySelectorAll("input[type=radio]").forEach((r) => r.addEventListener("change", updateConditionals));
   updateConditionals();
+
+  /* ---------- 1a. Venue map and coordinate selection ---------- */
+  if (venueMapElement && window.L) {
+    venueMap = L.map(venueMapElement).setView([27.7172, 85.3240], 12);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+    }).addTo(venueMap);
+
+    let venueMarker = null;
+    function setVenueLocation(latlng, moveMap) {
+      const latitude = Number(latlng.lat);
+      const longitude = Number(latlng.lng);
+      latitudeInput.value = latitude.toFixed(6);
+      longitudeInput.value = longitude.toFixed(6);
+      venueMapStatus.textContent = `Selected coordinates: ${latitude.toFixed(6)}, ${longitude.toFixed(6)}`;
+      if (!venueMarker) venueMarker = L.marker([latitude, longitude]).addTo(venueMap);
+      else venueMarker.setLatLng([latitude, longitude]);
+      if (moveMap) venueMap.setView([latitude, longitude], Math.max(venueMap.getZoom(), 15));
+    }
+
+    venueMap.on("click", (event) => setVenueLocation(event.latlng, false));
+    [latitudeInput, longitudeInput].forEach((input) => {
+      input.addEventListener("change", () => {
+        const latitude = Number(latitudeInput.value);
+        const longitude = Number(longitudeInput.value);
+        if (latitudeInput.value && longitudeInput.value &&
+            latitude >= -90 && latitude <= 90 && longitude >= -180 && longitude <= 180) {
+          setVenueLocation({ lat: latitude, lng: longitude }, true);
+        }
+      });
+    });
+  } else if (venueMapStatus) {
+    venueMapStatus.textContent = "The map could not load. You can enter the coordinates manually.";
+  }
 
   /* ---------- 2. "Open to Everyone" clears the other audience options (and vice versa) ---------- */
   form.querySelectorAll("[data-exclusive]").forEach((group) => {

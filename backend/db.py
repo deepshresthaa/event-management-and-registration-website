@@ -10,6 +10,72 @@ DB_PATH = Path(__file__).resolve().parent / "db" / "main.db"
 
 PREFERENCE_FIELDS = ["interests", "skills", "goals", "event_categories", "participation_mode"]
 
+# Fields from the create-event form that do not already exist on the events
+# table. Multi-value form fields and FAQ inputs are stored as JSON text; uploads
+# are stored as paths after the files have been saved by the application.
+CREATE_EVENT_COLUMNS = {
+    "tagline": "TEXT",
+    "banner": "TEXT",
+    "categories": "TEXT",
+    "start_date": "TEXT",
+    "end_date": "TEXT",
+    "start_time": "TEXT",
+    "end_time": "TEXT",
+    "registration_deadline": "TEXT",
+    "participation_mode": "TEXT",
+    "venue_name": "TEXT",
+    "venue_address": "TEXT",
+    "city": "TEXT",
+    "venue_latitude": "REAL",
+    "venue_longitude": "REAL",
+    "online_platform": "TEXT",
+    "online_link": "TEXT",
+    "hide_link_until_confirmed": "INTEGER NOT NULL DEFAULT 0",
+    "pricing_type": "TEXT",
+    "currency": "TEXT",
+    "regular_price": "REAL",
+    "early_bird_price": "REAL",
+    "payment_instructions": "TEXT",
+    "addons_description": "TEXT",
+    "registration_url": "TEXT",
+    "max_capacity": "INTEGER",
+    "certificate": "TEXT",
+    "meals_accommodation": "TEXT",
+    "topics": "TEXT",
+    "topics_other": "TEXT",
+    "skills": "TEXT",
+    "skills_other": "TEXT",
+    "audience": "TEXT",
+    "experience_level": "TEXT",
+    "outcomes": "TEXT",
+    "outcomes_other": "TEXT",
+    "organizer_name": "TEXT",
+    "organizer_type": "TEXT",
+    "organizer_logo": "TEXT",
+    "organizer_description": "TEXT",
+    "official_email": "TEXT",
+    "contact_number": "TEXT",
+    "website": "TEXT",
+    "facebook": "TEXT",
+    "instagram": "TEXT",
+    "linkedin": "TEXT",
+    "twitter": "TEXT",
+    "youtube": "TEXT",
+    "discord": "TEXT",
+    "other_link": "TEXT",
+    "important_notes": "TEXT",
+    "eligibility": "TEXT",
+    "bring_items": "TEXT",
+    "prerequisites": "TEXT",
+    "rules": "TEXT",
+    "refund_policy": "TEXT",
+    "faq_question": "TEXT",
+    "faq_answer": "TEXT",
+}
+CREATE_EVENT_COLUMNS_SQL = ",\n            ".join(
+    f"{column} {definition}" for column, definition in CREATE_EVENT_COLUMNS.items()
+)
+
 
 # ---------- connection handling ----------
 
@@ -35,9 +101,9 @@ def close_db(exc=None):
 
 
 def init_db():
-    """Create tables if they don't exist (replaces running schema.py by hand)."""
+    """Create tables and add any create-event columns missing from older DBs."""
     conn = _connect()
-    conn.executescript("""
+    conn.executescript(f"""
         CREATE TABLE IF NOT EXISTS events (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             title TEXT NOT NULL,
@@ -56,7 +122,8 @@ def init_db():
             type TEXT,
             event_url TEXT UNIQUE,
             status TEXT DEFAULT 'upcoming',
-            created_at TEXT DEFAULT CURRENT_TIMESTAMP
+            created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+            {CREATE_EVENT_COLUMNS_SQL}
         );
 
         CREATE TABLE IF NOT EXISTS users (
@@ -79,6 +146,14 @@ def init_db():
             FOREIGN KEY (user_id) REFERENCES users(id)
         );
     """)
+
+    existing_columns = {
+        row["name"] for row in conn.execute("PRAGMA table_info(events)").fetchall()
+    }
+    for column, definition in CREATE_EVENT_COLUMNS.items():
+        if column not in existing_columns:
+            conn.execute(f"ALTER TABLE events ADD COLUMN {column} {definition}")
+
     conn.commit()
     conn.close()
 
@@ -199,6 +274,49 @@ def list_events(
         [*params, max(1, min(int(limit), 50)), max(0, int(offset))],
     ).fetchall()
     return [_event_dict(row) for row in rows], total
+
+
+def insert_event(event):
+    """Insert a validated event, including the legacy catalog fields."""
+    base_columns = [
+        "title", "location", "event_start_date", "event_end_date", "registration_ends",
+        "organizer", "cost", "is_onsite", "presence", "tags", "description",
+        "url_to_the_registration", "image_url", "type", "event_url", "status",
+    ]
+    columns = base_columns + list(CREATE_EVENT_COLUMNS)
+    placeholders = ", ".join("?" for _ in columns)
+    values = [event.get(column) for column in columns]
+    cursor = get_db().execute(
+        f"INSERT INTO events ({', '.join(columns)}) VALUES ({placeholders})", values
+    )
+    get_db().commit()
+    return cursor.lastrowid
+
+
+def get_event_details(event_id):
+    """Return one complete event row, decoding values stored as JSON text."""
+    row = get_db().execute("SELECT * FROM events WHERE id = ?", (event_id,)).fetchone()
+    if row is None:
+        return None
+
+    event = dict(row)
+    for column in (
+        "categories", "tags", "type", "topics", "topics_other", "skills",
+        "skills_other", "audience", "outcomes", "faq_question", "faq_answer",
+    ):
+        raw_value = event.get(column)
+        try:
+            value = json.loads(raw_value) if raw_value else []
+        except (TypeError, ValueError):
+            value = [raw_value] if raw_value else []
+        event[column] = value if isinstance(value, list) else [value]
+
+    event["faqs"] = [
+        {"question": question, "answer": answer}
+        for question, answer in zip(event["faq_question"], event["faq_answer"])
+        if question or answer
+    ]
+    return event
 
 
 # ---------- users ----------
