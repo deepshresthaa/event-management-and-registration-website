@@ -151,6 +151,7 @@ function renderSemanticResults(matches) {
 
   grid.hidden = false;
   noResults.hidden = matches.length > 0;
+  document.dispatchEvent(new CustomEvent("event-search-semantic"));
 }
 
 function renderLoadingSkeletons() {

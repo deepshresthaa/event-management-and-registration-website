@@ -1,5 +1,5 @@
-import json
 import os
+import json
 import subprocess
 from datetime import date, datetime
 from pathlib import Path
@@ -159,6 +159,27 @@ def find_relevant_events(query, top_k=3):
     return json.loads(completed.stdout)
 
 
+def event_page_args(status=None):
+    status = status or request.args.get("status")
+    query = request.args.get("q", "")
+    mode = request.args.get("mode")
+    category = request.args.get("category")
+    presence = request.args.get("presence")
+    cost = request.args.get("cost")
+    offset = max(0, request.args.get("offset", default=0, type=int))
+    events, total = db.list_events(
+        limit=6,
+        offset=offset,
+        status=status,
+        query=query,
+        mode=mode,
+        category=category,
+        presence=presence,
+        cost=cost,
+    )
+    return events, total, offset
+
+
 # ---------- pages ----------
 
 @app.route("/")
@@ -193,10 +214,11 @@ def profile():
 
 @app.route("/events")
 def events():
+    event_rows, total, _ = event_page_args()
     return render_template(
         "general/events.html",
-        events=load_events(),
-        today=date.today().isoformat(),
+        events=event_rows,
+        total_events=total,
     )
 
 
@@ -247,6 +269,7 @@ def event_search():
     return render_template(
         "general/events.html",
         events=relevant_events,
+        total_events=len(relevant_events),
         today=date.today().isoformat(),
         search_query=query,
         semantic_search=True,
@@ -254,13 +277,23 @@ def event_search():
 
 @app.route("/upcoming")
 def upcoming():
-    upcoming_events = [e for e in load_events() if e["status"] == "upcoming"]
-    upcoming_events.sort(key=lambda e: e["event_date"] or "9999-12-31")  # soonest first
+    upcoming_events, total, _ = event_page_args(status="upcoming")
     return render_template(
         "general/upcoming.html",
         events=upcoming_events,
-        today=date.today().isoformat(),
+        total_events=total,
     )
+
+
+@app.route("/api/events")
+def events_api():
+    events, total, offset = event_page_args()
+    return jsonify({
+        "html": render_template("general/components/event_cards.html", events=events),
+        "total": total,
+        "next_offset": offset + len(events),
+        "has_more": offset + len(events) < total,
+    })
 
 
 # ---------- Google login ----------

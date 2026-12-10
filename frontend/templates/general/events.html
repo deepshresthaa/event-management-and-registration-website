@@ -16,7 +16,7 @@
     {% set active_page = 'events' %}
     {% include 'general/components/navbar.html' %}
 
-    <main class="events-page">
+    <main class="events-page" data-total-events="{{ total_events }}" data-feed-status="all">
         <section class="events-hero" aria-labelledby="events-title">
             <p class="events-hero__eyebrow">Nepal's event calendar</p>
             <h1 id="events-title">Find your next <span>big thing.</span></h1>
@@ -28,7 +28,7 @@
             <div class="events-hero__art" aria-hidden="true">
                 <span class="art-dot art-dot--one"></span>
                 <span class="art-dot art-dot--two"></span>
-                <span class="art-ring"></span>
+                <span class="art-ring" id="omni-logo"></span>
                 <span class="art-star">✳</span>
             </div>
         </section>
@@ -69,7 +69,7 @@
                 </div>
             </div>
             <p class="results-summary" id="results-summary" aria-live="polite">
-                Showing {{ events|length }} events
+                Showing {{ events|length }} of {{ total_events }} events
             </p>
 
             {% if events %}
@@ -132,9 +132,12 @@
             <div class="events-empty">
                 <span class="events-empty__icon" aria-hidden="true">✳</span>
                 <h3>No events found yet</h3>
-                <p>Add <code>data/all_events.json</code> to populate this page.</p>
+                <p>Events will appear here when they are available.</p>
             </div>
             {% endif %}
+
+            <div id="event-load-sentinel" aria-hidden="true"></div>
+            <p id="event-load-status" class="results-summary" aria-live="polite" hidden>Loading more events…</p>
 
             <div class="events-empty events-empty--filtered" id="no-results" hidden>
                 <span class="events-empty__icon" aria-hidden="true">⌕</span>
@@ -143,7 +146,6 @@
             </div>
         </section>
     </main>
-
     <button class="event-agent-trigger" id="event-agent-trigger" type="button"
         aria-controls="event-agent" aria-expanded="false">
         <span aria-hidden="true">✦</span>
@@ -207,7 +209,12 @@
         </article>
     </template>
 
-    <script>window.EVENTS_TODAY = {{ today|tojson }};</script>
+    <script>window.EVENTS_TODAY = {{ (today or '')|tojson }};</script>
     <script src="{{ url_for('static', filename='general/js/events.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='general/js/event_feed.js') }}" defer></script>
+    <script>
+        window.OMNI_LOGO_CONFIG = { circleSelector: "#omni-logo", spinTabIcon: false, debug: false };
+    </script>
+    <script src="{{ url_for('static', filename='general/js/omni-logo-animation.js') }}" defer></script>
 </body>
 </html>

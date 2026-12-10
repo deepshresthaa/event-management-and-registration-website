@@ -1,5 +1,6 @@
 import json
 import sqlite3
+from datetime import date, datetime
 from pathlib import Path
 
 from flask import g
@@ -40,11 +41,22 @@ def init_db():
         CREATE TABLE IF NOT EXISTS events (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             title TEXT NOT NULL,
-            description TEXT,
-            registration_start_date TEXT NOT NULL,
-            registration_end_date TEXT NOT NULL,
+            location TEXT,
             event_start_date TEXT NOT NULL,
-            event_end_date TEXT NOT NULL
+            event_end_date TEXT NOT NULL,
+            registration_ends TEXT,
+            organizer TEXT,
+            cost TEXT DEFAULT 'free',
+            is_onsite INTEGER DEFAULT 1,
+            presence TEXT,
+            tags TEXT,
+            description TEXT,
+            url_to_the_registration TEXT,
+            image_url TEXT,
+            type TEXT,
+            event_url TEXT UNIQUE,
+            status TEXT DEFAULT 'upcoming',
+            created_at TEXT DEFAULT CURRENT_TIMESTAMP
         );
 
         CREATE TABLE IF NOT EXISTS users (
@@ -69,6 +81,124 @@ def init_db():
     """)
     conn.commit()
     conn.close()
+
+
+def _event_dict(row):
+    start_value = row["event_start_date"] or ""
+    end_value = row["event_end_date"] or start_value
+    try:
+        start = datetime.fromisoformat(start_value).date()
+    except (TypeError, ValueError):
+        start = None
+    try:
+        end = datetime.fromisoformat(end_value).date()
+    except (TypeError, ValueError):
+        end = None
+
+    if start and end and start != end:
+        date_label = f"{start.strftime('%b %d')} - {end.strftime('%b %d, %Y')}"
+    elif start:
+        date_label = start.strftime("%b %d, %Y")
+    else:
+        date_label = "Date not specified"
+
+    presence = (row["presence"] or "").strip().lower()
+    event_modes = ["online", "offline"] if presence == "hybrid" else [presence] if presence else []
+    try:
+        tags = json.loads(row["tags"] or "[]")
+    except (TypeError, ValueError):
+        tags = []
+    try:
+        categories = json.loads(row["type"] or "[]")
+    except (TypeError, ValueError):
+        categories = []
+    today = date.today()
+    if start and end:
+        if today < start:
+            status = "upcoming"
+        elif today > end:
+            status = "past"
+        else:
+            status = "ongoing"
+    else:
+        status = (row["status"] or "").strip().lower()
+        if not status:
+            status = "upcoming" if start and start >= today else "past"
+
+    cost = row["cost"] or "Not specified"
+    cost_category = "free" if str(cost).strip().lower().startswith("free") else "paid"
+
+    return {
+        "id": row["id"], "title": row["title"] or "Untitled event",
+        "location": row["location"] or "Location not specified",
+        "event_date": start.isoformat() if start else "",
+        "event_end_date": end.isoformat() if end else "",
+        "date_label": date_label,
+        "registration_ends": row["registration_ends"] or "", "organizer": row["organizer"] or "",
+        "cost": cost, "cost_category": cost_category,
+        "type": event_modes, "presence": presence, "tags": tags,
+        "description": row["description"] or "",
+        "registration_url": row["url_to_the_registration"] or row["event_url"] or "",
+        "image_url": row["image_url"] or "", "status": status,
+        "categories": [str(value).strip().lower() for value in categories],
+    }
+
+
+def list_events(
+    limit=6,
+    offset=0,
+    status=None,
+    query="",
+    mode=None,
+    category=None,
+    presence=None,
+    cost=None,
+):
+    """Fetch one filtered page of events and the total number of matches."""
+    clauses, params = [], []
+    today = date.today().isoformat()
+    if status == "upcoming":
+        clauses.append("event_start_date > ?")
+        params.append(today)
+    elif status == "ongoing":
+        clauses.append("event_start_date <= ? AND event_end_date >= ?")
+        params.extend([today, today])
+    elif status == "past":
+        clauses.append("event_end_date < ?")
+        params.append(today)
+    elif status:
+        clauses.append("LOWER(status) = ?")
+        params.append(status)
+    if mode == "online":
+        clauses.append("LOWER(presence) IN ('online', 'hybrid')")
+    elif mode == "offline":
+        clauses.append("LOWER(presence) IN ('offline', 'hybrid')")
+    if category:
+        clauses.append("LOWER(type) LIKE ?")
+        params.append(f'%"{category.lower()}"%')
+    if presence == "onsite":
+        clauses.append("LOWER(presence) = 'offline'")
+    elif presence == "remote":
+        clauses.append("LOWER(presence) = 'online'")
+    elif presence == "hybrid":
+        clauses.append("LOWER(presence) = 'hybrid'")
+    if cost == "free":
+        clauses.append("LOWER(COALESCE(cost, '')) LIKE 'free%'")
+    elif cost == "paid":
+        clauses.append("LOWER(COALESCE(cost, '')) NOT LIKE 'free%'")
+    if query and query.strip():
+        clauses.append("(LOWER(title) LIKE ? OR LOWER(COALESCE(location,'')) LIKE ? OR LOWER(COALESCE(organizer,'')) LIKE ? OR LOWER(COALESCE(description,'')) LIKE ? OR LOWER(COALESCE(tags,'')) LIKE ?)")
+        pattern = f"%{query.strip().lower()}%"
+        params.extend([pattern] * 5)
+
+    where = f"WHERE {' AND '.join(clauses)}" if clauses else ""
+    conn = get_db()
+    total = conn.execute(f"SELECT COUNT(*) FROM events {where}", params).fetchone()[0]
+    rows = conn.execute(
+        f"SELECT * FROM events {where} ORDER BY event_start_date ASC, id ASC LIMIT ? OFFSET ?",
+        [*params, max(1, min(int(limit), 50)), max(0, int(offset))],
+    ).fetchall()
+    return [_event_dict(row) for row in rows], total
 
 
 # ---------- users ----------
