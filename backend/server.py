@@ -1,16 +1,11 @@
-<<<<<<< Updated upstream
-from flask import Flask, render_template, url_for, request, session, redirect, flash
-from authlib.integrations.flask_client import OAuth
-import os
-from dotenv import load_dotenv
-
-=======
 import json
+import os
 from datetime import date, datetime
 from pathlib import Path
 
-from flask import Flask, render_template, request, session, redirect, flash
->>>>>>> Stashed changes
+from authlib.integrations.flask_client import OAuth
+from dotenv import load_dotenv
+from flask import Flask, render_template, url_for, request, session, redirect, flash
 
 app = Flask(
     __name__,
@@ -19,7 +14,6 @@ app = Flask(
 )
 load_dotenv()
 
-<<<<<<< Updated upstream
 app.secret_key = os.getenv("FLASK_SECRET_KEY")
 
 oauth = OAuth(app)
@@ -32,7 +26,6 @@ oauth.register(
         "scope": "openid email profile"
     }
 )
-=======
 EVENTS_JSON = Path(__file__).resolve().parent.parent / "data" / "all_events.json"
 
 
@@ -81,8 +74,6 @@ def load_events():
 
     return events
 
->>>>>>> Stashed changes
-
 # ---------- Real route ----------
 @app.route("/")
 def home():
@@ -109,8 +100,6 @@ def google_login():
         redirect_uri
     )
 
-<<<<<<< Updated upstream
-=======
 @app.route("/events")
 def events():
     return render_template(
@@ -119,10 +108,6 @@ def events():
         today=date.today().isoformat(),
     )
 
-
-# ---------- TEMPORARY STUBS (frontend testing only) ----------
-# ===== TEMPORARY FRONTEND STUBS: backend, replace each with the real logic =====
->>>>>>> Stashed changes
 
 # TODO(backend): real signup, see the notes at the top of signin.html
 @app.route("/signin", methods=["GET", "POST"])
