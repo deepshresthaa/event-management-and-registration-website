@@ -1,0 +1,3939 @@
+[
+  {
+    "title": "From Cloud to Code: Building Modern AWS Infrastructure",
+    "location": "Ycotek, Shikali Marg, Lalitpur",
+    "event_date": {
+      "start": "2026-12-10",
+      "end": "2026-12-10"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": true,
+    "presence": "offline",
+    "tags": [
+      "tech",
+      "devops",
+      "community",
+      "education",
+      "networking",
+      "local"
+    ],
+    "description": "Join AWS User Group Nepal and Ycoteck for a hands‑on meetup on AWS infrastructure and Terraform, featuring expert talks, live demos, and networking for developers and cloud enthusiasts.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjFQNghoMhOLcf4kR1AyQxHdrg57MiIWjnPBYS/760x760",
+    "type": [
+      "workshops",
+      "meetups",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmxacdyti0004u6lh297r4zq9",
+    "status": "upcoming"
+  },
+  {
+    "title": "IEEE NEPCON 2026",
+    "location": "Kathmandu, Nepal",
+    "event_date": {
+      "start": "2026-12-11",
+      "end": "2026-12-13"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "USD 125–200",
+    "is_onsite": true,
+    "presence": "offline",
+    "tags": [
+      "ai",
+      "robotics",
+      "cybersecurity",
+      "engineering",
+      "community",
+      "local",
+      "education",
+      "tech",
+      "global"
+    ],
+    "description": "Join IEEE NEPCON 2026 in Kathmandu, a premier three‑day conference showcasing 200+ research papers on AI, robotics, cybersecurity, and emerging technologies for scholars and industry leaders.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjGG1exb2U8RQKEPWNIu1lSLryzmFfCvY0ghn2/760x760",
+    "type": [
+      "meetups",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmx5kfyej000412mrdf30c6ky",
+    "status": "upcoming"
+  },
+  {
+    "title": "IEEE LaunchPad 2.0",
+    "location": "Arpan Banquet, New Baneshwor, Kathmandu",
+    "event_date": {
+      "start": "2026-12-12",
+      "end": "2026-12-12"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "Rs 200 (IEEE members) / Rs 300 (non‑members)",
+    "is_onsite": true,
+    "presence": "offline",
+    "tags": [
+      "ai",
+      "cybersecurity",
+      "engineering",
+      "community",
+      "local",
+      "networking",
+      "tech",
+      "entrepreneurship"
+    ],
+    "description": "IEEE LaunchPad 2.0 connects Nepal's engineering students with industry leaders, mentors, and peers for a day of talks, panels, and networking to jumpstart tech careers.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjgtUaqJGbDA3xOh4e5b2aClskm19TuIMvEKiH/800x800",
+    "type": [
+      "workshops",
+      "meetups",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmxehfsd0000kmjbjbzcdzgqv",
+    "status": "upcoming"
+  },
+  {
+    "title": "BootCamp Shrinkhala",
+    "location": "Kathmandu",
+    "event_date": {
+      "start": "2026-12-16",
+      "end": "2026-12-22"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": false,
+    "presence": "online",
+    "tags": [
+      "ai",
+      "web",
+      "tech",
+      "community",
+      "education",
+      "networking",
+      "free",
+      "online",
+      "hybrid"
+    ],
+    "description": "BootCamp Shrinkhala is a student-led initiative empowering learners through AI education, digital skills, practical technology training, creativity, and innovation for everyone.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTj1CX0hrLz3Wjv6DBdX0OaqwrZizQbg4RuC2c8/760x760",
+    "type": [
+      "workshops",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmxeg2s4z0004suad91fjxgsu",
+    "status": "upcoming"
+  },
+  {
+    "title": "Build Your First AI Agent on AWS (Hands‑on Workshop)",
+    "location": "NCIT, Balkumari, Lalitpur",
+    "event_date": {
+      "start": "2026-12-16",
+      "end": "2026-12-16"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": true,
+    "presence": "offline",
+    "tags": [
+      "ai",
+      "tech",
+      "education",
+      "community",
+      "free"
+    ],
+    "description": "Hands‑on workshop where students build their first AI agent on AWS using Bedrock, learn tool integration, memory, safety, and deploy it. All for free.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjExLWLgA7VSHYTlhIxgK5QmPNo9qEk6c8z3jp/800x800",
+    "type": [
+      "workshops",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmxegxg6h0004mjbja8d19ucl",
+    "status": "upcoming"
+  },
+  {
+    "title": "From Observer to Contributor: My Journey to Becoming a Databricks MVP",
+    "location": "Online",
+    "event_date": {
+      "start": "2026-12-16",
+      "end": "2026-12-16"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": false,
+    "presence": "online",
+    "tags": [
+      "ai",
+      "dataanalysis",
+      "community",
+      "online",
+      "free",
+      "education"
+    ],
+    "description": "Join a virtual talk where Databricks MVP Kristian Johannesen shares his journey, insights on community contributions, and guidance for aspiring data professionals.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjfGJFm78UX4hNxKH0Sdo1R7QJzgq8UmunyGVb/800x800",
+    "type": [
+      "meetups",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmwxaoybm0005144dwqyuc9ss",
+    "status": "upcoming"
+  },
+  {
+    "title": "U-TEC Hackathon Gamma",
+    "location": "United Technical College, Bharatpur, Chitwan",
+    "event_date": {
+      "start": "2026-12-17",
+      "end": "2026-12-19"
+    },
+    "registration_ends": "2026-12-07",
+    "organizer": "United Tech Club",
+    "cost": "Rs 4,500/team post selection",
+    "is_onsite": true,
+    "presence": "offline",
+    "tags": [
+      "ai",
+      "tech",
+      "community",
+      "networking",
+      "web",
+      "mobiledevelopment",
+      "graphicdesign",
+      "robotics"
+    ],
+    "description": "Innovate and code at U-TEC Hackathon Gamma. Join this 36 hour challenge from December 17 to 19 at United Technical College in Bharatpur, Chitwan.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjU94TcJBI6CfPhcdEWGKAjNrFl9nbyR3Vo5pw/608x760",
+    "type": [
+      "hackathons",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmweirea20004gc6xbxloadrz",
+    "status": "upcoming"
+  },
+  {
+    "title": "ICT Mela 7.0",
+    "location": "Virinchi College, Kumaripati, Lalitpur, Nepal",
+    "event_date": {
+      "start": "2026-12-17",
+      "end": "2026-12-19"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": true,
+    "presence": "offline",
+    "tags": [
+      "tech",
+      "engineering",
+      "robotics",
+      "education",
+      "community",
+      "local",
+      "free"
+    ],
+    "description": "Join ICT Mela 7.0, a three‑day showcase of student‑built software, IoT, robotics and live tech challenges at Virinchi College, free for all visitors.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTj4Nn9uGcxbfJtwHeACUaQEVR6YyujiW1mxXM5/800x800",
+    "type": [
+      "hackathons",
+      "meetups",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmx8iuki20004so5d6wld1qhm",
+    "status": "upcoming"
+  },
+  {
+    "title": "AIDA Impact Challenge 2026",
+    "location": "Kathmandu, Nepal",
+    "event_date": {
+      "start": "2026-12-17",
+      "end": "2026-12-19"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": true,
+    "presence": "hybrid",
+    "tags": [
+      "ai",
+      "tech",
+      "community",
+      "education",
+      "pitching"
+    ],
+    "description": "Join AIDA Impact Challenge 2026 to innovate AI for accessibility, compete in research and hackathon tracks, win prizes, and shape inclusive technology for all abilities.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjbPATPaSQnULGupAtgZ8vCorJ6S92NKz7hVBl/608x760",
+    "type": [
+      "hackathons",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmudkuuu30002t2g9scte67co",
+    "status": "upcoming"
+  },
+  {
+    "title": "AWS Student Community Day Dharan 2026",
+    "location": "Hotel Dharan Kitchen, Bargachhi, Dharan",
+    "event_date": {
+      "start": "2026-12-19",
+      "end": "2026-12-19"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": true,
+    "presence": "offline",
+    "tags": [
+      "ai",
+      "tech",
+      "education",
+      "community",
+      "networking",
+      "local",
+      "free"
+    ],
+    "description": "Join AWS Student Community Day 2026 in Dharan for hands‑on cloud workshops, AI talks, career guidance, and vibrant networking with students and industry experts.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTj9KYHFbpGP3T2XwU7RnDdmhE5pOgste4LJiAN/760x760",
+    "type": [
+      "workshops",
+      "meetups",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmws6tbee0004tofjp23ycwem",
+    "status": "upcoming"
+  },
+  {
+    "title": "DevFest Nepal 2026",
+    "location": "Kumari Hall, Islington College, Kathmandu",
+    "event_date": {
+      "start": "2026-12-19",
+      "end": "2026-12-19"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "Rs. 800",
+    "is_onsite": true,
+    "presence": "offline",
+    "tags": [
+      "tech",
+      "ai",
+      "web",
+      "mobiledevelopment",
+      "community",
+      "local",
+      "education",
+      "networking"
+    ],
+    "description": "DevFest Nepal 2026 unites developers, designers, and innovators for AI, cloud, web, and mobile sessions, networking, and hands‑on workshops in Kathmandu.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjM06dOjmmqc0aAIhY7XHU5slLe19DupwNE4zS/800x800",
+    "type": [
+      "workshops",
+      "meetups",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmwx6fmtw000413j9ee3teh27",
+    "status": "upcoming"
+  },
+  {
+    "title": "Catalyst 2026",
+    "location": "Saptakoshi Party Palace, Biratnagar",
+    "event_date": {
+      "start": "2026-12-19",
+      "end": "2026-12-20"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": true,
+    "presence": "offline",
+    "tags": [
+      "community",
+      "education",
+      "tech",
+      "free",
+      "local"
+    ],
+    "description": "Free 24‑hour hackathon for teens 13‑20 in Biratnagar, offering mentorship, meals and a chance to turn ideas into working projects.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjrVOCYkLSOglbE0LkcT5DUmj1FNHwf9y3qRud/760x760",
+    "type": [
+      "hackathons",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmx5la5e70009ecfchhs11x1n",
+    "status": "upcoming"
+  },
+  {
+    "title": "Beyond Time Zones: Building a Smarter System of Work for Global Teams",
+    "location": "Kathmandu Marriott Hotel, Manakamana Marg",
+    "event_date": {
+      "start": "2026-12-20",
+      "end": "2026-12-20"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": null,
+    "is_onsite": true,
+    "presence": "offline",
+    "tags": [
+      "tech",
+      "community",
+      "local",
+      "networking",
+      "education"
+    ],
+    "description": "Join Atlassian Community Kathmandu to explore strategies for seamless collaboration across time zones, featuring expert insights on asynchronous communication, ownership, and productivity for global teams.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjxiNFohUDtrn9F6XQ3SCPf2ysERecM4dw7jVz/800x800",
+    "type": [
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmxabsihb0004eiec5u2ymxrr",
+    "status": "upcoming"
+  },
+  {
+    "title": "Universal Book Record International Award & Summit 2026",
+    "location": "Kathmandu, Nepal",
+    "event_date": {
+      "start": "2026-12-20",
+      "end": "2026-12-20"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "TBD",
+    "is_onsite": true,
+    "presence": "offline",
+    "tags": [
+      "global",
+      "networking",
+      "community"
+    ],
+    "description": "Join the prestigious UBF International Summit & Award Ceremony at Hotel Himalaya, Kathmandu on December 20, 2026 Celebrate elite achievements. Your Presence will be Highly Appreciated.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjWPG8RWQeP8myf5nKd9tXM0SDFlVBh3pTR6Za/608x760",
+    "type": [
+      "meetups",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmw27tm1j0002l5ybdsqhc7wr",
+    "status": "upcoming"
+  },
+  {
+    "title": "Niural AI x LOCUS 2027: Hack‑A‑Week",
+    "location": "IOE, Kathmandu, Nepal",
+    "event_date": {
+      "start": "2026-12-21",
+      "end": "2026-12-27"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "Rs 300/participant",
+    "is_onsite": true,
+    "presence": "offline",
+    "tags": [
+      "ai",
+      "tech",
+      "community",
+      "startup",
+      "entrepreneurship",
+      "education"
+    ],
+    "description": "Join Niural AI x LOCUS 2027 Hack‑A‑Week, a week‑long offline hackathon where interdisciplinary teams build innovative prototypes for prizes and grand‑final showcase.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjGLMXMd2U8RQKEPWNIu1lSLryzmFfCvY0ghn2/640x800",
+    "type": [
+      "hackathons",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmxexhu0t0005ugftyw3vyj39",
+    "status": "upcoming"
+  },
+  {
+    "title": "3rd Mid Valley Science and IT Expo",
+    "location": "Mid Valley SS and College, Suryabinayak, Bhaktapur",
+    "event_date": {
+      "start": "2026-12-21",
+      "end": "2026-12-22"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": null,
+    "is_onsite": true,
+    "presence": "offline",
+    "tags": [
+      "education",
+      "community",
+      "local",
+      "tech",
+      "robotics"
+    ],
+    "description": "Mid Valley Science and IT Expo invites student innovators to showcase projects on smart cities, energy, and health, competing for prizes and inspiring the public.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjWbNrMkeP8myf5nKd9tXM0SDFlVBh3pTR6Zau/722x722",
+    "type": [
+      "meetups",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmx6zrvo40004k61nolqfsv79",
+    "status": "upcoming"
+  },
+  {
+    "title": "HackFest 2026",
+    "location": "Lumbini Technological University, Nepalgunj",
+    "event_date": {
+      "start": "2026-12-24",
+      "end": "2026-12-26"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "Rs 2,500/team",
+    "is_onsite": true,
+    "presence": "offline",
+    "tags": [
+      "ai",
+      "health",
+      "community",
+      "tech",
+      "engineering",
+      "environment",
+      "pitching"
+    ],
+    "description": "Join 500+ students at Lumbini Technological University this December 24–26, 2026 for a 36-hour beginner friendly hackathon to turn bold ideas into real tech!",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjtVPo9Bf9humZ1o6f2ydkLXsJFI7xa5zqcRWM/760x760",
+    "type": [
+      "hackathons",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmwltcruh00045f0qm0gpf8bm",
+    "status": "upcoming"
+  },
+  {
+    "title": "AWS Student Community Day Pokhara 2026",
+    "location": "Safal Banquet, Amarsingh-12, Pokhara",
+    "event_date": {
+      "start": "2026-12-26",
+      "end": "2026-12-26"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": true,
+    "presence": "offline",
+    "tags": [
+      "tech",
+      "education",
+      "devops",
+      "community",
+      "networking",
+      "free"
+    ],
+    "description": "AWS Student Community Day Pokhara is a free, full day student-led conference packed with workshops, networking, career guidance, and hands‑on cloud labs.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTj2mCQYaqXSxzpiTehQKu0HEgl753DdLZ1jWYG/798x800",
+    "type": [
+      "workshops",
+      "meetups",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmwp4iqrj0002qb5j881ad5ux",
+    "status": "upcoming"
+  },
+  {
+    "title": "Godawari Hacks 2.0",
+    "location": "Itahari-6, Sunsari, Nepal",
+    "event_date": {
+      "start": "2026-12-26",
+      "end": "2026-12-27"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "Rs 2500",
+    "is_onsite": true,
+    "presence": "offline",
+    "tags": [
+      "web",
+      "ai",
+      "tech",
+      "mobiledevelopment"
+    ],
+    "description": "Godawari Hacks is the biggest highschool hackathon in Koshi Province, Nepal. It brings together 30+ teams of passionate students for an epic 24-hour coding marathon at Sushma Godawari College.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjGBrxPo2U8RQKEPWNIu1lSLryzmFfCvY0ghn2/608x717",
+    "type": [
+      "hackathons",
+      "workshops"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmxefu19n000413txw1afm63i",
+    "status": "upcoming"
+  },
+  {
+    "title": "From Data Engineering to Generative AI: Explore the Future with Databricks",
+    "location": "Online",
+    "event_date": {
+      "start": "2026-12-27",
+      "end": "2026-12-27"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": false,
+    "presence": "online",
+    "tags": [
+      "ai",
+      "tech",
+      "dataanalysis",
+      "education",
+      "free",
+      "online"
+    ],
+    "description": "A Practical Introduction to Modern Data Engineering, Databricks, and Generative AI: a free, hands-on online webinar brought to you by Dlytica Academy and the Databricks Nepal Community.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjL6ySfnWjkBZY0Fdn9vwG5lJ23q4KUMAXQg6f/640x800",
+    "type": [
+      "workshops",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmx8m0nbu0004u1xj7wqvwpcv",
+    "status": "upcoming"
+  },
+  {
+    "title": "ANAIS Student Ambassador Program 2026",
+    "location": "Kathmandu World School, Suryabinayanak, Kathmandu",
+    "event_date": {
+      "start": "2026-12-28",
+      "end": "2027-01-07"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": true,
+    "presence": "hybrid",
+    "tags": [
+      "ai",
+      "education",
+      "community",
+      "networking"
+    ],
+    "description": "Join the ANAIS 2026 Student Ambassador program, represent your campus, promote AI, expand your network, develop leadership, and boost your resume.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTj9UZ1rJpGP3T2XwU7RnDdmhE5pOgste4LJiAN/745x800",
+    "type": [
+      "workshops",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmu3hej9x0000k9g8gygr6mhb",
+    "status": "upcoming"
+  },
+  {
+    "title": "7th Annual Nepal AI School (ANAIS)",
+    "location": "Kathmandu World School, Suryabinayak, Kathmandu",
+    "event_date": {
+      "start": "2026-12-28",
+      "end": "2027-01-07"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "Varies (see fee structure)",
+    "is_onsite": true,
+    "presence": "offline",
+    "tags": [
+      "ai",
+      "education",
+      "community",
+      "networking",
+      "startup",
+      "entrepreneurship"
+    ],
+    "description": "Join the 7th Annual Nepal AI School for an 11‑day immersive AI experience, featuring expert lectures, labs, hackathons, scholarships, and networking in Kathmandu.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjWU9Xb3eP8myf5nKd9tXM0SDFlVBh3pTR6Zau/587x760",
+    "type": [
+      "hackathons",
+      "workshops",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmu3ie70t0002k9g8eu716dk1",
+    "status": "upcoming"
+  },
+  {
+    "title": "Codeavour 8.0: From Nepal to the World",
+    "location": "Kathmandu, Nepal",
+    "event_date": {
+      "start": "2027-01-01",
+      "end": "2027-05-31"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "Rs 1,500/student",
+    "is_onsite": true,
+    "presence": "offline",
+    "tags": [
+      "ai",
+      "robotics",
+      "global",
+      "tech",
+      "education",
+      "community"
+    ],
+    "description": "Codeavour 8.0 invites Nepal’s young innovators (7‑18) to showcase AI, coding, and robotics projects, compete nationally and internationally, represent Nepal on a tech stage while exploring culture and heritage together.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTj8QvL02gq6t3vKOapAV4gmHXFkCS1d0zZBGrU/608x721",
+    "type": [
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmwqi01430002nwruov6d18a6",
+    "status": "upcoming"
+  },
+  {
+    "title": "BIC Hackathon V5.0",
+    "location": "Boston International College, Bharatpur-10, Chitwan",
+    "event_date": {
+      "start": "2027-01-09",
+      "end": "2027-01-11"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "Rs 2,000 (early bird) / Rs 2,500 (regular)",
+    "is_onsite": true,
+    "presence": "offline",
+    "tags": [
+      "tech",
+      "community",
+      "education"
+    ],
+    "description": "BIC Hackathon V5.0 invites Nepal’s +2 and bachelor students to build resilient tech solutions over 48 hours, competing for an NPR 80,000 prize at Boston International College.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjCjrPu7UVUoNwVS69thjdRGMfYeBZskgPlxum/759x760",
+    "type": [
+      "hackathons",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmwz7ledu0002kex8y5gpcdwh",
+    "status": "upcoming"
+  },
+  {
+    "title": "LibreDots Unconference 2027",
+    "location": "Hotel Dragon and Banquet, Hetauda",
+    "event_date": {
+      "start": "2027-01-17",
+      "end": "2027-01-17"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "Free (registration required)",
+    "is_onsite": true,
+    "presence": "offline",
+    "tags": [
+      "ai",
+      "web",
+      "tech",
+      "devops",
+      "cybersecurity",
+      "community",
+      "global",
+      "free",
+      "startup"
+    ],
+    "description": "LibreDots brings student communities, open-source groups, and educators from across Nepal into one room.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjUjlJWJBI6CfPhcdEWGKAjNrFl9nbyR3Vo5pw/760x760",
+    "type": [
+      "meetups",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmx5pi0li0002kwnlrfabc98d",
+    "status": "upcoming"
+  },
+  {
+    "title": "WordCamp Nepal 2027",
+    "location": "Siddhartha Cottage, Nepalgunj",
+    "event_date": {
+      "start": "2027-01-29",
+      "end": "2027-01-30"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "Rs 1200",
+    "is_onsite": false,
+    "presence": "online",
+    "tags": [
+      "tech",
+      "community",
+      "networking",
+      "web",
+      "global",
+      "pitching"
+    ],
+    "description": "WordCamp Nepal 2027 brings together developers, creators, and enthusiasts to share knowledge, foster mentorship, and shape the future of the global WordPress community. Connect, collaborate, and grow.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTj5f6Qya87zFA9fGIpYj6N1DReMoXqtC4TaSLn/709x679",
+    "type": [
+      "workshops",
+      "meetups",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmw7hydo60004129bpuxxs0qj",
+    "status": "upcoming"
+  },
+  {
+    "title": "Zerone 2027 Technical Article Writing Competition",
+    "location": "Online (The Zerone Medium Publication)",
+    "event_date": {
+      "start": "2027-12-20",
+      "end": "2027-12-20"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": false,
+    "presence": "online",
+    "tags": [
+      "tech",
+      "engineering",
+      "education",
+      "online",
+      "free",
+      "community",
+      "literature"
+    ],
+    "description": "Join Zerone 2027 Technical Article Competition to demystify cutting‑edge tech. Write clear, engaging pieces on EE, ECE, or software engineering and win cash prizes and magazine feature.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjivb6jSO3oKd0cVfW2RqtDsHNP4wTX8YA6By9/608x705",
+    "type": [
+      "hackathons",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmxei2961000b43mn621tp8ud",
+    "status": "upcoming"
+  },
+  {
+    "title": "Cloud9 x JetBrains: Sky's The Limit Hackathon 2026",
+    "location": "Online (global)",
+    "event_date": {
+      "start": "2026-11-17",
+      "end": "2027-01-12"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": false,
+    "presence": "online",
+    "tags": [
+      "tech",
+      "ai",
+      "online",
+      "community",
+      "global",
+      "gaming"
+    ],
+    "description": "Join the Cloud9 x JetBrains Hackathon to build AI‑powered esports tools, win $25K, JetBrains subscriptions, GDC tickets, and exclusive Cloud9 gear! Free entry, global participants.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjXbISodrqwfTjOsybvlkWM2S8QnHuDRZ3pa17/722x722",
+    "type": [
+      "hackathons",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmwm2qwlx0003otifwb8urgw4",
+    "status": "ongoing"
+  },
+  {
+    "title": "Databaricks Launchpad",
+    "location": "Lalitpur",
+    "event_date": {
+      "start": "2026-12-01",
+      "end": "2027-02-07"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": null,
+    "is_onsite": true,
+    "presence": "hybrid",
+    "tags": [
+      "ai",
+      "tech",
+      "dataanalysis",
+      "free",
+      "engineering",
+      "community"
+    ],
+    "description": "GritFeat Databricks Launchpad is a 10-week virtual program by GritFeat Solutions, a Databricks Partner, designed for fresh graduates and final-year students to build practical Data & AI skills.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTj2P2VIrqXSxzpiTehQKu0HEgl753DdLZ1jWYG/640x800",
+    "type": [
+      "workshops",
+      "meetups",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmvakcz3o0000121u69aobhg3",
+    "status": "ongoing"
+  },
+  {
+    "title": "Twilio Voice AI Hackathon",
+    "location": "Devpost",
+    "event_date": {
+      "start": "2026-12-01",
+      "end": "2027-01-25"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": false,
+    "presence": "online",
+    "tags": [
+      "ai",
+      "tech",
+      "online",
+      "global",
+      "community"
+    ],
+    "description": "Join the Twilio Voice AI Hackathon to build real-time voice agents, compete for $30,000 prizes, and showcase innovative AI-powered phone experiences.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjEdeEaIA7VSHYTlhIxgK5QmPNo9qEk6c8z3jp/400x400",
+    "type": [
+      "hackathons",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmx62qdp90000oyif551dyvvi",
+    "status": "ongoing"
+  },
+  {
+    "title": "Amplify Your Ideas Hackathon",
+    "location": "Online (global)",
+    "event_date": {
+      "start": "2026-12-07",
+      "end": "2027-02-22"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": false,
+    "presence": "online",
+    "tags": [
+      "tech",
+      "web",
+      "online",
+      "global",
+      "startup",
+      "entrepreneurship",
+      "free"
+    ],
+    "description": "Join the Amplify Your Ideas Hackathon to build web apps with AWS Amplify, compete for $100k cash and $50k credits, and showcase your innovation globally.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjbRG7AtSQnULGupAtgZ8vCorJ6S92NKz7hVBl/800x800",
+    "type": [
+      "hackathons"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmxbw2bj800042uquiy4uz926",
+    "status": "ongoing"
+  },
+  {
+    "title": "National Business Case Study Competition 2027",
+    "location": "Skill Hero, Kathmandu, Nepal",
+    "event_date": {
+      "start": "2026-11-18",
+      "end": "2027-01-18"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": true,
+    "presence": "hybrid",
+    "tags": [
+      "business",
+      "education",
+      "community",
+      "local",
+      "free",
+      "online",
+      "hybrid"
+    ],
+    "description": "National Business Case Study Competition invites Nepal's +2, undergraduate and graduate students to research, analyze, and present innovative solutions for local enterprises, competing for cash prize and publication nationwide recognition.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjBeUUjKGiDYa2Xd0614kqcyEjxzuFLrZpWTmw/722x722",
+    "type": [
+      "hackathons",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmxalcu2i0005y1j3vlir31h4",
+    "status": "ongoing"
+  },
+  {
+    "title": "Junior Mathematics Olympiad Camp (JMOC) 2026",
+    "location": "Online",
+    "event_date": {
+      "start": "2026-11-28",
+      "end": "2027-02-07"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "Rs 250 (financial aid available)",
+    "is_onsite": false,
+    "presence": "online",
+    "tags": [
+      "education",
+      "community",
+      "online"
+    ],
+    "description": "Join JMOC 2026, a two‑month online math camp for Grades 8‑10, offering mentorship, lectures preparation towards Olympiad.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjU2DvU4UBI6CfPhcdEWGKAjNrFl9nbyR3Vo5p/670x760",
+    "type": [
+      "hackathons",
+      "workshops",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmvvv2fkv0000nvicju839gub",
+    "status": "ongoing"
+  },
+  {
+    "title": "Robotics in Industry: Exploring Robotics, AI, and Agricultural Applications",
+    "location": "Google Meet",
+    "event_date": {
+      "start": "2026-12-08",
+      "end": "2026-12-08"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": false,
+    "presence": "online",
+    "tags": [
+      "ai",
+      "engineering",
+      "tech",
+      "community",
+      "online"
+    ],
+    "description": "Join a free online seminar where Dr. Manoj Karkee reveals how robotics and AI are revolutionizing agricultural engineering, offering insights for students, researchers, and tech enthusiasts.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjkcUhCNJDeWApaoNh4nQMRr1SgUKVyqxj8Lud/722x706",
+    "type": [
+      "meetups",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmx6zzsty00042stc2my95qzz",
+    "status": "past"
+  },
+  {
+    "title": "AWS Cloud Foundations to Production-Ready Architecture: 3-Day Hands-on Bootcamp",
+    "location": "IOE, Thapathali Campus",
+    "event_date": {
+      "start": "2026-12-07",
+      "end": "2026-12-09"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": true,
+    "presence": "offline",
+    "tags": [
+      "devops",
+      "tech",
+      "ai",
+      "physical",
+      "free",
+      "global",
+      "engineering"
+    ],
+    "description": "A 3-day hands-on AWS bootcamp covering cloud fundamentals, core AWS services, and production-ready cloud architecture.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjBMRNFXGiDYa2Xd0614kqcyEjxzuFLrZpWTmw/760x760",
+    "type": [
+      "workshops"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmwls4pnm0004riyvn73gafz8",
+    "status": "past"
+  },
+  {
+    "title": "Maths Mania 2026",
+    "location": "St. Xavier’s College, Loyola Campus",
+    "event_date": {
+      "start": "2026-12-06",
+      "end": "2026-12-06"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "Rs 1,500/team (Grades 9‑10), Rs 1,800/team (A Level)",
+    "is_onsite": true,
+    "presence": "offline",
+    "tags": [
+      "education",
+      "community",
+      "local"
+    ],
+    "description": "Math Mania 2026 unites junior and A Level students in a thrilling nationwide math competition, testing logic, speed and creativity on December 6 at St Xavier’s College.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTj8U7fl6gq6t3vKOapAV4gmHXFkCS1d0zZBGrU/608x716",
+    "type": [
+      "hackathons",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmx5lw3wi0002g7nkvzyxk7kd",
+    "status": "past"
+  },
+  {
+    "title": "Agents of Change: Buildathon",
+    "location": "Kathmandu",
+    "event_date": {
+      "start": "2026-12-05",
+      "end": "2026-12-05"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": false,
+    "presence": "online",
+    "tags": [
+      "tech",
+      "networking",
+      "community",
+      "ai"
+    ],
+    "description": "Got a cool AI idea or want to make your daily work easier? Join GDG Kathmandu at DevFest Nepal 2026 for a fun, stress-free day of building. Grab your seat now!",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjXWWuAIXrqwfTjOsybvlkWM2S8QnHuDRZ3pa1/638x702",
+    "type": [
+      "hackathons",
+      "meetups",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmwllbid50004jxcgr2oefhjq",
+    "status": "past"
+  },
+  {
+    "title": "Intro to OpenInfra & OpenStack",
+    "location": "Fusemachines, Mid-Baneshwor, Kathmandu",
+    "event_date": {
+      "start": "2026-12-04",
+      "end": "2026-12-04"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": true,
+    "presence": "offline",
+    "tags": [
+      "tech",
+      "community",
+      "devops",
+      "networking",
+      "engineering"
+    ],
+    "description": "Join Nepal's first OpenInfra meetup to explore OpenStack and open infrastructure, network with enthusiasts, and kickstart your open-source journey.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjuRzfNQG1nIXAgb8aDPqW1SsQGdevkh60Yzo3/760x760",
+    "type": [
+      "meetups",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmx33z89f0004a8sgk7mtgt5i",
+    "status": "past"
+  },
+  {
+    "title": "AWS Student Community Day Dhulikhel 2026",
+    "location": "Kathmandu University, Dhulikhel",
+    "event_date": {
+      "start": "2026-12-04",
+      "end": "2026-12-04"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": true,
+    "presence": "offline",
+    "tags": [
+      "devops",
+      "community",
+      "tech",
+      "education",
+      "networking",
+      "ai",
+      "web"
+    ],
+    "description": "Connect with students, developers and cloud experts at AWS Student Community Day Dhulikhel 2026. Network, share knowledge and build lasting tech connections at Kathmandu University, Dhulikhel.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjqAE4YplVfZr87osAYxu4HDlmvSQOMPceR3Jh/608x760",
+    "type": [
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmw4mivbb0004g9wap99zr1fp",
+    "status": "past"
+  },
+  {
+    "title": "AWS re:Invent Watch & Build Party Nepal",
+    "location": "Anupam Foodland, Battisputali, Kathmandu",
+    "event_date": {
+      "start": "2026-12-04",
+      "end": "2026-12-04"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": true,
+    "presence": "offline",
+    "tags": [
+      "tech",
+      "community",
+      "local",
+      "networking",
+      "free",
+      "devops"
+    ],
+    "description": "Join Nepal's AWS community for a free evening of re:Invent keynotes, hands‑on labs, and networking in Kathmandu. Open to students, beginners, and seasoned builders alike.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjQFe9rqjcrSdfDstpM8NqXgEyn4ujm1ZekGF5/639x756",
+    "type": [
+      "workshops",
+      "meetups",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmwu30pa0000432k26qrumsmk",
+    "status": "past"
+  },
+  {
+    "title": "HackTantra: CTF",
+    "location": "School of Engineering, Block-B, Bijayapur-26, Pokhara",
+    "event_date": {
+      "start": "2026-12-03",
+      "end": "2026-12-04"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "Rs 100-150",
+    "is_onsite": true,
+    "presence": "offline",
+    "tags": [
+      "cybersecurity",
+      "education",
+      "community",
+      "tech"
+    ],
+    "description": "Two‑day CTF at Pokhara University challenges beginners and experts to solve cybersecurity puzzles, learn through webinars, and compete for top spots on the leaderboard.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTj4RPL2VxbfJtwHeACUaQEVR6YyujiW1mxXM53/608x760",
+    "type": [
+      "hackathons",
+      "workshops",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmwz6ykzo0004q951l1cpikuc",
+    "status": "past"
+  },
+  {
+    "title": "Getting Started with AWS: Your Cloud Journey Begins",
+    "location": "Online (Google Meet)",
+    "event_date": {
+      "start": "2026-12-03",
+      "end": "2026-12-03"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": false,
+    "presence": "online",
+    "tags": [
+      "tech",
+      "education",
+      "online",
+      "free"
+    ],
+    "description": "Join a free 1‑hour online workshop introducing cloud basics, AWS services, and hands‑on demos for beginners. Perfect start to your cloud career.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjbf4h3GPSQnULGupAtgZ8vCorJ6S92NKz7hVB/640x800",
+    "type": [
+      "workshops",
+      "meetups"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmwxb270h0004k93dtk4mnbbz",
+    "status": "past"
+  },
+  {
+    "title": "AI Powered SEO Workshop",
+    "location": "Google Meet (online)",
+    "event_date": {
+      "start": "2026-12-03",
+      "end": "2026-12-05"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "Rs 100 (CFC Members) / Rs 150 (Non-members)",
+    "is_onsite": false,
+    "presence": "online",
+    "tags": [
+      "ai",
+      "web",
+      "tech",
+      "education",
+      "online",
+      "community"
+    ],
+    "description": "Join a 3‑day AI‑powered SEO workshop to master fundamentals, advanced strategies, and AI tools, with hands‑on practice and chances to win an internship or full refund.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjNZWuTgixLu294R05jGOUXEzDfb8C6sghvIHr/760x760",
+    "type": [
+      "workshops",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmx2qj7jo0004r2fg7x1fglm8",
+    "status": "past"
+  },
+  {
+    "title": "Cybersecurity Session: Information Security Governance",
+    "location": "Google Meet",
+    "event_date": {
+      "start": "2026-12-02",
+      "end": "2026-12-02"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": false,
+    "presence": "online",
+    "tags": [
+      "cybersecurity",
+      "tech",
+      "education",
+      "online"
+    ],
+    "description": "Join a free online session on Information Security Governance with expert Sushil Ojha, covering risk management, compliance, and career paths in cybersecurity.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjiVw3y2O3oKd0cVfW2RqtDsHNP4wTX8YA6By9/760x760",
+    "type": [
+      "workshops"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmx0kx6tn0004j0mp1qdfi3uo",
+    "status": "past"
+  },
+  {
+    "title": "National Youth Summit 2026",
+    "location": "Nepal Academy, Kathmandu",
+    "event_date": {
+      "start": "2026-11-29",
+      "end": "2026-11-30"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": true,
+    "presence": "offline",
+    "tags": [
+      "community",
+      "local",
+      "education",
+      "networking"
+    ],
+    "description": "Join the National Youth Summit 2026 in Kathmandu to empower young leaders, co‑create digital civic solutions, and shape Nepal’s democratic future.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjVcrwu64Q37Yns0CP4k2JbBwW5KlE1gyraTe8/760x760",
+    "type": [
+      "meetups",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmwtht3y30006e06zic29itl4",
+    "status": "past"
+  },
+  {
+    "title": "Hack The Box Meetup: Kathmandu – Learn, Hack & Connect",
+    "location": "Islington College, LT 08 (Alumni Block), Kathmandu",
+    "event_date": {
+      "start": "2026-11-28",
+      "end": "2026-11-28"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": true,
+    "presence": "offline",
+    "tags": [
+      "cybersecurity",
+      "tech",
+      "community",
+      "education",
+      "local"
+    ],
+    "description": "Join us in Kathmandu for a hands‑on Hack The Box meetup. Learn ethical hacking, solve labs, and network with fellow cyber enthusiasts. Free, beginner‑friendly, and limited seats!",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjVhxDtQ37Yns0CP4k2JbBwW5KlE1gyraTe8mq/760x760",
+    "type": [
+      "hackathons",
+      "workshops",
+      "meetups",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmww2ep6v00028q0avhrczzwh",
+    "status": "past"
+  },
+  {
+    "title": "Road to DevFest Nepal 2026: Online Workshop Series #2",
+    "location": "Online",
+    "event_date": {
+      "start": "2026-11-28",
+      "end": "2026-11-28"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": false,
+    "presence": "online",
+    "tags": [
+      "tech",
+      "web",
+      "mobiledevelopment",
+      "engineering",
+      "community",
+      "online",
+      "networking",
+      "free"
+    ],
+    "description": "Join GDG Kathmandu's online workshop series to explore modern dev tools, get DevFest insights, and prep for the Buildathon. Free, interactive, and perfect for all skill levels.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjm8kTfq4W6sSABi9xU75bOMJXyZLjGwT2DQpk/638x771",
+    "type": [
+      "hackathons",
+      "workshops",
+      "meetups",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmwu3d3zk000487gmyxzba2qd",
+    "status": "past"
+  },
+  {
+    "title": ".NET Conf 2026 – Kathmandu",
+    "location": "Ambition Guru, Kathmandu",
+    "event_date": {
+      "start": "2026-11-28",
+      "end": "2026-11-28"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": false,
+    "presence": "online",
+    "tags": [
+      "tech",
+      "education",
+      "networking",
+      "devops",
+      "community"
+    ],
+    "description": "Join fellow developers in Kathmandu for .NET Conf 2026, a free in-person event featuring expert talks, Q&A sessions, and networking to learn about the latest updates in .NET.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjvpSkAMXmEuzhkQvb8SyT1LZ26MnCD5xqGNtF/760x760",
+    "type": [
+      "workshops",
+      "meetups",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmwt3chh700044xl3baczb9tq",
+    "status": "past"
+  },
+  {
+    "title": "AWS Student Community Day Kathmandu 2026",
+    "location": "LBEF College, Maitidevi, Kathmandu",
+    "event_date": {
+      "start": "2026-11-28",
+      "end": "2026-11-28"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": true,
+    "presence": "offline",
+    "tags": [
+      "devops",
+      "engineering",
+      "tech",
+      "community",
+      "ai",
+      "web",
+      "free"
+    ],
+    "description": "AWS Student Community Day Kathmandu 2026 is a one-day, student-led event bringing together students, cloud enthusiasts, technology professionals, community leaders, and industry experts from Kathmandu",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjQFKEXWjcrSdfDstpM8NqXgEyn4ujm1ZekGF5/640x800",
+    "type": [
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmvskxfei0000gsp37j9kg0bp",
+    "status": "past"
+  },
+  {
+    "title": "2-Week Databricks data & AI Bootcamp 2026",
+    "location": "Microsoft Teams (Live Online)",
+    "event_date": {
+      "start": "2026-11-28",
+      "end": "2026-12-06"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": false,
+    "presence": "online",
+    "tags": [
+      "ai",
+      "tech",
+      "engineering",
+      "community",
+      "networking",
+      "online",
+      "education"
+    ],
+    "description": "Professional with 3+ years of experience after bachelor degree? Take your Databricks expertise to the next level with our intensive, instructor-led technical bootcamp!",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTj8uwUdSgq6t3vKOapAV4gmHXFkCS1d0zZBGrU/760x760",
+    "type": [
+      "workshops",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmwm3mkb90004pvo7d3h7xtr7",
+    "status": "past"
+  },
+  {
+    "title": "Inside AWS EC2: From Server Setup to Application Deployment",
+    "location": "Online",
+    "event_date": {
+      "start": "2026-11-28",
+      "end": "2026-11-28"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": false,
+    "presence": "online",
+    "tags": [
+      "online",
+      "tech",
+      "education",
+      "community"
+    ],
+    "description": "Join senior DevOps engineer Kushal Subedi for a hands‑on online workshop mastering AWS EC2 server setup and full application deployment. Free, interactive, and perfect for cloud enthusiasts.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjlOrWg6F8mvMGw6BYSlLxnTaruOVzIR54dJqf/639x770",
+    "type": [
+      "workshops",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmwt3szet0002e82u8chvwame",
+    "status": "past"
+  },
+  {
+    "title": "Road to WordCamp Nepal 2027",
+    "location": "Virtual Technology Pvt. Ltd., Rastra Bank Road, Pokhara",
+    "event_date": {
+      "start": "2026-11-27",
+      "end": "2026-11-27"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": true,
+    "presence": "offline",
+    "tags": [
+      "community",
+      "local",
+      "education",
+      "tech",
+      "networking"
+    ],
+    "description": "Join the Pokhara WordPress community for a free meetup discussing WordCamp Nepal 2027, featuring expert Dipak Paneru and insights on contributing, sponsoring, and attending.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTj8x3oj3gq6t3vKOapAV4gmHXFkCS1d0zZBGrU/760x667",
+    "type": [
+      "workshops",
+      "meetups",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmwx4cyed0002juu0l71h0lqi",
+    "status": "past"
+  },
+  {
+    "title": "Beyond Classrooms",
+    "location": "Conference Hall, ACEM, Kalanki, Kathmandu",
+    "event_date": {
+      "start": "2026-11-26",
+      "end": "2026-11-26"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": true,
+    "presence": "offline",
+    "tags": [
+      "ai",
+      "education",
+      "tech",
+      "community",
+      "devops",
+      "engineering"
+    ],
+    "description": "Bridge the gap between textbooks and the tech industry! Join IEEE ACEM and Women Engineers Nepal on Nov 26 to explore career readiness, cloud computing, and digital engineering.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjndjsUYaYW3R9LCEytg0MvVOUz5xklSpBhuif/635x765",
+    "type": [
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmww0qrvy000dk4yr628bhdj0",
+    "status": "past"
+  },
+  {
+    "title": "Theory in the Age of Unsafe AI",
+    "location": "Online",
+    "event_date": {
+      "start": "2026-11-26",
+      "end": "2026-11-26"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": false,
+    "presence": "online",
+    "tags": [
+      "ai",
+      "tech",
+      "education",
+      "online",
+      "community"
+    ],
+    "description": "Join for a compelling talk on why theoretical AI is vital for safety, exploring history, learning theory frontiers, and future research directions.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjnu6tKzaYW3R9LCEytg0MvVOUz5xklSpBhuif/639x739",
+    "type": [
+      "meetups",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmwpvbcd20004zbfrgmaluwmr",
+    "status": "past"
+  },
+  {
+    "title": "Genie Everywhere: From Data-Smart Coworker to Any Agent",
+    "location": "Lalitpur (Online)",
+    "event_date": {
+      "start": "2026-11-24",
+      "end": "2026-11-24"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": false,
+    "presence": "online",
+    "tags": [
+      "ai",
+      "engineering",
+      "community",
+      "free",
+      "dataanalysis"
+    ],
+    "description": "This session is about asking questions of that data in plain language and getting trusted answers back. This is A tour of Genie One, Genie Agents, Genie Ontology, and the Genie One MCP Server",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjXIlqcErqwfTjOsybvlkWM2S8QnHuDRZ3pa17/540x675",
+    "type": [
+      "workshops",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmvaknvy30008121ulfpn4wbm",
+    "status": "past"
+  },
+  {
+    "title": "Beyond the Classroom: From Skills to Opportunities",
+    "location": "School of Engineering, Bijayapur-26, Pokhara University",
+    "event_date": {
+      "start": "2026-11-23",
+      "end": "2026-11-23"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": true,
+    "presence": "offline",
+    "tags": [
+      "education",
+      "tech",
+      "community",
+      "local",
+      "free"
+    ],
+    "description": "Join us for a dynamic session bridging academics and real‑world tech careers, freelancing tips, and product development insights. Free, local, and open to all students!",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjVc8tt8OQ37Yns0CP4k2JbBwW5KlE1gyraTe8/608x724",
+    "type": [
+      "workshops",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmwpvltfv0002ou7o9kh4g0s3",
+    "status": "past"
+  },
+  {
+    "title": "Online Article Writing Competition",
+    "location": "Medium",
+    "event_date": {
+      "start": "2026-11-23",
+      "end": "2026-11-23"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": false,
+    "presence": "online",
+    "tags": [
+      "literature",
+      "community"
+    ],
+    "description": "Put your thoughts in words in the Online Article Writing Competition 2027 by The Zerone. Explore captivating themes, win from an NPR 20,000 prize pool.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjr8E2pKLSOglbE0LkcT5DUmj1FNHwf9y3qRud/760x760",
+    "type": [
+      "hackathons",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmw9hrx9f0004nyrqyxiyn1m3",
+    "status": "past"
+  },
+  {
+    "title": "Hacking for Youth Employment in Digital Nepal",
+    "location": "Hybrid (Virtual + Residential)",
+    "event_date": {
+      "start": "2026-11-22",
+      "end": "2026-11-24"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": true,
+    "presence": "hybrid",
+    "tags": [
+      "tech",
+      "community",
+      "education",
+      "entrepreneurship",
+      "startup",
+      "hybrid"
+    ],
+    "description": "Empowering Nepal's women innovators to tackle youth unemployment through a hybrid hackathon, offering mentorship, prizes, and real-world impact across three challenge tracks.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjfh4O2FUX4hNxKH0Sdo1R7QJzgq8UmunyGVbs/722x722",
+    "type": [
+      "hackathons",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmucspyhm0003ppg8rjkzzwvg",
+    "status": "past"
+  },
+  {
+    "title": "Beginners' Guide to Freelancing, Tech Career & The Journey From Ideas To Products",
+    "location": "Online",
+    "event_date": {
+      "start": "2026-11-22",
+      "end": "2026-11-22"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": false,
+    "presence": "online",
+    "tags": [
+      "tech",
+      "education",
+      "online",
+      "community",
+      "business"
+    ],
+    "description": "Join i-CES for a beginner-friendly online session unlocking freelancing insights, tech career paths, and turning ideas into real products. No experience needed!",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjRDsPyPCQgcoIUd2JTBYPGf4NX1LjaH3h7syw/608x760",
+    "type": [
+      "workshops",
+      "meetups",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmwp29gr800042b2e42rncntk",
+    "status": "past"
+  },
+  {
+    "title": "BootCamp Shrinkhala",
+    "location": "Kathmandu",
+    "event_date": {
+      "start": "2026-11-22",
+      "end": "2026-11-28"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": false,
+    "presence": "online",
+    "tags": [
+      "web",
+      "ai",
+      "tech",
+      "graphicdesign",
+      "engineering",
+      "global",
+      "education",
+      "networking",
+      "free",
+      "online"
+    ],
+    "description": "BootCamp Shrinkhala is a 7-day beginner-friendly program empowering students with practical AI, digital, creative, and programming skills through hands-on learning, projects, and collaboration.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjfKI2XIUX4hNxKH0Sdo1R7QJzgq8UmunyGVbs/760x760",
+    "type": [
+      "workshops"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmw7gkpr300047gccjo6i4hwn",
+    "status": "past"
+  },
+  {
+    "title": "Building for Scale: Choosing the Right AWS Services as Your Product Evolves",
+    "location": "Online",
+    "event_date": {
+      "start": "2026-11-21",
+      "end": "2026-11-21"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": false,
+    "presence": "online",
+    "tags": [
+      "tech",
+      "online",
+      "education",
+      "community",
+      "devops",
+      "engineering"
+    ],
+    "description": "Join AWS Serverless Hero Avinash Dalvi online to learn how to select the right AWS services for scaling your product, with practical tips for developers and cloud engineers.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjheLoRe7tNXzawdxuByIObAlCLS870jUhemKF/639x750",
+    "type": [
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmwomgonf0004vw9z03w96qdu",
+    "status": "past"
+  },
+  {
+    "title": "BSides Kathmandu",
+    "location": "Lemon Tree Premier, Budhanilkantha, Kathmandu",
+    "event_date": {
+      "start": "2026-11-21",
+      "end": "2026-11-21"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "Starting Rs 1,900",
+    "is_onsite": true,
+    "presence": "offline",
+    "tags": [
+      "cybersecurity",
+      "tech",
+      "community",
+      "education",
+      "networking",
+      "global"
+    ],
+    "description": "Join Nepal's first Security BSides conference on Nov 21, 2026. Hands‑on workshops, CTF arena, rookie stage, and open‑source showcase for all cyber enthusiasts!",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjhncp3Vr7tNXzawdxuByIObAlCLS870jUhemK/760x760",
+    "type": [
+      "hackathons",
+      "workshops",
+      "meetups",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmw1t0saq0000qaifqrija017",
+    "status": "past"
+  },
+  {
+    "title": "Road to DevFest Nepal 2026: Online Workshop Series #1",
+    "location": "Online",
+    "event_date": {
+      "start": "2026-11-21",
+      "end": "2026-11-21"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": false,
+    "presence": "online",
+    "tags": [
+      "ai",
+      "tech",
+      "community",
+      "networking",
+      "devops",
+      "engineering"
+    ],
+    "description": "Get ready to kick off the journey toward DevFest Nepal 2026 with an engaging online workshop series organized by GDG Kathamandu.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjWr8H70eP8myf5nKd9tXM0SDFlVBh3pTR6Zau/800x800",
+    "type": [
+      "workshops",
+      "meetups",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmw7intd00006vuytaal4sxv2",
+    "status": "past"
+  },
+  {
+    "title": "PostgreSQL Conference Nepal 2026",
+    "location": "IOE Pulchowk Campus, Tribhuvan University, Nepal",
+    "event_date": {
+      "start": "2026-11-20",
+      "end": "2026-11-21"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "Rs 3000",
+    "is_onsite": true,
+    "presence": "offline",
+    "tags": [
+      "tech",
+      "community",
+      "education",
+      "local",
+      "networking"
+    ],
+    "description": "Join Nepal's premier PostgreSQL Conference 2026 for two days of expert talks, hands‑on workshops, and networking. Perfect for students, professionals, and enthusiasts.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTj8y0rmCgq6t3vKOapAV4gmHXFkCS1d0zZBGrU/685x800",
+    "type": [
+      "workshops",
+      "meetups",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmvrlknl30000peie0ukli1oq",
+    "status": "past"
+  },
+  {
+    "title": "Career Aarambha: Your First Step into Tech!",
+    "location": "Lumbini City College, Drivertole, Rupandehi",
+    "event_date": {
+      "start": "2026-11-20",
+      "end": "2026-11-20"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": true,
+    "presence": "offline",
+    "tags": [
+      "education",
+      "tech",
+      "community",
+      "local"
+    ],
+    "description": "Join Career Aarambha to explore IT pathways, learn essential skills, and network with industry mentors—your first step toward a thriving tech career!",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjACarno9Pxpj6kOt1bgVCRDLuhlGdofnWyvIN/638x727",
+    "type": [
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmwon3jxa000411x6alagb37w",
+    "status": "past"
+  },
+  {
+    "title": "INNEX 2026: Innovate x Excellence",
+    "location": "School of Engineering, FWU, Mahendranagar, Kanchanpur",
+    "event_date": {
+      "start": "2026-11-20",
+      "end": "2026-11-22"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "Rs 2,000/team (post‑selection)",
+    "is_onsite": true,
+    "presence": "offline",
+    "tags": [
+      "tech",
+      "engineering",
+      "health",
+      "education",
+      "environment",
+      "cybersecurity",
+      "business"
+    ],
+    "description": "48 hour on‑site hackathon at Far Western University inviting students to build innovative prototypes across health, education, fintech and more, with mentorship and a 1.15  Lakh prize pool.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjLmif0SWjkBZY0Fdn9vwG5lJ23q4KUMAXQg6f/675x800",
+    "type": [
+      "hackathons"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmvwe7y5r0006qficwrxh3cea",
+    "status": "past"
+  },
+  {
+    "title": "Sunway Startup & Idea Fest 2026",
+    "location": "Anupam Foodland, Battisputali, Kathmandu",
+    "event_date": {
+      "start": "2026-11-19",
+      "end": "2026-11-20"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": true,
+    "presence": "offline",
+    "tags": [
+      "ai",
+      "community",
+      "tech",
+      "robotics",
+      "engineering",
+      "startup",
+      "entrepreneurship"
+    ],
+    "description": "Discover Nepal’s future of innovation at Startup & Idea Fest 2026, showcasing 150+ startups, AI, robotics, and space tech along with robotics competitions, conference and paper presentations.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTj7ywne0KeYTiransNmUq72W3HfxwkpM6Q1yGC/608x760",
+    "type": [
+      "hackathons",
+      "meetups",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmwlkb2sl0002st3af3cqci8w",
+    "status": "past"
+  },
+  {
+    "title": "Artificial Intelligence Olympiad of Nepal",
+    "location": "Online",
+    "event_date": {
+      "start": "2026-09-14",
+      "end": "2026-11-18"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": true,
+    "presence": "hybrid",
+    "tags": [
+      "ai",
+      "tech",
+      "dataanalysis",
+      "global",
+      "local",
+      "free",
+      "hybrid",
+      "online"
+    ],
+    "description": "AION is Nepal’s national AI Olympiad, selecting talented students for Team Nepal at the International Olympiad in Artificial Intelligence (IOAI). Free to register. Open to students across Nepal.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjF4JPKRBMhOLcf4kR1AyQxHdrg57MiIWjnPBY/760x760",
+    "type": [
+      "hackathons"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmvt27s450000qfn1s9z05n9b",
+    "status": "past"
+  },
+  {
+    "title": "NASA Space Apps Challenge 2026",
+    "location": "Global Event",
+    "event_date": {
+      "start": "2026-11-14",
+      "end": "2026-11-15"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": true,
+    "presence": "hybrid",
+    "tags": [
+      "tech",
+      "community",
+      "education",
+      "global",
+      "hybrid",
+      "engineering",
+      "environment"
+    ],
+    "description": "Join the global NASA Space Apps Challenge 2026, a hackathon empowering innovators to solve Earth and space problems with NASA data. Free, and open to all!",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjZkcul6hpMIPs6uRvbctfj2E4wQqJ9rzLohUg/760x760",
+    "type": [
+      "hackathons",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmvp131cy0000qtidqmehjx9h",
+    "status": "past"
+  },
+  {
+    "title": "Beyond Borders: Exploring Research Opportunities Overseas",
+    "location": "Online",
+    "event_date": {
+      "start": "2026-11-14",
+      "end": "2026-11-14"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": false,
+    "presence": "online",
+    "tags": [
+      "education",
+      "engineering",
+      "tech",
+      "global"
+    ],
+    "description": "Learn step by step strategies to navigate international graduate applications, contact professors and secure teaching or research assistantships to fund your overseas degree.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTj9RTQOCpGP3T2XwU7RnDdmhE5pOgste4LJiAN/760x760",
+    "type": [
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmwa3utrp0004134fhluhbtvi",
+    "status": "past"
+  },
+  {
+    "title": "EXCESS Data Fellowship 2026/27",
+    "location": "Datacamp",
+    "event_date": {
+      "start": "2026-11-14",
+      "end": "2026-11-14"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": false,
+    "presence": "online",
+    "tags": [
+      "ai",
+      "education",
+      "tech",
+      "community",
+      "dataanalysis",
+      "free"
+    ],
+    "description": "Launch your data career with the EXCESS Data Fellowship 2026/27. Gain free DataCamp premium access worth $399, expert mentorship, real projects and official certifications.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjGlmgwOk2U8RQKEPWNIu1lSLryzmFfCvY0ghn/760x760",
+    "type": [
+      "workshops",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmw5692yh0004kmswukashwbq",
+    "status": "past"
+  },
+  {
+    "title": "Reddit’s Game of the Day Hackathon",
+    "location": "Devpost",
+    "event_date": {
+      "start": "2026-11-12",
+      "end": "2026-12-09"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": false,
+    "presence": "online",
+    "tags": [
+      "tech",
+      "online",
+      "global",
+      "gaming",
+      "community",
+      "free"
+    ],
+    "description": "Join Reddit’s virtual Game of the Day Hackathon, build daily‑play games on Devvit, and compete for $35,000 in prizes from Nov 11‑Dec 8, 2026.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTj8SGh1mGgq6t3vKOapAV4gmHXFkCS1d0zZBGr/200x200",
+    "type": [
+      "hackathons",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmwdi3ro80003moifzfar40es",
+    "status": "past"
+  },
+  {
+    "title": "KUKUR TIHAR REEL CONTEST",
+    "location": "Nepal",
+    "event_date": {
+      "start": "2026-11-21",
+      "end": "2026-11-21"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "Free",
+    "is_onsite": false,
+    "presence": "online",
+    "tags": [
+      "culture",
+      "art",
+      "community"
+    ],
+    "description": "Celebrate the unconditional love and loyalty of your furry best friend this Kukur Tihar! Create an English reel, share Nepal’s sacred tradition with the world, and win NPR 1,00,000.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjbRmVI2SQnULGupAtgZ8vCorJ6S92NKz7hVBl/608x760",
+    "type": [
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmw22479200048zfzbbckco5r",
+    "status": "past"
+  },
+  {
+    "title": "Listen to the Stories of Entrepreneurs",
+    "location": "Online, Nepal",
+    "event_date": {
+      "start": "2026-11-05",
+      "end": "2026-11-05"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": false,
+    "presence": "online",
+    "tags": [
+      "tech",
+      "business",
+      "community",
+      "networking",
+      "education"
+    ],
+    "description": "Unlock your startup potential with real founder stories, interactive live guidance and GSEA Nepal 2026 application details. Join us online Thursday, November 5. Register free!",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjpbJXRPuOiayJ85c3eUGqxIFpkmMQhZTKltsH/640x800",
+    "type": [
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmw3ecyq80002u7dc3vo2qis9",
+    "status": "past"
+  },
+  {
+    "title": "The Future of Data & AI: From Data Engineering to AI Agents",
+    "location": "Google Meet, Lalitpur",
+    "event_date": {
+      "start": "2026-11-05",
+      "end": "2026-11-05"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "Free",
+    "is_onsite": false,
+    "presence": "online",
+    "tags": [
+      "ai",
+      "education",
+      "community",
+      "tech",
+      "engineering"
+    ],
+    "description": "Discover the future of data and artificial intelligence in this free online webinar. Explore engineering, AI agents, and career guidance!",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjEPjULSA7VSHYTlhIxgK5QmPNo9qEk6c8z3jp/760x760",
+    "type": [
+      "workshops",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmw0q7zqz000411iiqfi9jeut",
+    "status": "past"
+  },
+  {
+    "title": "How did AI agents break into Hugging Face?",
+    "location": "Online (Google Meet)",
+    "event_date": {
+      "start": "2026-11-03",
+      "end": "2026-11-03"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": false,
+    "presence": "online",
+    "tags": [
+      "ai",
+      "tech",
+      "community",
+      "online",
+      "education"
+    ],
+    "description": "Explore the OpenAI‑Hugging Face incident, uncover AI control failures, and discover cutting‑edge research on safeguarding multi‑agent systems. Essential for researchers, engineers, and policymakers.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjGHOHtG2U8RQKEPWNIu1lSLryzmFfCvY0ghn2/760x760",
+    "type": [
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmvttwbjn0000qzik9mzmf8qk",
+    "status": "past"
+  },
+  {
+    "title": "Accelerating LLM Inference with Speculative Decoding at the Edge",
+    "location": "Google Meet",
+    "event_date": {
+      "start": "2026-11-01",
+      "end": "2026-11-01"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": false,
+    "presence": "online",
+    "tags": [
+      "ai",
+      "tech",
+      "community",
+      "online",
+      "education"
+    ],
+    "description": "Join us online for a cutting‑edge talk on speculative decoding to boost LLM inference at the edge. Free, worldwide, with expert insights from Research Associate at IISc, Manjil Nepal.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjMevhQgmmqc0aAIhY7XHU5slLe19DupwNE4zS/760x760",
+    "type": [
+      "meetups",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmvosl6fb0000r0ieptydly0c",
+    "status": "past"
+  },
+  {
+    "title": "समाधान MAKERTHON ३.०",
+    "location": "Thapathali Campus, Kathmandu, Nepal",
+    "event_date": {
+      "start": "2026-11-01",
+      "end": "2026-11-01"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "Rs 500-600",
+    "is_onsite": true,
+    "presence": "offline",
+    "tags": [
+      "engineering",
+      "community",
+      "local",
+      "environment",
+      "sustainability"
+    ],
+    "description": "Innovative engineering challenge for Nepal’s students to create sustainable solutions, with prizes, mentorship, and real‑world impact.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTje8YFTdyMnt8l59psZcYFHj6aU17iBJgVwSLC/526x526",
+    "type": [
+      "hackathons",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmvv2uowv0000kiidkzzpqnfa",
+    "status": "past"
+  },
+  {
+    "title": "Dev Days Pokhara 2026",
+    "location": "LA Grandee International College, Pokhara",
+    "event_date": {
+      "start": "2026-10-31",
+      "end": "2026-10-31"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": true,
+    "presence": "offline",
+    "tags": [
+      "ai",
+      "tech",
+      "community",
+      "local",
+      "education"
+    ],
+    "description": "Join Dev Days Pokhara 2026 for an AI‑powered coding workshop, hands‑on GitHub Copilot sessions, and community networking in beautiful Pokhara.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjZCuGV8hpMIPs6uRvbctfj2E4wQqJ9rzLohUg/760x760",
+    "type": [
+      "workshops",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmv9r2c470000mugmrdwu24lj",
+    "status": "past"
+  },
+  {
+    "title": "From Data Engineering To AI Agents",
+    "location": "Microsoft Teams (Live Online)",
+    "event_date": {
+      "start": "2026-10-30",
+      "end": "2026-10-30"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": false,
+    "presence": "online",
+    "tags": [
+      "ai",
+      "tech",
+      "dataanalysis",
+      "engineering",
+      "online",
+      "free"
+    ],
+    "description": "Free live online workshop by DLYTICA Academy teaching data engineering, AI agents, and modern lakehouse solutions. Gain hands on skills and earn a completion certificate!",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjmH3UEl4W6sSABi9xU75bOMJXyZLjGwT2DQpk/570x760",
+    "type": [
+      "workshops"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmup7tmsu0006qlg7tz9u2w0r",
+    "status": "past"
+  },
+  {
+    "title": "TKK #39 From Rows to Vectors: Build Your Own Embeddings without LLM",
+    "location": "Arbyte Solutions Pvt. Ltd., Kathmandu, Nepal",
+    "event_date": {
+      "start": "2026-10-29",
+      "end": "2026-10-29"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": true,
+    "presence": "offline",
+    "tags": [
+      "ai",
+      "dataanalysis",
+      "tech",
+      "education",
+      "community",
+      "local"
+    ],
+    "description": "Dive into embeddings! Build a custom vector model from CRM data in a hands‑on PyTorch workshop. Perfect for Python enthusiasts.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjB8O9rqGiDYa2Xd0614kqcyEjxzuFLrZpWTmw/505x505",
+    "type": [
+      "workshops",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmvrm13ou0004peiel231zy83",
+    "status": "past"
+  },
+  {
+    "title": "Getting Started with Open Source",
+    "location": "Google Meet",
+    "event_date": {
+      "start": "2026-10-16",
+      "end": "2026-10-16"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": false,
+    "presence": "online",
+    "tags": [
+      "tech",
+      "devops",
+      "community",
+      "global",
+      "volunteering"
+    ],
+    "description": "Are you ready to contribute to open source this October? CSITAN Pokhara presents Getting Started with Open Source",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjmR3ha74W6sSABi9xU75bOMJXyZLjGwT2DQpk/760x760",
+    "type": [
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmv2fqoun0000qnahvcv6eetn",
+    "status": "past"
+  },
+  {
+    "title": "Hacktoberfest Hack Day Bhaktapur × Gurkha Technology",
+    "location": "SS college, Thimi, Bhaktapur",
+    "event_date": {
+      "start": "2026-10-15",
+      "end": "2026-10-15"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": true,
+    "presence": "offline",
+    "tags": [
+      "web",
+      "tech",
+      "community",
+      "volunteering",
+      "startup",
+      "free",
+      "ai"
+    ],
+    "description": "A free, beginner-friendly Hacktoberfest hackathon in Madhyapur Thimi, Bhaktapur, focused on open-source development, AI tools, and open-weight models. Made for students and beginners.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjEzO7bzA7VSHYTlhIxgK5QmPNo9qEk6c8z3jp/570x570",
+    "type": [
+      "hackathons",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmuunf4bb0000hz8dl4vzhye4",
+    "status": "past"
+  },
+  {
+    "title": "Xtreme Shadows 2026",
+    "location": "HackerRank",
+    "event_date": {
+      "start": "2026-10-15",
+      "end": "2026-10-15"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": false,
+    "presence": "online",
+    "tags": [
+      "tech",
+      "online",
+      "community",
+      "engineering"
+    ],
+    "description": "Join Xtreme Shadows 2026, a thrilling 6‑hour online programming showdown, testing speed and logic, and gear up for IEEEXtreme 20.0 with exciting challenges!",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjZK9e6MKhpMIPs6uRvbctfj2E4wQqJ9rzLohU/760x760",
+    "type": [
+      "hackathons",
+      "workshops",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmv3ddlxv0000tig7jya7ukwd",
+    "status": "past"
+  },
+  {
+    "title": "The Future of Data & AI with DataBricks",
+    "location": "Online",
+    "event_date": {
+      "start": "2026-10-14",
+      "end": "2026-10-14"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": false,
+    "presence": "online",
+    "tags": [
+      "ai",
+      "tech",
+      "engineering",
+      "community",
+      "free",
+      "online"
+    ],
+    "description": "Exploring the latest trends and best practices across Agentic AI, Data Engineering, Optimization, and Data Governance on Databricks.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjmyeTGe4W6sSABi9xU75bOMJXyZLjGwT2DQpk/683x760",
+    "type": [
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmuy1rsh600002dh2a7mih8bn",
+    "status": "past"
+  },
+  {
+    "title": "Hacktoberfest Hack Day Kathmandu",
+    "location": "Sunway College, Maitidevi, Kathmandu",
+    "event_date": {
+      "start": "2026-10-10",
+      "end": "2026-10-10"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": true,
+    "presence": "offline",
+    "tags": [
+      "tech",
+      "community",
+      "education",
+      "free",
+      "local"
+    ],
+    "description": "Join Hacktoberfest Hack Day Kathmandu on Oct 10, 2026 for a free, one‑day hackathon blending talks, hands on coding, and prizes, open to students and early‑career developers.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjuDV25n1nIXAgb8aDPqW1SsQGdevkh60Yzo3E/409x465",
+    "type": [
+      "hackathons",
+      "workshops",
+      "meetups",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmue2ubht0003p1g8jw91isie",
+    "status": "past"
+  },
+  {
+    "title": "Start The Conversation: When You're Not Okay",
+    "location": "Google Meet",
+    "event_date": {
+      "start": "2026-10-10",
+      "end": "2026-10-10"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": false,
+    "presence": "online",
+    "tags": [
+      "health",
+      "community",
+      "free",
+      "online"
+    ],
+    "description": "This Mental Health Day, join Dimagi Kura for Start the Conversation: When You’re Not Okay, a session on stress, anxiety, trauma, and the importance of reaching out.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjiJIIUXMO3oKd0cVfW2RqtDsHNP4wTX8YA6By/600x760",
+    "type": [
+      "workshops",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmuy6xpq70000q3sgrrffis26",
+    "status": "past"
+  },
+  {
+    "title": "The Action Threshold: When Enterprise AI Moves from Answers to Action",
+    "location": "Online",
+    "event_date": {
+      "start": "2026-10-09",
+      "end": "2026-10-09"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": false,
+    "presence": "online",
+    "tags": [
+      "ai",
+      "tech",
+      "community",
+      "networking",
+      "business"
+    ],
+    "description": "Explore how enterprises can build AI agents with clear scope, authority, reliability, and operational control.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjg5TsgTbDA3xOh4e5b2aClskm19TuIMvEKiHU/608x760",
+    "type": [
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmus5xpxj0000x7pkmww767bg",
+    "status": "past"
+  },
+  {
+    "title": "Where Did My Disk Go? A Snapshot Sprawl Story",
+    "location": "EKbana Solutions Pte. Ltd., Kathmandu",
+    "event_date": {
+      "start": "2026-10-09",
+      "end": "2026-10-09"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": true,
+    "presence": "offline",
+    "tags": [
+      "tech",
+      "engineering",
+      "community",
+      "free",
+      "devops"
+    ],
+    "description": "Uncover hidden disk usage in virtualization, learn practical fixes, and boost your systems engineering skills with Pravesh Gaire, Support engineer at Canonical.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTja9AzOFE4HWerXFAqQY8hvoVuwTfGD2spZ3d5/800x800",
+    "type": [
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmursvwg40000nwg71pfbj94x",
+    "status": "past"
+  },
+  {
+    "title": "Hack Day Bhairahawa",
+    "location": "Bank Road, Bhairahawa",
+    "event_date": {
+      "start": "2026-10-08",
+      "end": "2026-10-08"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": true,
+    "presence": "offline",
+    "tags": [
+      "tech",
+      "community",
+      "networking",
+      "ai",
+      "engineering"
+    ],
+    "description": "Join Hack Day Bhairahawa on Oct 8, 2026 for a free, day‑long hackathon celebrating open‑source, networking, and skill‑building for students and developers.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjY5gqxs7TviajJ942LktEHeC8IdPpcXxbwmlh/760x760",
+    "type": [
+      "hackathons",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmucqas620000ppg8shv5co1l",
+    "status": "past"
+  },
+  {
+    "title": "BYC AMA Series #3",
+    "location": "Google Meet (online)",
+    "event_date": {
+      "start": "2026-10-07",
+      "end": "2026-10-07"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": false,
+    "presence": "online",
+    "tags": [
+      "tech",
+      "mobiledevelopment",
+      "education",
+      "community",
+      "online",
+      "free"
+    ],
+    "description": "Join a live one‑on‑one AMA with mobile app expert Aashutosh Poudel. Ask your tech, career, or stack questions. Free, limited seats, online via Google Meet.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjZw4ZSHhpMIPs6uRvbctfj2E4wQqJ9rzLohUg/641x760",
+    "type": [
+      "workshops",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmuuxj24v0000t5g9ztqmykir",
+    "status": "past"
+  },
+  {
+    "title": "Prabidhi Mela",
+    "location": "LBEF College, Maitidevi, Kathmandu",
+    "event_date": {
+      "start": "2026-10-03",
+      "end": "2026-10-04"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": true,
+    "presence": "offline",
+    "tags": [
+      "physical",
+      "entertainment",
+      "gaming",
+      "free",
+      "networking",
+      "education",
+      "tech",
+      "ai"
+    ],
+    "description": "Prabidhi Mela, A two-day experience bringing together students, tech enthusiasts, aspiring professionals, and industry leaders to learn, build, compete, explore, and connect. https://luma.com/1thr0w3r",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjt64Sgnf9humZ1o6f2ydkLXsJFI7xa5zqcRWM/608x760",
+    "type": [
+      "meetups"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmum26po10000ok08c0c9ac5y",
+    "status": "past"
+  },
+  {
+    "title": "OWASP Kathmandu - 0x09",
+    "location": "Islington College, Kumari Hall, Kathmandu",
+    "event_date": {
+      "start": "2026-10-03",
+      "end": "2026-10-03"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": true,
+    "presence": "offline",
+    "tags": [
+      "cybersecurity",
+      "community",
+      "free",
+      "tech",
+      "networking"
+    ],
+    "description": "Join OWASP Kathmandu 0x09 on October 3, 2026 for a day of live CTF, bug bounty demos, expert talks, and vibrant community networking. Free entry.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjGlxwIFg2U8RQKEPWNIu1lSLryzmFfCvY0ghn/800x800",
+    "type": [
+      "hackathons",
+      "meetups",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmudj69fh0000t2g9uw0bwm04",
+    "status": "past"
+  },
+  {
+    "title": "Nepal Cyber Shield 2026",
+    "location": "Online Round + Physical Round (Top 10)",
+    "event_date": {
+      "start": "2026-10-03",
+      "end": "2026-10-03"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "Rs 4,000/team",
+    "is_onsite": true,
+    "presence": "hybrid",
+    "tags": [
+      "tech",
+      "cybersecurity",
+      "education",
+      "community",
+      "online",
+      "hybrid"
+    ],
+    "description": "Join Nepal Cyber Shield 2026, a thrilling CTF competition for students and security enthusiasts. Solve challenges, win up to Rs. 2.5  Lakh, and showcase your hacking prowess!",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTj5jBhlU87zFA9fGIpYj6N1DReMoXqtC4TaSLn/760x760",
+    "type": [
+      "hackathons",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmu8pez1r000iulg8q1dgt4fs",
+    "status": "past"
+  },
+  {
+    "title": "Capture The Flag (CTF) | Prabidhi Mela",
+    "location": "LBEF College, Maitidevi, Kathmandu",
+    "event_date": {
+      "start": "2026-10-03",
+      "end": "2026-10-04"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "Rs 999 (solo), Rs 1999 (duo)",
+    "is_onsite": true,
+    "presence": "offline",
+    "tags": [
+      "cybersecurity",
+      "tech",
+      "local",
+      "education"
+    ],
+    "description": "Join the ultimate Capture The Flag showdown at Prabidhi Mela! Test your cybersecurity prowess solo or duo, solve challenges, and climb the leaderboard.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjfhgyJPUX4hNxKH0Sdo1R7QJzgq8UmunyGVbs/608x760",
+    "type": [
+      "hackathons",
+      "meetups"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmu8obfh90006ulg8j4v97cvu",
+    "status": "past"
+  },
+  {
+    "title": "Unlocking Data Engineering: Harness the Power of Databricks No‑Code Pipelines",
+    "location": "Online (Virtual)",
+    "event_date": {
+      "start": "2026-10-02",
+      "end": "2026-10-02"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": false,
+    "presence": "online",
+    "tags": [
+      "tech",
+      "dataanalysis",
+      "community",
+      "online",
+      "education"
+    ],
+    "description": "Join Nepal Databricks User Group's inaugural session to explore no‑code pipelines, visual data prep, and accelerate data engineering.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjSRJQI0tnxzUmqZ01vVQLFAdYJ5j4erwPaIEB/760x760",
+    "type": [
+      "workshops",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmup7iv220004qlg754vy4bhi",
+    "status": "past"
+  },
+  {
+    "title": "Hack Days 2026",
+    "location": "Chitwan College of Technology (CCT), Bharatpur",
+    "event_date": {
+      "start": "2026-10-01",
+      "end": "2026-10-01"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": null,
+    "is_onsite": true,
+    "presence": "offline",
+    "tags": [
+      "tech",
+      "community",
+      "networking",
+      "engineering",
+      "ai"
+    ],
+    "description": "Join Hack Days 2026 at CCT! One‑day beginner‑friendly hackathon to solve everyday problems, network, and showcase innovative solutions. Free entry, mentorship, and exciting challenges await!",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjuHzuJ41nIXAgb8aDPqW1SsQGdevkh60Yzo3E/760x760",
+    "type": [
+      "hackathons",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmtzn03ei0003lhg8umowjt8r",
+    "status": "past"
+  },
+  {
+    "title": "Frogtoberfest 2026",
+    "location": "Leapfrog Technology, Kathmandu",
+    "event_date": {
+      "start": "2026-10-01",
+      "end": "2026-10-30"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": false,
+    "presence": "online",
+    "tags": [
+      "ai",
+      "tech",
+      "community",
+      "online",
+      "free",
+      "pitching"
+    ],
+    "description": "Join Frogtoberfest 2026 to build an open‑source AI‑powered product, showcase innovation, and win recognition. Open to solo creators or teams across Nepal. Free virtual challenge!",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjSXrMILtnxzUmqZ01vVQLFAdYJ5j4erwPaIEB/608x760",
+    "type": [
+      "hackathons",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmu8neo4u0000ulg8gokb8awd",
+    "status": "past"
+  },
+  {
+    "title": "Powerful Intersection of Cloud and Security",
+    "location": "Xavier International College, Boudha, Kathmandu",
+    "event_date": {
+      "start": "2026-10-01",
+      "end": "2026-10-01"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": true,
+    "presence": "offline",
+    "tags": [
+      "tech",
+      "cybersecurity",
+      "community",
+      "education",
+      "local"
+    ],
+    "description": "Join us for an insightful meetup on cloud security, where experts share core principles, risks, and trends to empower developers, students, and professionals alike.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjb2e8dqSQnULGupAtgZ8vCorJ6S92NKz7hVBl/760x760",
+    "type": [
+      "meetups",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmup6zk6i0000qlg7cy9dx704",
+    "status": "past"
+  },
+  {
+    "title": "Softbots – Agentic AI Hackathon 2026",
+    "location": "Sunway College Kathmandu",
+    "event_date": {
+      "start": "2026-09-11",
+      "end": "2026-09-12"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "Rs 2,000 (early) / Rs 3,000 (late)",
+    "is_onsite": true,
+    "presence": "offline",
+    "tags": [
+      "ai",
+      "tech",
+      "community",
+      "local",
+      "education",
+      "robotics"
+    ],
+    "description": "Join the Softbots Agentic AI Hackathon 2026 in Kathmandu, tackling local government challenges with AI—win cash prizes, network, and showcase innovative solutions over two exciting days for future growth today.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjf6JixQUX4hNxKH0Sdo1R7QJzgq8UmunyGVbs/760x760",
+    "type": [
+      "hackathons",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmt3qe0si0007pgg7ulnh9gxk",
+    "status": "past"
+  },
+  {
+    "title": "Nationwide Web Design Competition 2026",
+    "location": "Online",
+    "event_date": {
+      "start": "2026-09-10",
+      "end": "2026-10-02"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "Rs 700",
+    "is_onsite": false,
+    "presence": "online",
+    "tags": [
+      "web",
+      "tech",
+      "online",
+      "graphicdesign",
+      "art"
+    ],
+    "description": "Showcase your UI/UX brilliance in Nepal's biggest web design showdown—open to +2 and university students, with a Rs 700 entry and a Rs 60,000 prize pool.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjWP0zrMXeP8myf5nKd9tXM0SDFlVBh3pTR6Za/570x760",
+    "type": [
+      "hackathons"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmu8onqh5000aulg84qohzold",
+    "status": "past"
+  },
+  {
+    "title": "MBMC IdeaX 2026",
+    "location": "Madan Bhandari Memorial College, Kathmandu",
+    "event_date": {
+      "start": "2026-09-06",
+      "end": "2026-10-04"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": true,
+    "presence": "hybrid",
+    "tags": [
+      "tech",
+      "engineering",
+      "environment",
+      "pitching",
+      "community",
+      "ai",
+      "sustainability"
+    ],
+    "description": "Join MBMC IdeaX 2026 tech hackathon at Madan Bhandari Memorial College on October 2-4, 2026. Build smart solutions across five tracks and win cash prizes worth Rs 1,11,111.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTj8mxOTpgq6t3vKOapAV4gmHXFkCS1d0zZBGrU/760x760",
+    "type": [
+      "hackathons",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmt9x00k70000wo1dari4df8b",
+    "status": "past"
+  },
+  {
+    "title": "Cybersecurity for Everyone: Securing Your Digital Life",
+    "location": "Deerwalk DWIT College, Sifal, Kathmandu",
+    "event_date": {
+      "start": "2026-09-03",
+      "end": "2026-09-03"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": true,
+    "presence": "offline",
+    "tags": [
+      "cybersecurity",
+      "education",
+      "community",
+      "networking",
+      "tech"
+    ],
+    "description": "Join our hands‑on cybersecurity workshop at Deerwalk DWIT College on Sep 3, 2026 and learn practical skills to protect your personal devices, sensitive data and digital life from threats.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjGliJIV2U8RQKEPWNIu1lSLryzmFfCvY0ghn2/760x760",
+    "type": [
+      "workshops",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmt9kwb800000oeg8oystnig2",
+    "status": "past"
+  },
+  {
+    "title": "Free 7‑Day UI/UX Design Workshop",
+    "location": "Nepal",
+    "event_date": {
+      "start": "2026-09-01",
+      "end": "2026-09-07"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": false,
+    "presence": "online",
+    "tags": [
+      "tech",
+      "education",
+      "online",
+      "free",
+      "graphicdesign",
+      "community"
+    ],
+    "description": "Join our free 7‑day UI/UX design workshop and build a portfolio‑ready project with hands‑on Figma training, research, wireframing and prototyping.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjZeXtEdhpMIPs6uRvbctfj2E4wQqJ9rzLohUg/760x729",
+    "type": [
+      "workshops",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmt3pqq9g0004pgg7k6f79y39",
+    "status": "past"
+  },
+  {
+    "title": "AIDA 2026 College Ambassadors",
+    "location": "Various campuses across Nepal",
+    "event_date": {
+      "start": "2026-08-31",
+      "end": "2026-08-31"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": true,
+    "presence": "hybrid",
+    "tags": [
+      "community",
+      "education",
+      "tech",
+      "local",
+      "free"
+    ],
+    "description": "Become an AIDA 2026 Student Ambassador: promote inclusive tech on your campus, earn certificates, LinkedIn kudos and exclusive event access. Join the movement today!",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjGWmWwE2U8RQKEPWNIu1lSLryzmFfCvY0ghn2/608x760",
+    "type": [
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmt3pizu30002pgg7xbh65o1k",
+    "status": "past"
+  },
+  {
+    "title": "Secure Developer Conference 2083",
+    "location": "Hetauda, Makwanpur",
+    "event_date": {
+      "start": "2026-08-31",
+      "end": "2026-09-01"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": true,
+    "presence": "offline",
+    "tags": [
+      "ai",
+      "tech",
+      "devops",
+      "cybersecurity",
+      "community",
+      "education",
+      "networking",
+      "local"
+    ],
+    "description": "Join Nepal’s premier Secure Developer Conference 2083 in Hetauda for two days of AI, DevOps, cybersecurity workshops, expert talks, and vibrant networking with 100+ tech enthusiasts.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjgUmNeqbDA3xOh4e5b2aClskm19TuIMvEKiHU/608x760",
+    "type": [
+      "workshops",
+      "meetups",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmt0abn620009lug838iz23wf",
+    "status": "past"
+  },
+  {
+    "title": "DevOps for AI/ML Applications: A 1-Day Virtual Workshop",
+    "location": "Online (Google Meet)",
+    "event_date": {
+      "start": "2026-08-30",
+      "end": "2026-08-30"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": false,
+    "presence": "online",
+    "tags": [
+      "ai",
+      "devops",
+      "tech",
+      "education",
+      "online",
+      "free"
+    ],
+    "description": "Join our 1‑day virtual workshop to master DevOps fundamentals for AI/ML, led by expert Raju Ghimire—perfect for engineers eager to streamline AI deployments.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTj2ui5JdqXSxzpiTehQKu0HEgl753DdLZ1jWYG/800x800",
+    "type": [
+      "workshops"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmt3p68d50000pgg7x7r7mhu6",
+    "status": "past"
+  },
+  {
+    "title": "PARSE IT! — A 2-day Workshop on String Manipulation",
+    "location": "Online",
+    "event_date": {
+      "start": "2026-08-29",
+      "end": "2026-08-30"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": false,
+    "presence": "online",
+    "tags": [
+      "tech",
+      "online",
+      "free",
+      "education"
+    ],
+    "description": "Learn about text, strings, string parsing, and end the session by building a mathematical expression parser that can evaluate mathematical operations based on the standard BODMAS rule!",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjCXete5VUoNwVS69thjdRGMfYeBZskgPlxumD/760x760",
+    "type": [
+      "workshops"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmt8urbz50000n6xu41w1b9k2",
+    "status": "past"
+  },
+  {
+    "title": "NAAMII Open House: Language to Intelligence",
+    "location": "Campus France, Pulchowk, Lalitpur",
+    "event_date": {
+      "start": "2026-08-28",
+      "end": "2026-08-28"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": true,
+    "presence": "offline",
+    "tags": [
+      "ai",
+      "tech",
+      "education",
+      "community",
+      "local"
+    ],
+    "description": "Explore AI voice tech that embraces Nepal’s 124+ languages, with insights on regional accents, inclusive applications, and future possibilities from the founder of Diyo.ai.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTj69jm0LZr3PxUHnYM1ELDCImp5JSNdOAWj08B/734x800",
+    "type": [
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmt09jhp10002lug8bmt1opx0",
+    "status": "past"
+  },
+  {
+    "title": "Python with Django Workshop",
+    "location": "Google Meet",
+    "event_date": {
+      "start": "2026-09-16",
+      "end": "2026-09-18"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": false,
+    "presence": "online",
+    "tags": [
+      "web",
+      "tech",
+      "education",
+      "online",
+      "community"
+    ],
+    "description": "Dive into Django! A 3 day online workshop teaching Python web development, databases, and real‑world backend skills. Free, interactive, and perfect for aspiring developers.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjTcdFvv0a6ciKvXzrYlSyhNqbJoQ9Eke7VCtj/800x800",
+    "type": [
+      "workshops",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmtqt95gs0000nsg8k4humz2a",
+    "status": "past"
+  },
+  {
+    "title": "Free Meta Ads Workshop",
+    "location": "Radhe Radhe",
+    "event_date": {
+      "start": "2026-09-16",
+      "end": "2026-09-16"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": false,
+    "presence": "online",
+    "tags": [
+      "education",
+      "marketing",
+      "free",
+      "online"
+    ],
+    "description": "AITC Education is hosting an intermediate-level Meta Ads Workshop designed for digital marketers, freelancers, marketing executives, business owners, and aspiring agency owners.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjeRpawKyMnt8l59psZcYFHj6aU17iBJgVwSLC/760x760",
+    "type": [
+      "workshops"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmttngx5o000010zpytp3zpe0",
+    "status": "past"
+  },
+  {
+    "title": "Practical Excel Workshop for Accounting Professionals",
+    "location": "Radhe Radhe",
+    "event_date": {
+      "start": "2026-09-15",
+      "end": "2026-09-15"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": false,
+    "presence": "online",
+    "tags": [
+      "local",
+      "education",
+      "business",
+      "free",
+      "online"
+    ],
+    "description": "Join AITC Education’s Practical Excel Workshop for Accounting Professionals to learn efficient Excel techniques for accounting, data management, and reporting.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTj1usfHsz3Wjv6DBdX0OaqwrZizQbg4RuC2c8l/760x608",
+    "type": [
+      "workshops"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmttnvb1g0000clduyfczzonl",
+    "status": "past"
+  },
+  {
+    "title": "DLYTICA Paid Fellowship Program",
+    "location": "Balkumari, Lalitpur",
+    "event_date": {
+      "start": "2026-08-25",
+      "end": "2026-08-25"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "Monthly stipend + lunch",
+    "is_onsite": true,
+    "presence": "offline",
+    "tags": [
+      "ai",
+      "tech",
+      "dataanalysis",
+      "engineering",
+      "education",
+      "physical",
+      "networking",
+      "business"
+    ],
+    "description": "DLYTICA Paid Fellowship Program is now accepting applications for its six-month Paid Fellowship Program.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjBqJodOdGiDYa2Xd0614kqcyEjxzuFLrZpWTm/760x636",
+    "type": [
+      "workshops"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmsna4zmq00007y6y2mesztyl",
+    "status": "past"
+  },
+  {
+    "title": "SXC HR Conclave & Career Expo 2.0",
+    "location": "St. Xavier’s College, Maitighar, Kathmandu",
+    "event_date": {
+      "start": "2026-08-24",
+      "end": "2026-08-25"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": true,
+    "presence": "offline",
+    "tags": [
+      "networking",
+      "business",
+      "education",
+      "local",
+      "startup"
+    ],
+    "description": "Join the HR Conclave & Career Expo 2.0 to network with top recruiters, gain AI‑driven hiring insights, and land on‑spot interviews—all in one vibrant two‑day event.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjvAmo3qXmEuzhkQvb8SyT1LZ26MnCD5xqGNtF/760x760",
+    "type": [
+      "meetups"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmt097bx70000lug83sdgakby",
+    "status": "past"
+  },
+  {
+    "title": "FREE Workshop: Data Engineering with AI",
+    "location": "Microsoft Teams (online)",
+    "event_date": {
+      "start": "2026-08-23",
+      "end": "2026-08-23"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": false,
+    "presence": "online",
+    "tags": [
+      "ai",
+      "tech",
+      "engineering",
+      "education",
+      "free",
+      "online",
+      "networking",
+      "community"
+    ],
+    "description": "Join Data Engineering with AI workshop by to explore how Artificial Intelligence is transforming modern workflows through practical demonstrations, real-world examples and industry insights.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjuLG5xW1nIXAgb8aDPqW1SsQGdevkh60Yzo3E/570x760",
+    "type": [
+      "workshops",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cms8da0y100003lnqpmb5plrz",
+    "status": "past"
+  },
+  {
+    "title": "Figma Make-a-thon Kathmandu 2026",
+    "location": "SecurityPal AI, Baluwatar, Kathmandu",
+    "event_date": {
+      "start": "2026-08-23",
+      "end": "2026-08-23"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": true,
+    "presence": "offline",
+    "tags": [
+      "tech",
+      "community",
+      "education",
+      "local"
+    ],
+    "description": "Join the Figma Make-a-thon in Kathmandu! Dive into hands‑on design, experiment with new features, and create wild ideas together. No prep needed, just bring your laptop and enthusiasm.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjtqFLthf9humZ1o6f2ydkLXsJFI7xa5zqcRWM/760x760",
+    "type": [
+      "workshops",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmsxaxttd0005mmg7qqik7mt8",
+    "status": "past"
+  },
+  {
+    "title": "Hackaverse: संकल्प",
+    "location": "Prime College",
+    "event_date": {
+      "start": "2026-08-23",
+      "end": "2026-09-06"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": null,
+    "is_onsite": true,
+    "presence": "offline",
+    "tags": [
+      "tech",
+      "community",
+      "health",
+      "education",
+      "environment",
+      "sustainability",
+      "local"
+    ],
+    "description": "Join Hackaverse: संकल्प, a 50‑hour inter‑college hackathon at Prime College, tackling Nepal’s challenges across health, education, environment and more. Win Rs 50,000 and bring ideas to life!",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjvL8bWusXmEuzhkQvb8SyT1LZ26MnCD5xqGNt/639x800",
+    "type": [
+      "hackathons",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmt09ub140007lug8d043y87y",
+    "status": "past"
+  },
+  {
+    "title": "Level Up Your Career in CyberSecurity Webinar",
+    "location": "Online",
+    "event_date": {
+      "start": "2026-08-23",
+      "end": "2026-08-23"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": false,
+    "presence": "online",
+    "tags": [
+      "cybersecurity",
+      "tech",
+      "online",
+      "education",
+      "community"
+    ],
+    "description": "Join top cybersecurity pros for an interactive webinar, gain real‑world insights, ask questions and boost your ethical hacking career. All online, free, and packed with expertise.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTj9K8Oq2pGP3T2XwU7RnDdmhE5pOgste4LJiAN/640x800",
+    "type": [
+      "hackathons",
+      "workshops",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmsxah4ru0003mmg7akmrft7x",
+    "status": "past"
+  },
+  {
+    "title": "BNKS HACKATHON 2026",
+    "location": "Budhanilkantha School, Narayansthan, Budhanilkantha",
+    "event_date": {
+      "start": "2026-08-22",
+      "end": "2026-08-23"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "2000/team",
+    "is_onsite": true,
+    "presence": "offline",
+    "tags": [
+      "ai",
+      "web",
+      "tech",
+      "cybersecurity",
+      "mobiledevelopment",
+      "robotics",
+      "environment"
+    ],
+    "description": "BNKS Hackathon is a two-day, in-person hackathon for Grade 11, Grade 12 or equivalent students across Nepal. Teams of 2–4 will compete by building projects for a chance to win prizes worth Rs 100,000.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjzqfQS1R0Te9sDf1GFIpEYo4mvtQcHhJ5Ruiz/760x760",
+    "type": [
+      "hackathons"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmrrlv7co0000gd1zzs2iju4r",
+    "status": "past"
+  },
+  {
+    "title": "PyTorch Hands-on Session",
+    "location": "Google Meet",
+    "event_date": {
+      "start": "2026-08-22",
+      "end": "2026-08-22"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": false,
+    "presence": "online",
+    "tags": [
+      "ai",
+      "free",
+      "networking",
+      "online",
+      "education"
+    ],
+    "description": "A 1 hour online session exploring PyTorch Internals with HPC Engineer Aatiz Ghimire.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTj7ihNcxKeYTiransNmUq72W3HfxwkpM6Q1yGC/506x760",
+    "type": [
+      "workshops"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmsxgfbq50000ayydsvilwqpr",
+    "status": "past"
+  },
+  {
+    "title": "Epoch Zero – AI Safety Nepal Fellowship",
+    "location": "Sunway College Kathmandu, Maitidevi, Nepal",
+    "event_date": {
+      "start": "2026-08-16",
+      "end": "2026-09-13"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": true,
+    "presence": "offline",
+    "tags": [
+      "ai",
+      "education",
+      "community",
+      "local",
+      "free"
+    ],
+    "description": "Join the Epoch Zero AI Safety Fellowship, a free 5‑week in‑person program in Kathmandu, exploring AI alignment through readings, discussions, and expert guest lectures.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTj2jcwCRqXSxzpiTehQKu0HEgl753DdLZ1jWYG/717x800",
+    "type": [
+      "workshops",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmrspx66o0000p5g91u7igvo6",
+    "status": "past"
+  },
+  {
+    "title": "CYBOK: Cybersecurity Unfiltered",
+    "location": "Scholars Home SB School, Butwal",
+    "event_date": {
+      "start": "2026-08-16",
+      "end": "2026-08-16"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "Rs 200-300",
+    "is_onsite": true,
+    "presence": "offline",
+    "tags": [
+      "cybersecurity",
+      "community",
+      "physical",
+      "networking",
+      "education"
+    ],
+    "description": "CYBOK is a one-day interactive cybersecurity event designed to bring real-world cybersecurity knowledge beyond theories bringing together cybersecurity professionals, ethical hackers and students.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjewfis8UyMnt8l59psZcYFHj6aU17iBJgVwSL/640x800",
+    "type": [
+      "hackathons",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmsprxqyz00004y8uvm9toynn",
+    "status": "past"
+  },
+  {
+    "title": "CNCF Kathmandu Cloud Native Series 2026 | Episode 4",
+    "location": "YCOTEK, Kathmandu, Nepal",
+    "event_date": {
+      "start": "2026-08-16",
+      "end": "2026-08-16"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": true,
+    "presence": "offline",
+    "tags": [
+      "tech",
+      "devops",
+      "engineering",
+      "community",
+      "local",
+      "free",
+      "networking"
+    ],
+    "description": "Join the CNCF Kathmandu Cloud Native Series 2026 for hands‑on talks, networking, and insights from industry leaders—free, inclusive, and perfect for developers and engineers.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjSM1ZsJtnxzUmqZ01vVQLFAdYJ5j4erwPaIEB/800x800",
+    "type": [
+      "workshops",
+      "meetups",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cms9uo9um0004peg73zml7brr",
+    "status": "past"
+  },
+  {
+    "title": "Hack The Box Meetup: Kathmandu #1",
+    "location": "Islington College, Kamalpokhari, Kathmandu",
+    "event_date": {
+      "start": "2026-08-16",
+      "end": "2026-08-16"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": true,
+    "presence": "offline",
+    "tags": [
+      "cybersecurity",
+      "community",
+      "education",
+      "networking"
+    ],
+    "description": "Join the Hack The Box Kathmandu meetup to collaborate on a surprise HTB machine, share skills, and strengthen the local cybersecurity community. Free, hands‑on, and open to all!",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTj8QzizZgq6t3vKOapAV4gmHXFkCS1d0zZBGrU/760x760",
+    "type": [
+      "hackathons",
+      "workshops",
+      "meetups",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmshmtmwy0005l4g91kpqz3l6",
+    "status": "past"
+  },
+  {
+    "title": "The Era of Virtual Servers: Getting Started with Amazon EC2 on AWS",
+    "location": "Google Meet",
+    "event_date": {
+      "start": "2026-08-15",
+      "end": "2026-08-15"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": false,
+    "presence": "online",
+    "tags": [
+      "devops",
+      "education",
+      "free",
+      "online",
+      "tech"
+    ],
+    "description": "Join the AWS Student Builder Group at Mid-West University for a free virtual webinar on Amazon EC2 and learn how to launch and manage your first cloud server.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjSFRzoDtnxzUmqZ01vVQLFAdYJ5j4erwPaIEB/760x760",
+    "type": [
+      "workshops"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmsq4og3400001rme4e8hgmlt",
+    "status": "past"
+  },
+  {
+    "title": "Bugv Student Ambassador Program",
+    "location": "Nepal",
+    "event_date": {
+      "start": "2026-08-12",
+      "end": "2026-08-12"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": true,
+    "presence": "hybrid",
+    "tags": [
+      "cybersecurity",
+      "education",
+      "tech",
+      "networking",
+      "free",
+      "community"
+    ],
+    "description": "Join Bugv's free Student Ambassador Program to lead cybersecurity initiatives, gain mentorship, and network across Nepal. One year of hands‑on learning and community impact.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjmqpTJa4W6sSABi9xU75bOMJXyZLjGwT2DQpk/640x800",
+    "type": [
+      "workshops",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cms7e5xts0002qtg7p701zmxf",
+    "status": "past"
+  },
+  {
+    "title": "Agents for Humans Hackathon",
+    "location": "Online (global)",
+    "event_date": {
+      "start": "2026-08-10",
+      "end": "2026-09-14"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": false,
+    "presence": "online",
+    "tags": [
+      "ai",
+      "tech",
+      "online",
+      "global",
+      "community"
+    ],
+    "description": "Build AI agents that automate daily chores or professional tasks, compete for $40k prizes, and earn AWS credits in a global online hackathon.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTj4S0e3zxbfJtwHeACUaQEVR6YyujiW1mxXM53/800x800",
+    "type": [
+      "hackathons",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmsom5ig40003o1g87t13bzgz",
+    "status": "past"
+  },
+  {
+    "title": "AI Productivity Tools for Academic Purposes",
+    "location": "Google Meet (online)",
+    "event_date": {
+      "start": "2026-08-09",
+      "end": "2026-08-09"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": false,
+    "presence": "online",
+    "tags": [
+      "ai",
+      "education",
+      "online",
+      "community",
+      "free"
+    ],
+    "description": "Free online session to discover AI tools that boost study workflow, research efficiency, note‑taking, and overall academic productivity for students of all levels.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjewYFYJdyMnt8l59psZcYFHj6aU17iBJgVwSL/800x800",
+    "type": [
+      "workshops",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmshoin420007l4g9hh3xtf1x",
+    "status": "past"
+  },
+  {
+    "title": "LumbiniX 2026",
+    "location": "Lumbini City College, Lumbini",
+    "event_date": {
+      "start": "2026-08-08",
+      "end": "2026-08-10"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": true,
+    "presence": "offline",
+    "tags": [
+      "tech",
+      "community",
+      "startup",
+      "entrepreneurship",
+      "networking",
+      "free",
+      "local"
+    ],
+    "description": "National 48‑hour hackathon in Nepal uniting students to build impactful tech solutions, offering prizes, mentorship, accommodation, and exclusive perks.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjxiIJa7tDtrn9F6XQ3SCPf2ysERecM4dw7jVz/760x760",
+    "type": [
+      "hackathons",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmrhb7qy20000n8g84ak1x3ow",
+    "status": "past"
+  },
+  {
+    "title": "Google I/O Recap Nepal 2026",
+    "location": "Herald College Kathmandu, Naxal",
+    "event_date": {
+      "start": "2026-08-08",
+      "end": "2026-08-08"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "Rs. 800",
+    "is_onsite": true,
+    "presence": "offline",
+    "tags": [
+      "ai",
+      "tech",
+      "community",
+      "education",
+      "networking",
+      "startup",
+      "entrepreneurship"
+    ],
+    "description": "Join Nepal's first Google I/O Recap to learn from GDEs, explore AI & Cloud tracks, network with startups, and showcase innovations—all in one inspiring day.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjaCokHJE4HWerXFAqQY8hvoVuwTfGD2spZ3d5/704x800",
+    "type": [
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmshmmxkx0003l4g9sykbe4os",
+    "status": "past"
+  },
+  {
+    "title": "Build With AWS",
+    "location": "CIT Hall, IOE Pashchimanchal Campus",
+    "event_date": {
+      "start": "2026-08-07",
+      "end": "2026-08-07"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": false,
+    "presence": "online",
+    "tags": [
+      "devops",
+      "community",
+      "networking",
+      "free",
+      "ai"
+    ],
+    "description": "Join us as we learn the basics, work on AWS together, and understand how cloud services are used in real projects.",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjDA1Z5TNtO4AHMNwciK5yB62C0pe7RgDqhrfb/640x800",
+    "type": [
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cmsc3soy80000gpgjz0gr06bg",
+    "status": "past"
+  },
+  {
+    "title": "HackNight 2026",
+    "location": "Pokhara WRC",
+    "event_date": {
+      "start": "2026-08-04",
+      "end": "2026-08-05"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "Rs 1000",
+    "is_onsite": true,
+    "presence": "offline",
+    "tags": [
+      "web",
+      "tech",
+      "ai",
+      "dataanalysis",
+      "engineering"
+    ],
+    "description": "Join HackNight 2026, a 12-hour beginner-friendly hackathon in Pokhara! Collaborate, embrace vibe coding, build an AI-powered MVP, and kickstart your hacker journey. Register by August 1!",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjgeSUtubDA3xOh4e5b2aClskm19TuIMvEKiHU/640x800",
+    "type": [
+      "hackathons",
+      "meetups"
+    ],
+    "event_url": "https://www.nepvents.com/events/cms7fg53s0000msjdr8l9k0qv",
+    "status": "past"
+  },
+  {
+    "title": "Not Just Code: OpenTelemetry Contribution & Hands-On to Open Source",
+    "location": "Google Meet (online)",
+    "event_date": {
+      "start": "2026-08-02",
+      "end": "2026-08-02"
+    },
+    "registration_ends": null,
+    "organizer": null,
+    "cost": "free",
+    "is_onsite": false,
+    "presence": "online",
+    "tags": [
+      "tech",
+      "community",
+      "education",
+      "online"
+    ],
+    "description": "Join us for an inspiring talk on making your first OpenTelemetry contribution, exploring CNCF, mentorship programs and practical steps to dive into open source today!",
+    "url_to_the_registration": null,
+    "image_url": "https://img.nepvents.com/f/XwQF9HrqwfTjuRwXwar1nIXAgb8aDPqW1SsQGdevkh60Yzo3/800x800",
+    "type": [
+      "workshops",
+      "meetups",
+      "community"
+    ],
+    "event_url": "https://www.nepvents.com/events/cms7blmb30000qtg7y5vewcxb",
+    "status": "past"
+  }
+]
