@@ -1,16 +1,13 @@
-<<<<<<< Updated upstream
 from flask import Flask, render_template, url_for, request, session, redirect, flash
 from authlib.integrations.flask_client import OAuth
 import os
 from dotenv import load_dotenv
 
-=======
 import json
 from datetime import date, datetime
 from pathlib import Path
 
 from flask import Flask, render_template, request, session, redirect, flash
->>>>>>> Stashed changes
 
 app = Flask(
     __name__,
@@ -19,7 +16,6 @@ app = Flask(
 )
 load_dotenv()
 
-<<<<<<< Updated upstream
 app.secret_key = os.getenv("FLASK_SECRET_KEY")
 
 oauth = OAuth(app)
@@ -32,7 +28,6 @@ oauth.register(
         "scope": "openid email profile"
     }
 )
-=======
 EVENTS_JSON = Path(__file__).resolve().parent.parent / "data" / "all_events.json"
 
 
@@ -81,20 +76,27 @@ def load_events():
 
     return events
 
->>>>>>> Stashed changes
 
 # ---------- Real route ----------
 @app.route("/")
 def home():
     return render_template("general/home.html")
 
+
 @app.route("/login/google/callback")
 def google_callback():
     token = oauth.google.authorize_access_token()
-
     user = token["userinfo"]
 
-    return "Login successful"
+    session["user"] = {
+        "id": user["sub"],
+        "name": user.get("name"),
+        "email": user.get("email"),
+        "picture": user.get("picture")
+    }
+
+    return redirect("/")
+
 
 
 @app.route("/login/google")
@@ -109,8 +111,16 @@ def google_login():
         redirect_uri
     )
 
-<<<<<<< Updated upstream
-=======
+
+
+@app.context_processor
+def inject_user():
+    return {
+        "current_user": session.get("user")
+    }
+
+
+
 @app.route("/events")
 def events():
     return render_template(
@@ -122,7 +132,6 @@ def events():
 
 # ---------- TEMPORARY STUBS (frontend testing only) ----------
 # ===== TEMPORARY FRONTEND STUBS: backend, replace each with the real logic =====
->>>>>>> Stashed changes
 
 # TODO(backend): real signup, see the notes at the top of signin.html
 @app.route("/signin", methods=["GET", "POST"])

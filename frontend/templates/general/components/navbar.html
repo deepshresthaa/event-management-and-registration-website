@@ -16,7 +16,7 @@
 
     <!-- Middle: main links -->
     <nav class="navbar__links" aria-label="Main">
-      <a href="/recommended"
+      <a href="/"
          class="navbar__link {% if active_page == 'recommended' %}is-active{% endif %}">Recommended</a>
       <a href="/upcoming"
          class="navbar__link {% if active_page == 'upcoming' %}is-active{% endif %}">Upcoming</a>
@@ -28,8 +28,8 @@
     <div class="navbar__account">
       {% if session.get('user') %}
         <a href="/profile" class="profile-btn" aria-label="Go to your profile">
-          <span class="profile-btn__avatar">{{ session['user'][0]|upper }}</span>
-          <span class="profile-btn__name">{{ session['user'] }}</span>
+          <span class="profile-btn__avatar"><img src="{{ current_user.picture }}" alt=""></span>
+          <span class="profile-btn__name">{{ current_user.name }}</span>
         </a>
       {% else %}
         <a href="/signin" class="btn btn--solid">Sign in</a>
