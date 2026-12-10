@@ -103,7 +103,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (entries.some((entry) => entry.isIntersecting) && state.offset < state.total) {
       loadPage(state.offset);
     }
-  }, { rootMargin: "500px 0px" });
+  }, { rootMargin: "0px" });
 
   if (state.offset < state.total) observer.observe(sentinel);
   updateSummary();
