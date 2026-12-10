@@ -1,0 +1,95 @@
+/* Hero: differs from the Events page */
+.events-hero--upcoming {
+  position: relative;
+  background: linear-gradient(135deg, var(--cream-deep) 0%, var(--cream) 75%);
+}
+
+.next-up {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 18px 0 0;
+  padding: 8px 16px 8px 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+.next-up strong { color: var(--ink); }
+.next-up__label {
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Tilted calendar sheet showing the next event's date */
+.upcoming-art {
+  position: absolute;
+  right: 7%;
+  top: 50%;
+  width: 130px;
+  padding: 8px 0 14px;
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 14px solid var(--accent);
+  border-radius: 16px;
+  box-shadow: 0 18px 40px rgba(43, 37, 32, 0.12);
+  transform: translateY(-50%) rotate(4deg);
+}
+.upcoming-art__month {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.upcoming-art__day {
+  display: block;
+  font-size: 3.2rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--ink);
+}
+@media (max-width: 900px) {
+  .upcoming-art { display: none; }
+}
+
+/* Category buttons */
+.category-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 4px 0 10px;
+}
+.category-btn {
+  padding: 9px 22px;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.15s;
+}
+.category-btn:hover { border-color: var(--ink); color: var(--ink); }
+.category-btn:active { transform: scale(0.97); }
+.category-btn.is-active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--cream);
+}
+
+/* Make the "hidden" attribute win over any display rule in events.css */
+.event-card[hidden],
+.events-empty[hidden] { display: none !important; }

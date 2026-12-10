@@ -60,6 +60,19 @@ def load_events():
         else:
             date_label = "Date not specified"
 
+
+        # Categories come from the JSON "type" list, e.g. ["workshops", "meetups"]
+        raw_categories = row.get("type") or []
+        if isinstance(raw_categories, str):
+            raw_categories = [raw_categories]
+        categories = [str(c).strip().lower() for c in raw_categories]
+
+        # Status comes from the JSON; if it is missing, work it out from the start date
+        status = (row.get("status") or "").strip().lower()
+        if not status:
+            status = "upcoming" if event_date and event_date >= date.today() else "past"
+
+
         events.append({
             "title": row.get("title") or "Untitled event",
             "location": row.get("location") or "Location not specified",
@@ -73,6 +86,8 @@ def load_events():
             "description": row.get("description") or "",
             "registration_url": row.get("url_to_the_registration") or row.get("event_url") or "",
             "image_url": row.get("image_url") or "",
+                        "status": status,
+            "categories": categories,
         })
 
     return events
@@ -129,6 +144,16 @@ def events():
         today=date.today().isoformat(),
     )
 
+@app.route("/upcoming")
+def upcoming():
+    upcoming_events = [e for e in load_events() if e["status"] == "upcoming"]
+    upcoming_events.sort(key=lambda e: e["event_date"] or "9999-12-31")  # soonest first
+    return render_template(
+        "general/upcoming.html",
+        events=upcoming_events,
+        today=date.today().isoformat(),
+    )
+
 
 # ---------- TEMPORARY STUBS (frontend testing only) ----------
 # ===== TEMPORARY FRONTEND STUBS: backend, replace each with the real logic =====
@@ -167,4 +192,4 @@ def resend_code():
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=True, host="127.0.0.1", port=5000)

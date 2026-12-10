@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Workshops, meetups and community events coming up in Nepal.">
+    <title>Upcoming Events | EventHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='general/css/base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='general/css/components/navbar.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='general/css/events.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='general/css/upcoming.css') }}">
+</head>
+<body>
+    {% set active_page = 'upcoming' %}
+    {% include 'general/components/navbar.html' %}
+
+    {% set months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'] %}
+    {% set next_event = events[0] if events else none %}
+
+    <main class="events-page">
+
+        <!-- Hero: different from the Events page -->
+        <section class="events-hero events-hero--upcoming" aria-labelledby="events-title">
+            <p class="events-hero__eyebrow">Coming soon</p>
+            <h1 id="events-title">Mark your calendar for <span>what's next.</span></h1>
+            <p class="events-hero__copy">Workshops, meetups and community gatherings happening soon. Plan ahead and register early so you never miss out.</p>
+            <div class="events-hero__meta">
+                <span class="events-hero__count">{{ events|length }}</span>
+                <span>events coming up</span>
+            </div>
+
+            {% if next_event %}
+            <p class="next-up">
+                <span class="next-up__label">Next up</span>
+                <strong>{{ next_event.title }}</strong>
+                <span>· {{ next_event.date_label }}</span>
+            </p>
+            {% endif %}
+
+            {% if next_event and next_event.event_date %}
+            <div class="upcoming-art" aria-hidden="true">
+                <span class="upcoming-art__month">{{ months[next_event.event_date[5:7]|int - 1] }}</span>
+                <span class="upcoming-art__day">{{ next_event.event_date[8:10]|int }}</span>
+            </div>
+            {% endif %}
+        </section>
+
+        <section class="events-content" aria-label="Browse upcoming events">
+            <div class="events-toolbar">
+                <div class="events-toolbar__heading">
+                    <p class="section-eyebrow">Plan ahead</p>
+                    <h2>Events coming up</h2>
+                </div>
+                <div class="events-filters">
+                    <label class="search-box">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
+                        <span class="visually-hidden">Search events</span>
+                        <input id="event-search" type="search" placeholder="Search events, places, tags..." autocomplete="off">
+                    </label>
+                </div>
+            </div>
+
+            <!-- Category buttons (click again to clear the filter) -->
+            <div class="category-filter" role="group" aria-label="Filter by category">
+                <button type="button" class="category-btn" data-category="workshops" aria-pressed="false">Workshops</button>
+                <button type="button" class="category-btn" data-category="meetups" aria-pressed="false">Meetups</button>
+                <button type="button" class="category-btn" data-category="community" aria-pressed="false">Community</button>
+            </div>
+
+            <p class="results-summary" id="results-summary" aria-live="polite">Showing {{ events|length }} upcoming events</p>
+
+            {% if events %}
+            <div class="events-grid" id="events-grid">
+                {% for event in events %}
+                <article class="event-card"
+                    data-search="{{ [event.title, event.location, event.organizer, event.description, event.tags|join(' ')]|join(' ')|lower }}"
+                    data-category="{{ event.categories|join(' ') }}"
+                    data-date="{{ event.event_date }}">
+                    <div class="event-card__visual">
+                        {% if event.image_url %}
+                        <img src="{{ event.image_url }}" alt="" loading="lazy">
+                        {% else %}
+                        <div class="event-card__placeholder" aria-hidden="true">
+                            <span>EVENT<br>NO. {{ "%02d"|format(loop.index) }}</span>
+                            <span class="placeholder-mark">✳</span>
+                        </div>
+                        {% endif %}
+                        <span class="event-card__mode">
+                            {% if 'online' in event.type and 'offline' in event.type %}Hybrid
+                            {% elif 'online' in event.type %}Online
+                            {% elif 'offline' in event.type %}In person
+                            {% else %}Event{% endif %}
+                        </span>
+                    </div>
+                    <div class="event-card__body">
+                        <div class="event-card__date">
+                            <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="5" width="14" height="12" rx="2"></rect><path d="M6.5 3v4M13.5 3v4M3 9h14"></path></svg>
+                            <span>{{ event.date_label }}</span>
+                        </div>
+                        <h3>{{ event.title }}</h3>
+                        <p class="event-card__location">
+                            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 8.3c0 4.1-6 9-6 9s-6-4.9-6-9a6 6 0 1 1 12 0Z"></path><circle cx="10" cy="8" r="2"></circle></svg>
+                            <span>{{ event.location }}</span>
+                        </p>
+                        {% if event.description %}<p class="event-card__description">{{ event.description }}</p>{% endif %}
+                        <div class="event-card__details">
+                            <span class="event-card__cost">{{ event.cost }}</span>
+                            {% if event.organizer %}<span class="event-card__organizer">By {{ event.organizer }}</span>{% endif %}
+                        </div>
+                        {% if event.tags %}
+                        <div class="event-card__tags" aria-label="Event tags">
+                            {% for tag in event.tags[:3] %}<span>{{ tag }}</span>{% endfor %}
+                        </div>
+                        {% endif %}
+                        {% if event.registration_url %}
+                        <a class="event-card__link" href="{{ event.registration_url }}" target="_blank" rel="noopener noreferrer">
+                            View event
+                            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10 5l5 5-5 5"></path></svg>
+                        </a>
+                        {% endif %}
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="events-empty">
+                <span class="events-empty__icon" aria-hidden="true">✳</span>
+                <h3>No upcoming events right now</h3>
+                <p>New events are added regularly. Check back soon.</p>
+            </div>
+            {% endif %}
+
+            <div class="events-empty events-empty--filtered" id="no-results" hidden>
+                <span class="events-empty__icon" aria-hidden="true">⌕</span>
+                <h3>No matching events</h3>
+                <p>Try a different search term or category.</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='general/js/upcoming.js') }}" defer></script>
+</body>
+</html>
