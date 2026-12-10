@@ -26,29 +26,21 @@
                 <p class="auth__subtitle">
                     We sent a 6-digit code to
                     <strong>{{ session.get('pending_email', 'your email') }}</strong>.
+                    The code expires in 10 minutes.
                 </p>
             </header>
 
             {% include 'general/components/flash.html' %}
 
 
-            {# BACKEND TODO: POST /verify
-   Receives: code (the 6 digits, joined into one string)
-   Tasks:
-     1. Compare with the stored code, check it has not expired, limit attempts.
-     2. If correct: activate the user, set session["user"] = username,
-        clear session["pending_email"], redirect to "/".
-     3. If wrong: flash("Invalid or expired code", "error"), redirect to /verify.
-   POST /resend-code: generate and email a new code, then redirect to /verify. #}
-   
             <form id="verifyForm" method="POST" action="/verify">
                 <div class="code-row">
-                    <input class="code-box" type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit 1">
-                    <input class="code-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 2">
-                    <input class="code-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 3">
-                    <input class="code-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 4">
-                    <input class="code-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 5">
-                    <input class="code-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 6">
+                    <input class="code-box" type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit 1" required>
+                    <input class="code-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 2" required>
+                    <input class="code-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 3" required>
+                    <input class="code-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 4" required>
+                    <input class="code-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 5" required>
+                    <input class="code-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 6" required>
                 </div>
 
                 <!-- The 6 boxes are joined into this one field, which is what the backend receives -->

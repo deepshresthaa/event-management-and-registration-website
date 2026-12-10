@@ -28,23 +28,7 @@
 
             {% include 'general/components/flash.html' %}
 
-            {# BACKEND TODO: POST /signin
-                Receives: username, email, password1, password2
-                Tasks:
-                    1. Check username and email are not already taken.
-                    2. Check password1 == password2 and meets the strength rules.
-                    3. Hash the password (werkzeug.security.generate_password_hash).
-                    4. Generate a 6-digit code with an expiry, email it to the user.
-                    5. session["pending_email"] = email, then redirect to /verify.
-                On any problem: flash("message", "error") and redirect to /signin. #}
-
-
             <form id="signinForm" method="POST" action="/signin">
-                {# BACKEND TODO (CSRF protection):
-                    If you enable Flask-WTF CSRFProtect, add this line inside the form:
-                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                    Do the same in the forms in verify.html. Left out for now so the page renders. #}
-
                 <div class="field">
                     <label for="username">Username</label>
                     <input type="text" id="username" name="username"
