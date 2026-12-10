@@ -41,12 +41,29 @@
                 </div>
                 <div class="events-filters">
                     <label class="filter-select">
-                        <span class="visually-hidden">Filter events</span>
+                        <span class="visually-hidden">Filter by event timing</span>
                         <select id="event-filter">
                             <option value="all">All events</option>
                             <option value="upcoming">Upcoming</option>
-                            <option value="online">Online</option>
-                            <option value="offline">In person</option>
+                            <option value="ongoing">Ongoing</option>
+                            <option value="past">Past</option>
+                        </select>
+                    </label>
+                    <label class="filter-select">
+                        <span class="visually-hidden">Filter by participation mode</span>
+                        <select id="presence-filter">
+                            <option value="all">All participation modes</option>
+                            <option value="onsite">Onsite</option>
+                            <option value="remote">Remote</option>
+                            <option value="hybrid">Hybrid</option>
+                        </select>
+                    </label>
+                    <label class="filter-select">
+                        <span class="visually-hidden">Filter by cost</span>
+                        <select id="cost-filter">
+                            <option value="all">All costs</option>
+                            <option value="free">Free</option>
+                            <option value="paid">Paid</option>
                         </select>
                     </label>
                 </div>
@@ -61,7 +78,10 @@
                 <article class="event-card"
                     data-search="{{ [event.title, event.location, event.organizer, event.description, event.tags|join(' ')]|join(' ')|lower }}"
                     data-mode="{{ event.type|join(' ')|lower }}"
-                    data-date="{{ event.event_date }}">
+                    data-date="{{ event.event_date }}"
+                    data-status="{{ event.status }}"
+                    data-presence="{{ event.presence }}"
+                    data-cost="{{ event.cost_category }}">
                     <div class="event-card__visual">
                         {% if event.image_url %}
                         <img src="{{ event.image_url }}" alt="" loading="lazy">

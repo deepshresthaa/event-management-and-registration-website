@@ -69,19 +69,34 @@ def normalize_event(row):
         raw_categories = [raw_categories]
     categories = [str(category).strip().lower() for category in raw_categories]
 
-    status = (row.get("status") or "").strip().lower()
-    if not status:
-        status = "upcoming" if event_date and event_date >= date.today() else "past"
+    today = date.today()
+    if event_date and event_end_date:
+        if today < event_date:
+            status = "upcoming"
+        elif today > event_end_date:
+            status = "past"
+        else:
+            status = "ongoing"
+    else:
+        status = (row.get("status") or "").strip().lower()
+        if not status:
+            status = "upcoming" if event_date and event_date >= today else "past"
+
+    cost = row.get("cost") or "Not specified"
+    cost_category = "free" if str(cost).strip().lower().startswith("free") else "paid"
 
     return {
         "title": row.get("title") or "Untitled event",
         "location": row.get("location") or "Location not specified",
         "event_date": event_date.isoformat() if event_date else "",
+        "event_end_date": event_end_date.isoformat() if event_end_date else "",
         "date_label": date_label,
         "registration_ends": row.get("registration_ends") or "",
         "organizer": row.get("organizer") or "",
-        "cost": row.get("cost") or "Not specified",
+        "cost": cost,
+        "cost_category": cost_category,
         "type": event_types,
+        "presence": "onsite" if mode == "offline" else "remote" if mode == "online" else mode,
         "tags": row.get("tags") or [],
         "description": row.get("description") or "",
         "registration_url": row.get("url_to_the_registration") or row.get("event_url") or "",

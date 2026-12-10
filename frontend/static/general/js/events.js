@@ -1,4 +1,6 @@
 const filterSelect = document.querySelector("#event-filter");
+const presenceFilter = document.querySelector("#presence-filter");
+const costFilter = document.querySelector("#cost-filter");
 const resultsSummary = document.querySelector("#results-summary");
 const noResults = document.querySelector("#no-results");
 const eventCardTemplate = document.querySelector("#event-card-template");
@@ -31,18 +33,21 @@ function getEventCards() {
 
 function filterEvents() {
   const filter = filterSelect.value;
+  const presence = presenceFilter.value;
+  const cost = costFilter.value;
   let visibleCount = 0;
   const cards = getEventCards();
 
   for (const card of cards) {
-    const modes = card.dataset.mode.split(/\s+/).filter(Boolean);
     const matchesFilter =
-      filter === "all" ||
-      (filter === "upcoming" && card.dataset.date >= window.EVENTS_TODAY) ||
-      modes.includes(filter);
+      filter === "all" || card.dataset.status === filter;
+    const matchesPresence =
+      presence === "all" || card.dataset.presence === presence;
+    const matchesCost =
+      cost === "all" || card.dataset.cost === cost;
 
-    card.hidden = !matchesFilter;
-    if (!matchesFilter) continue;
+    card.hidden = !(matchesFilter && matchesPresence && matchesCost);
+    if (card.hidden) continue;
     visibleCount += 1;
   }
 
@@ -51,7 +56,7 @@ function filterEvents() {
       `Showing ${visibleCount} of ${cards.length} events for "${semanticQuery}"`;
   } else {
     resultsSummary.textContent =
-      filter === "all"
+      filter === "all" && presence === "all" && cost === "all"
         ? `Showing ${cards.length} events`
         : `Showing ${visibleCount} of ${cards.length} events`;
   }
@@ -79,6 +84,9 @@ function createEventCard(event, score, index) {
 
   card.dataset.mode = modes.join(" ").toLowerCase();
   card.dataset.date = event.event_date || "";
+  card.dataset.status = event.status || "upcoming";
+  card.dataset.presence = event.presence || "onsite";
+  card.dataset.cost = event.cost_category || "paid";
 
   const image = card.querySelector(".event-card__visual img");
   const placeholder = card.querySelector(".event-card__placeholder");
@@ -174,6 +182,8 @@ function renderNoSemanticMatches(query) {
   semanticQuery = query;
   renderSemanticResults([]);
   filterSelect.value = "all";
+  presenceFilter.value = "all";
+  costFilter.value = "all";
   filterEvents();
 
   const heading = noResults.querySelector("h3");
@@ -227,6 +237,8 @@ async function submitSemanticSearch(event) {
 
     renderSemanticResults(data.events);
     filterSelect.value = "all";
+    presenceFilter.value = "all";
+    costFilter.value = "all";
     filterEvents();
     setAgentStatus(`Found ${data.events.length} relevant events.`);
   } catch (error) {
@@ -249,6 +261,8 @@ agentQuery?.addEventListener("keydown", (event) => {
   }
 });
 filterSelect?.addEventListener("change", filterEvents);
+presenceFilter?.addEventListener("change", filterEvents);
+costFilter?.addEventListener("change", filterEvents);
 
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && !agentPanel.hidden) setAgentOpen(false);
