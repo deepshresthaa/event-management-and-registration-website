@@ -40,11 +40,6 @@
                     <h2>Events worth showing up for</h2>
                 </div>
                 <div class="events-filters">
-                    <label class="search-box">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
-                        <span class="visually-hidden">Search events</span>
-                        <input id="event-search" type="search" placeholder="Search events, places, tags..." autocomplete="off">
-                    </label>
                     <label class="filter-select">
                         <span class="visually-hidden">Filter events</span>
                         <select id="event-filter">
@@ -56,7 +51,9 @@
                     </label>
                 </div>
             </div>
-            <p class="results-summary" id="results-summary" aria-live="polite">Showing {{ events|length }} events</p>
+            <p class="results-summary" id="results-summary" aria-live="polite">
+                Showing {{ events|length }} events
+            </p>
 
             {% if events %}
             <div class="events-grid" id="events-grid">
@@ -115,7 +112,7 @@
             <div class="events-empty">
                 <span class="events-empty__icon" aria-hidden="true">✳</span>
                 <h3>No events found yet</h3>
-                <p>Add <code>data/nepvents_events.json</code> to populate this page.</p>
+                <p>Add <code>data/all_events.json</code> to populate this page.</p>
             </div>
             {% endif %}
 
@@ -126,6 +123,68 @@
             </div>
         </section>
     </main>
+
+    <button class="event-agent-trigger" id="event-agent-trigger" type="button"
+        aria-controls="event-agent" aria-expanded="false">
+        <span aria-hidden="true">✦</span>
+        Find events
+    </button>
+
+    <aside class="event-agent" id="event-agent" aria-labelledby="event-agent-title" hidden>
+        <div class="event-agent__header">
+            <div>
+                <p class="event-agent__eyebrow">Event finder</p>
+                <h2 id="event-agent-title">What are you looking for?</h2>
+            </div>
+            <button class="event-agent__close" id="event-agent-close" type="button"
+                aria-label="Close event finder">×</button>
+        </div>
+        <p class="event-agent__copy">Describe the event in your own words. We'll find the top 10 closest matches.</p>
+        <form id="event-agent-form">
+            <label for="event-agent-query">Your event search</label>
+            <textarea id="event-agent-query" name="query" rows="3"
+                placeholder="Example: A free AI workshop for beginners in Kathmandu"
+                required></textarea>
+            <button class="event-agent__submit" type="submit">Find relevant events</button>
+        </form>
+        <p class="event-agent__status" id="event-agent-status" aria-live="polite"></p>
+    </aside>
+
+    <template id="event-card-template">
+        <article class="event-card">
+            <div class="event-card__visual">
+                <img alt="" loading="lazy" hidden>
+                <div class="event-card__placeholder" aria-hidden="true">
+                    <span>EVENT<br>NO. <span class="event-card__number"></span></span>
+                    <span class="placeholder-mark">✳</span>
+                </div>
+                <span class="event-card__mode"></span>
+            </div>
+            <div class="event-card__body">
+                <div class="event-card__date">
+                    <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="5" width="14" height="12" rx="2"></rect><path d="M6.5 3v4M13.5 3v4M3 9h14"></path></svg>
+                    <span></span>
+                </div>
+                <h3></h3>
+                <p class="event-card__location">
+                    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 8.3c0 4.1-6 9-6 9s-6-4.9-6-9a6 6 0 1 1 12 0Z"></path><circle cx="10" cy="8" r="2"></circle></svg>
+                    <span></span>
+                </p>
+                <p class="event-card__description"></p>
+                <div class="event-card__details">
+                    <span class="event-card__cost"></span>
+                    <span class="event-card__organizer"></span>
+                    <span class="event-card__similarity" hidden></span>
+                </div>
+                <div class="event-card__tags" aria-label="Event tags"></div>
+                <a class="event-card__link" target="_blank" rel="noopener noreferrer">
+                    View event
+                    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10 5l5 5-5 5"></path></svg>
+                </a>
+            </div>
+        </article>
+    </template>
+
     <script>window.EVENTS_TODAY = {{ today|tojson }};</script>
     <script src="{{ url_for('static', filename='general/js/events.js') }}" defer></script>
 </body>
