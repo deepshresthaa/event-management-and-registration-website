@@ -4,6 +4,7 @@ import os
 from dotenv import load_dotenv
 
 import json
+import os
 from datetime import date, datetime
 from pathlib import Path
 
@@ -75,7 +76,6 @@ def load_events():
         })
 
     return events
-
 
 # ---------- Real route ----------
 @app.route("/")
