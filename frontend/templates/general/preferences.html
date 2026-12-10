@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your preferences | EventHub</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='general/css/base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='general/css/components/navbar.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='general/css/preferences.css') }}">
+</head>
+<body>
+
+    {% set active_page = 'preferences' %}
+    {% include 'general/components/navbar.html' %}
+
+    {# BACKEND TODO: GET /preferences
+       Render this page. Pass `saved` (a dict of lists) to pre-tick options when the
+       user edits their preferences later, for example:
+       {"interests": ["ai-ml"], "skills": [...], "goals": [...],
+        "event_categories": [...], "participation_mode": [...]}
+       If nothing is saved yet, pass nothing or {}.
+
+       BACKEND TODO: POST /preferences
+       Receives 5 lists (use request.form.getlist):
+         interests, skills, goals, event_categories, participation_mode
+       Tasks:
+         1. Require a logged-in user (session["user"]), otherwise redirect to /signin.
+         2. Save the 5 lists against the user in the database.
+         3. Redirect to "/" (later: /recommended). #}
+
+    {# Sections: edit wording here. First item of each pair = value sent to the backend,
+       second = the label shown to the user. #}
+    {% set saved = saved|default({}) %}
+    {% set sections = [
+      {
+        'name': 'interests',
+        'title': 'Areas of Interest',
+        'question': 'What topics are you interested in?',
+        'options': [
+          ('ai-ml', 'Artificial Intelligence & Machine Learning'),
+          ('web-app-dev', 'Web Development & App Development'),
+          ('cybersecurity-networking', 'Cybersecurity & Networking'),
+          ('entrepreneurship-business', 'Entrepreneurship & Business'),
+          ('design-creativity-media', 'Design, Creativity & Digital Media')
+        ]
+      },
+      {
+        'name': 'skills',
+        'title': 'Skills & Expertise',
+        'question': 'Which skills do you currently have or are developing?',
+        'options': [
+          ('programming', 'Programming & Software Development'),
+          ('data-science', 'Data Science & Analytics'),
+          ('ai-ml-cv', 'AI, ML & Computer Vision'),
+          ('ui-ux-design', 'UI/UX & Graphic Design'),
+          ('communication-leadership', 'Communication, Leadership & Management')
+        ]
+      },
+      {
+        'name': 'goals',
+        'title': 'Learning & Career Goals',
+        'question': 'What opportunities are you looking for?',
+        'options': [
+          ('learn-skills', 'Learning new skills and gaining knowledge'),
+          ('build-projects', 'Building projects and gaining practical experience'),
+          ('hackathons-competitions', 'Participating in hackathons and competitions'),
+          ('internships-jobs', 'Finding internships and job opportunities'),
+          ('networking', 'Networking and connecting with professionals')
+        ]
+      },
+      {
+        'name': 'event_categories',
+        'title': 'Preferred Event Categories',
+        'question': 'What types of events would you like to attend?',
+        'options': [
+          ('workshops', 'Workshops & Training Sessions'),
+          ('hackathons', 'Hackathons & Coding Competitions'),
+          ('seminars', 'Seminars, Webinars & Conferences'),
+          ('meetups', 'Networking Events & Meetups'),
+          ('community', 'Community, Volunteering & Social Events')
+        ]
+      },
+      {
+        'name': 'participation_mode',
+        'title': 'Preferred Participation Mode',
+        'question': 'How would you prefer to participate in events?',
+        'exclusive': 'no-preference',
+        'options': [
+          ('online', 'Online Events'),
+          ('offline', 'Offline / In-person Events'),
+          ('hybrid', 'Hybrid Events'),
+          ('international', 'International Events (including online)'),
+          ('no-preference', 'No Preference – Open to All')
+        ]
+      }
+    ] %}
+
+    <!-- Progress (sticks under the navbar) -->
+    <div class="progress">
+        <div class="progress__inner">
+            <span class="progress__text" id="progressText">0 of 5 sections completed</span>
+            <div class="progress__track"><div class="progress__bar" id="progressBar"></div></div>
+        </div>
+    </div>
+
+    <main class="prefs">
+
+        <header class="prefs__header">
+            <p class="prefs__eyebrow">Let's personalise EventHub</p>
+            <h1>Tell us about <span>you</span></h1>
+            <p class="prefs__intro">
+                Answer five quick questions and we'll recommend events that match your
+                interests, skills and goals. Pick as many options as you like.
+            </p>
+        </header>
+
+        <form id="prefsForm" method="POST" action="/preferences" novalidate>
+
+            {% for s in sections %}
+            <section class="pref-card"
+                     data-section="{{ s.name }}"
+                     {% if s.exclusive %}data-exclusive="{{ s.exclusive }}"{% endif %}
+                     role="group" aria-labelledby="title-{{ s.name }}">
+
+                <div class="pref-card__head">
+                    <span class="pref-card__num">{{ loop.index }}</span>
+                    <div class="pref-card__titles">
+                        <h2 id="title-{{ s.name }}">{{ s.title }}</h2>
+                        <p>{{ s.question }}</p>
+                    </div>
+                    <span class="pref-card__count" data-count>0 selected</span>
+                </div>
+
+                <div class="options">
+                    {% for value, label in s.options %}
+                    <label class="option">
+                        <input type="checkbox" name="{{ s.name }}" value="{{ value }}"
+                               {% if value in saved.get(s.name, []) %}checked{% endif %}>
+                        <span class="option__box" aria-hidden="true"></span>
+                        <span class="option__text">{{ label }}</span>
+                    </label>
+                    {% endfor %}
+                </div>
+
+                <p class="pref-card__error" data-error hidden>Please choose at least one option.</p>
+            </section>
+            {% endfor %}
+
+            <div class="prefs__actions">
+                <button type="submit" class="prefs-btn">Save and continue</button>
+                <a href="/" class="prefs__skip">Skip for now</a>
+            </div>
+
+        </form>
+    </main>
+
+    <script src="{{ url_for('static', filename='general/js/preferences.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Phantom 122 · EventHub</title>
+<meta name="claude:search" content="A profile page for EventHub, a Nepal events calendar. Shows a user's avatar, bio, stats, interests and tabs for registered, saved and past events. Warm cream and terracotta design, similar to an Eventbrite or Meetup profile.">
+    <link rel="stylesheet" href="{{ url_for('static', filename='general/css/base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='general/css/components/navbar.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='general/css/profile.css') }}">
+
+</head>
+<body>
+{% set active_page = 'recommended' %}
+{% include 'general/components/navbar.html' %}
+
+<section class="hero"><div class="wrap">
+  <div class="head">
+    <div class="av"><img src="{{ current_user.picture }}" alt=""></div>
+    <div>
+      <div class="eyebrow">Your profile</div>
+      <h1>{{ current_user.name }}</h1>
+      <p class="meta">Engineering student and event-goer. Always up for a hackathon, a good workshop, or a meetup with free snacks.</p>
+    </div>
+    <div class="actions">
+      <button class="btn">Share</button>
+      <button class="btn primary">Edit profile</button>
+    </div>
+  </div>
+  <div class="stats">
+    <div><b>12</b><span>events attended</span></div>
+    <div><b>5</b><span>upcoming</span></div>
+    <div><b>18</b><span>saved</span></div>
+    <div><b>3</b><span>hackathons</span></div>
+  </div>
+</div></section>
+
+<div class="wrap"><main>
+  <aside>
+    <div class="card"><h3>About</h3>
+      <ul class="info">
+        <li><span>Location</span>Kathmandu, Nepal</li>
+        <li><span>Member since</span>Jan 2026</li>
+        <li><span>Username</span>@phantom122</li>
+        <li><span>Format</span>In person</li>
+      </ul>
+    </div>
+    <div class="card"><h3>Interests</h3>
+      <div class="tags"><span class="tag">Hackathons</span><span class="tag">Cloud</span><span class="tag">Robotics</span><span class="tag">AI</span><span class="tag">Workshops</span><span class="tag">Startups</span></div>
+    </div>
+  </aside>
+
+  <section>
+    <div class="tabs" id="tabs">
+      <button class="tab on" data-t="up">Registered</button>
+      <button class="tab" data-t="saved">Saved</button>
+      <button class="tab" data-t="past">Past events</button>
+    </div>
+    <div class="list" id="list"></div>
+  </section>
+</main></div>
+
+<script>
+const data={
+  up:[
+    {d:"14",m:"Dec",t:"From Cloud to Code",p:"Kathmandu · In person",b:"Going"},
+    {d:"21",m:"Dec",t:"Launchpad Hackathon",p:"Lalitpur · In person",b:"Going"},
+    {d:"04",m:"Jan",t:"Robotics Workshop",p:"Pokhara · In person",b:"Going"}
+  ],
+  saved:[
+    {d:"18",m:"Jan",t:"Nepal AI Meetup",p:"Kathmandu · In person",b:"Saved"},
+    {d:"02",m:"Feb",t:"Startup Weekend",p:"Bhaktapur · In person",b:"Saved"}
+  ],
+  past:[
+    {d:"09",m:"Nov",t:"Open Source Day",p:"Kathmandu · In person",b:"Attended"},
+    {d:"26",m:"Oct",t:"IoT Bootcamp",p:"Lalitpur · In person",b:"Attended"}
+  ]
+};
+const list=document.getElementById("list");
+function show(k){
+  const rows=data[k]||[];
+  list.innerHTML=rows.length?rows.map(e=>`<a class="ev" href="#"><div class="date"><b>${e.d}</b><span>${e.m}</span></div><div><h4>${e.t}</h4><p>${e.p}</p></div><span class="badge ${e.b==="Going"?"go":""}">${e.b}</span></a>`).join(""):'<div class="empty">Nothing here yet.</div>';
+}
+document.getElementById("tabs").addEventListener("click",e=>{
+  const b=e.target.closest(".tab");if(!b)return;
+  document.querySelectorAll(".tab").forEach(t=>t.classList.remove("on"));
+  b.classList.add("on");show(b.dataset.t);
+});
+show("up");
+</script>
+</body>
+</html>

@@ -110,7 +110,7 @@ def google_callback():
         "picture": user.get("picture")
     }
 
-    return redirect("/")
+    return redirect("/preferences")
 
 
 
@@ -134,7 +134,10 @@ def inject_user():
         "current_user": session.get("user")
     }
 
-
+@app.route("/profile")
+def profile():
+    return render_template(
+        "general/profile.html",)
 
 @app.route("/events")
 def events():
@@ -190,6 +193,21 @@ def resend_code():
 
 # TODO(backend): add real /profile, /recommended, /upcoming routes
 
+# TODO(backend): save these lists to the database against the logged-in user
+@app.route("/preferences", methods=["GET", "POST"])
+def preferences():
+    if "user" not in session:
+        return redirect("/signin")
+    if request.method == "POST":
+        session["preferences"] = {
+            "interests": request.form.getlist("interests"),
+            "skills": request.form.getlist("skills"),
+            "goals": request.form.getlist("goals"),
+            "event_categories": request.form.getlist("event_categories"),
+            "participation_mode": request.form.getlist("participation_mode"),
+        }
+        return redirect("/")      # later: redirect("/recommended")
+    return render_template("general/preferences.html", saved=session.get("preferences", {}))
 
 if __name__ == "__main__":
     app.run(debug=True, host="127.0.0.1", port=5000)

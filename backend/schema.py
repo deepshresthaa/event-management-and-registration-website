@@ -15,5 +15,18 @@ cursor.execute("""
     )
 """)
 
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS user_preferences (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL UNIQUE,
+    interests TEXT,
+    skills TEXT,
+    goals TEXT,
+    event_categories TEXT,
+    participation_mode TEXT,
+    FOREIGN KEY (user_id) REFERENCES users(id)
+);
+""")
+
 conn.commit()
 conn.close()
