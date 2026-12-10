@@ -9,6 +9,7 @@ const agentClose = document.querySelector("#event-agent-close");
 const agentForm = document.querySelector("#event-agent-form");
 const agentQuery = document.querySelector("#event-agent-query");
 const agentStatus = document.querySelector("#event-agent-status");
+const agentStatusText = document.querySelector("#event-agent-status-text");
 const agentSubmit = agentForm?.querySelector("button[type='submit']");
 
 let semanticQuery = "";
@@ -144,6 +145,31 @@ function renderSemanticResults(matches) {
   noResults.hidden = matches.length > 0;
 }
 
+function renderLoadingSkeletons() {
+  const grid = getEventGrid();
+  grid.replaceChildren();
+
+  for (let index = 0; index < 3; index += 1) {
+    const skeleton = document.createElement("article");
+    skeleton.className = "event-card event-card--skeleton";
+    skeleton.setAttribute("aria-hidden", "true");
+    skeleton.innerHTML = `
+      <div class="event-card__skeleton-visual"></div>
+      <div class="event-card__skeleton-body">
+        <span class="event-card__skeleton-line event-card__skeleton-line--short"></span>
+        <span class="event-card__skeleton-line event-card__skeleton-line--title"></span>
+        <span class="event-card__skeleton-line"></span>
+        <span class="event-card__skeleton-line event-card__skeleton-line--medium"></span>
+      </div>
+    `;
+    grid.append(skeleton);
+  }
+
+  grid.hidden = false;
+  noResults.hidden = true;
+  resultsSummary.textContent = "Finding the closest events...";
+}
+
 function renderNoSemanticMatches(query) {
   semanticQuery = query;
   renderSemanticResults([]);
@@ -158,13 +184,25 @@ function renderNoSemanticMatches(query) {
   noResults.hidden = false;
 }
 
+function setAgentStatus(message, isLoading = false) {
+  agentStatusText.textContent = message;
+  agentStatus.classList.toggle("is-loading", isLoading);
+}
+
 async function submitSemanticSearch(event) {
   event.preventDefault();
-  const query = agentQuery.value.trim();
-  if (!query) return;
+  if (agentSubmit.disabled) return;
 
-  agentStatus.textContent = "Finding the closest events...";
+  const query = agentQuery.value.trim();
+  if (!query) {
+    setAgentStatus("Input query");
+    agentQuery.focus();
+    return;
+  }
+
+  setAgentStatus("Embedding query and searching events...", true);
   agentSubmit.disabled = true;
+  renderLoadingSkeletons();
 
   try {
     const response = await fetch("/events/search", {
@@ -183,18 +221,19 @@ async function submitSemanticSearch(event) {
     semanticQuery = data.query;
     if (!Array.isArray(data.events) || data.events.length === 0) {
       renderNoSemanticMatches(data.query);
-      agentStatus.textContent = "No such event as described.";
+      setAgentStatus("No such event as described.");
       return;
     }
 
     renderSemanticResults(data.events);
     filterSelect.value = "all";
     filterEvents();
-    agentStatus.textContent = `Found ${data.events.length} relevant events.`;
+    setAgentStatus(`Found ${data.events.length} relevant events.`);
   } catch (error) {
-    agentStatus.textContent = error.message || "Event search failed.";
+    setAgentStatus(error.message || "Event search failed.");
   } finally {
     agentSubmit.disabled = false;
+    agentStatus.classList.remove("is-loading");
   }
 }
 
@@ -203,6 +242,12 @@ agentTrigger?.addEventListener("click", () => {
 });
 agentClose?.addEventListener("click", () => setAgentOpen(false));
 agentForm?.addEventListener("submit", submitSemanticSearch);
+agentQuery?.addEventListener("keydown", (event) => {
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
+    agentForm.requestSubmit();
+  }
+});
 filterSelect?.addEventListener("change", filterEvents);
 
 document.addEventListener("keydown", (event) => {

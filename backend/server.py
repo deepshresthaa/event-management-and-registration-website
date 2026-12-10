@@ -1,11 +1,3 @@
-<<<<<<< Updated upstream
-=======
-from flask import Flask, render_template, url_for, request, session, redirect, flash, jsonify
-from authlib.integrations.flask_client import OAuth
-import os
-from dotenv import load_dotenv
-
->>>>>>> Stashed changes
 import json
 import os
 import subprocess
@@ -14,9 +6,12 @@ from pathlib import Path
 
 from authlib.integrations.flask_client import OAuth
 from dotenv import load_dotenv
-from flask import Flask, flash, redirect, render_template, request, session, url_for
+from flask import Flask, flash, jsonify, redirect, render_template, request, session, url_for
 
-import db
+if __package__:
+    from . import db
+else:
+    import db
 
 load_dotenv()
 
@@ -129,39 +124,7 @@ def load_events():
         rows = json.load(event_file)
     return [normalize_event(row) for row in rows]
 
-<<<<<<< Updated upstream
-        # Categories come from the JSON "type" list, e.g. ["workshops", "meetups"]
-        raw_categories = row.get("type") or []
-        if isinstance(raw_categories, str):
-            raw_categories = [raw_categories]
-        categories = [str(c).strip().lower() for c in raw_categories]
-
-        # Status comes from the JSON; if it is missing, work it out from the start date
-        status = (row.get("status") or "").strip().lower()
-        if not status:
-            status = "upcoming" if event_date and event_date >= date.today() else "past"
-
-        events.append({
-            "title": row.get("title") or "Untitled event",
-            "location": row.get("location") or "Location not specified",
-            "event_date": event_date.isoformat() if event_date else "",
-            "date_label": date_label,
-            "registration_ends": row.get("registration_ends") or "",
-            "organizer": row.get("organizer") or "",
-            "cost": row.get("cost") or "Not specified",
-            "type": event_types,
-            "tags": row.get("tags") or [],
-            "description": row.get("description") or "",
-            "registration_url": row.get("url_to_the_registration") or row.get("event_url") or "",
-            "image_url": row.get("image_url") or "",
-            "status": status,
-            "categories": categories,
-        })
-
-    return events
-=======
-
-def find_relevant_events(query, top_k=10):
+def find_relevant_events(query, top_k=3):
     completed = subprocess.run(
         [
             str(ENGINE_PYTHON),
@@ -179,7 +142,6 @@ def find_relevant_events(query, top_k=10):
         timeout=180,
     )
     return json.loads(completed.stdout)
->>>>>>> Stashed changes
 
 
 # ---------- pages ----------
@@ -223,8 +185,6 @@ def events():
     )
 
 
-<<<<<<< Updated upstream
-=======
 @app.route("/events/search", methods=["POST"])
 def event_search():
     payload = request.get_json(silent=True)
@@ -241,7 +201,7 @@ def event_search():
         return redirect("/events")
 
     try:
-        matches = find_relevant_events(query, top_k=10)
+        matches = find_relevant_events(query, top_k=3)
     except subprocess.CalledProcessError as error:
         app.logger.error("Event search engine failed: %s", error.stderr)
         if request.is_json:
@@ -277,7 +237,6 @@ def event_search():
         semantic_search=True,
     )
 
->>>>>>> Stashed changes
 @app.route("/upcoming")
 def upcoming():
     upcoming_events = [e for e in load_events() if e["status"] == "upcoming"]

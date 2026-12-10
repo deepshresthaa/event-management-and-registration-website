@@ -10,7 +10,7 @@ from sentence_transformers import SentenceTransformer
 CHROMA_PATH = Path(__file__).resolve().parent / "chroma_db"
 COLLECTION_NAME = "omni_events"
 MODEL_NAME = "all-MiniLM-L6-v2"
-MINIMUM_SIMILARITY = 0.5
+MINIMUM_SIMILARITY = 0.4
 
 _embedding_model = None
 _collection = None
@@ -31,29 +31,7 @@ def _get_collection():
     return _collection
 
 
-def select_relevant_matches(matches):
-    if not matches or matches[0]["score"] <= MINIMUM_SIMILARITY:
-        return []
-    if len(matches) == 1:
-        return matches
-
-    gaps = [
-        matches[index]["score"] - matches[index + 1]["score"]
-        for index in range(len(matches) - 1)
-    ]
-    largest_gap = max(gaps)
-    gap_index = gaps.index(largest_gap)
-
-    # Keep events above the first largest consecutive-score drop and above
-    # the minimum similarity floor.
-    return [
-        match
-        for match in matches[:gap_index + 1]
-        if match["score"] > MINIMUM_SIMILARITY
-    ]
-
-
-def search_events(query, top_k=10):
+def search_events(query, top_k=3):
     query = query.strip()
     if not query:
         raise ValueError("Search query cannot be empty.")
@@ -88,7 +66,11 @@ def search_events(query, top_k=10):
             "document": document,
         })
 
-    return select_relevant_matches(matches)
+    return [
+        match
+        for match in matches
+        if match["score"] >= MINIMUM_SIMILARITY
+    ]
 
 
 def main():
@@ -96,7 +78,7 @@ def main():
 
     parser = argparse.ArgumentParser()
     parser.add_argument("--query", required=True)
-    parser.add_argument("--top-k", type=int, default=10)
+    parser.add_argument("--top-k", type=int, default=3)
     args = parser.parse_args()
 
     print(json.dumps(search_events(args.query, args.top_k), ensure_ascii=False))

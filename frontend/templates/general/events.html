@@ -139,15 +139,17 @@
             <button class="event-agent__close" id="event-agent-close" type="button"
                 aria-label="Close event finder">×</button>
         </div>
-        <p class="event-agent__copy">Describe the event in your own words. We'll find the top 10 closest matches.</p>
+        <p class="event-agent__copy">Describe the event in your own words. We'll find the top 3 closest matches.</p>
         <form id="event-agent-form">
             <label for="event-agent-query">Your event search</label>
             <textarea id="event-agent-query" name="query" rows="3"
                 placeholder="Example: A free AI workshop for beginners in Kathmandu"
-                required></textarea>
+                aria-describedby="event-agent-status"></textarea>
             <button class="event-agent__submit" type="submit">Find relevant events</button>
         </form>
-        <p class="event-agent__status" id="event-agent-status" aria-live="polite"></p>
+        <p class="event-agent__status" id="event-agent-status" aria-live="polite">
+            <span id="event-agent-status-text"></span>
+        </p>
     </aside>
 
     <template id="event-card-template">
