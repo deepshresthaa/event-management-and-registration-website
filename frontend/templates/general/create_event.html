@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit an event | EventHub</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='general/css/base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='general/css/components/navbar.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='general/css/create_event.css') }}">
+</head>
+<body>
+
+{# ---------- Reusable pieces (macros) ---------- #}
+
+{# A group of checkboxes or radio buttons. `required` makes "pick at least one" mandatory. #}
+{% macro choices(name, options, kind='checkbox', required=false, exclusive='', message='Please choose at least one option.') %}
+<div class="group" data-group {% if required and kind == 'checkbox' %}data-required{% endif %}>
+    <div class="choices" {% if exclusive %}data-exclusive="{{ exclusive }}"{% endif %}>
+        {% for value, label in options %}
+        <label class="choice choice--{{ kind }}">
+            <input type="{{ kind }}" name="{{ name }}" value="{{ value }}" {% if required and kind == 'radio' %}required{% endif %}>
+            <span class="choice__mark" aria-hidden="true"></span>
+            <span class="choice__text">{{ label }}</span>
+        </label>
+        {% endfor %}
+    </div>
+    <p class="field__error" data-group-error hidden>{{ message }}</p>
+</div>
+{% endmacro %}
+
+{# A tag box: type + Enter adds a tag, suggestions can be clicked. Each tag becomes a hidden input named `name`. #}
+{% macro tag_input(name, placeholder, suggestions=[], required=false, message='Please add at least one tag.') %}
+<div class="group" data-group {% if required %}data-required{% endif %}>
+    <div class="tag-input" data-tag-input data-name="{{ name }}">
+        <div class="tag-input__box">
+            <span class="tag-list" data-tag-list></span>
+            <input type="text" class="tag-input__field" placeholder="{{ placeholder }}" maxlength="30" aria-label="{{ placeholder }}">
+        </div>
+        {% if suggestions %}
+        <div class="tag-suggestions">
+            {% for s in suggestions %}
+            <button type="button" class="tag-suggestion" data-add-tag="{{ s }}">+ {{ s }}</button>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+    <p class="field__error" data-group-error hidden>{{ message }}</p>
+</div>
+{% endmacro %}
+
+{% set countries = ['Nepal', 'India', 'Bangladesh', 'Bhutan', 'Sri Lanka', 'Pakistan', 'United States',
+                    'United Kingdom', 'Canada', 'Australia', 'Germany', 'Other'] %}
+
+    {% set active_page = 'create-event' %}
+    {% include 'general/components/navbar.html' %}
+
+    <main class="ce">
+
+        <header class="ce-header">
+            <p class="ce-eyebrow">For organizers</p>
+            <h1>Submit your <span>event</span></h1>
+            <p>
+                The more detail you add, the better we can match your event with the right participants.
+                Fields marked <span class="req">*</span> are required.
+            </p>
+        </header>
+
+        <div class="ce-layout">
+
+            <!-- Side menu -->
+            <nav class="ce-nav" aria-label="Form sections">
+                <ol>
+                    <li><a href="#sec-basic" class="is-active"><span>1</span>Basic information</a></li>
+                    <li><a href="#sec-when"><span>2</span>Date, time &amp; venue</a></li>
+                    <li><a href="#sec-registration"><span>3</span>Registration &amp; pricing</a></li>
+                    <li><a href="#sec-audience"><span>4</span>Audience &amp; skills</a></li>
+                    <li><a href="#sec-organizer"><span>5</span>Organizer</a></li>
+                    <li><a href="#sec-notes"><span>6</span>Important notes</a></li>
+                </ol>
+            </nav>
+
+            {#
+              BACKEND TODO: GET /create-event  -> render this page.
+              BACKEND TODO: POST /create-event (multipart/form-data, so uploads work)
+                Single values : request.form.get("title"), ...
+                Lists         : request.form.getlist("categories"), getlist("tags"), getlist("topics"),
+                                getlist("skills"), getlist("audience"), getlist("outcomes"),
+                                getlist("topics_other"), getlist("skills_other"),
+                                getlist("faq_question") + getlist("faq_answer") (same order = one pair)
+                Files         : request.files["banner"], request.files.get("organizer_logo")
+                Notes         : - Fields hidden by the form (e.g. venue fields for an online event)
+                                  are NOT submitted, so always use .get().
+                                - Store prices as numbers (regular_price, early_bird_price).
+                                - Validate everything again on the server and sanitise "description".
+                                - Check file type and size of the uploads.
+            #}
+            <form id="eventForm" class="ce-form" method="POST" action="/create-event" enctype="multipart/form-data">
+
+                {% include 'general/components/flash.html' %}
+
+                <!-- ============ SECTION 1 ============ -->
+                <section class="form-card" id="sec-basic">
+                    <header class="form-card__head">
+                        <span class="form-card__num">1</span>
+                        <div>
+                            <h2>Basic Event Information</h2>
+                            <p>Essential information displayed on the event listing.</p>
+                        </div>
+                    </header>
+
+                    <div class="field">
+                        <label for="title">Event title <span class="req">*</span></label>
+                        <input type="text" id="title" name="title" maxlength="120"
+                               placeholder="e.g. Intro to Machine Learning Workshop" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="tagline">Tagline / short summary <span class="req">*</span></label>
+                        <input type="text" id="tagline" name="tagline" maxlength="140"
+                               placeholder="One line that makes people want to attend" required>
+                        <span class="field__hint" id="taglineCount">0/140</span>
+                    </div>
+
+                    <div class="field">
+                        <label for="banner">Event banner / poster <span class="req">*</span></label>
+                        <div class="upload" data-image-input data-max-mb="5">
+                            <input type="file" id="banner" name="banner" accept="image/png,image/jpeg,image/webp" required>
+                            <div class="upload__empty">
+                                <strong>Click to upload</strong> or drag an image here
+                                <span>PNG, JPG or WebP, up to 5 MB. Recommended size 1200 × 630.</span>
+                            </div>
+                            <img class="upload__preview" data-preview alt="Banner preview" hidden>
+                            <span class="upload__change">Click to change</span>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label>Event category <span class="req">*</span></label>
+                        <span class="field__hint">You can select more than one.</span>
+                        {{ choices('categories', [
+                            ('workshops', 'Workshops & Training'),
+                            ('hackathons', 'Hackathons & Competitions'),
+                            ('seminars', 'Seminars, Webinars & Conferences'),
+                            ('meetups', 'Networking Events & Meetups'),
+                            ('community', 'Community & Social Events')
+                        ], required=true) }}
+                    </div>
+
+                    <div class="field">
+                        <label>Event tags / topics <span class="req">*</span></label>
+                        <span class="field__hint">Pick suggestions or type your own and press Enter (up to 10).</span>
+                        {{ tag_input('tags', 'Type a tag and press Enter',
+                            ['AI', 'Python', 'Web Development', 'Data Science', 'Cybersecurity', 'Startup', 'Design', 'Career'],
+                            required=true) }}
+                    </div>
+
+                    <div class="field">
+                        <label for="description">Detailed event description <span class="req">*</span></label>
+                        <textarea id="description" name="description" rows="9"
+                                  placeholder="What is the event about? Add the schedule, speakers, and anything participants should know..."
+                                  required></textarea>
+                        <span class="field__hint">Tip: leave a blank line between paragraphs. Use # for headings and - for bullet points.</span>
+                    </div>
+                </section>
+
+                <!-- ============ SECTION 2 ============ -->
+                <section class="form-card" id="sec-when">
+                    <header class="form-card__head">
+                        <span class="form-card__num">2</span>
+                        <div>
+                            <h2>Event Date, Time &amp; Venue</h2>
+                            <p>Information required for scheduling and participant preferences.</p>
+                        </div>
+                    </header>
+
+                    <div class="row">
+                        <div class="field">
+                            <label for="start_date">Event start date <span class="req">*</span></label>
+                            <input type="date" id="start_date" name="start_date" required>
+                        </div>
+                        <div class="field">
+                            <label for="end_date">Event end date <span class="req">*</span></label>
+                            <input type="date" id="end_date" name="end_date" required>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="field">
+                            <label for="start_time">Start time <span class="req">*</span></label>
+                            <input type="time" id="start_time" name="start_time" required>
+                        </div>
+                        <div class="field">
+                            <label for="end_time">End time <span class="req">*</span></label>
+                            <input type="time" id="end_time" name="end_time" required>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="registration_deadline">Registration deadline <span class="req">*</span></label>
+                        <input type="datetime-local" id="registration_deadline" name="registration_deadline" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Participation mode <span class="req">*</span></label>
+                        {{ choices('participation_mode', [
+                            ('online', 'Online'),
+                            ('offline', 'Offline / Onsite'),
+                            ('hybrid', 'Hybrid')
+                        ], kind='radio', required=true) }}
+                    </div>
+
+                    <!-- Shown for Offline and Hybrid -->
+                    <div class="cond" data-show-when="participation_mode:offline,hybrid" hidden>
+                        <h3 class="sub">Venue (in person)</h3>
+                        <div class="field">
+                            <label for="venue_name">Venue name <span class="req">*</span></label>
+                            <input type="text" id="venue_name" name="venue_name" data-req placeholder="e.g. Thapathali Campus Auditorium">
+                        </div>
+                        <div class="field">
+                            <label for="venue_address">Full venue address <span class="req">*</span></label>
+                            <input type="text" id="venue_address" name="venue_address" data-req placeholder="Street, area">
+                        </div>
+                        <div class="field">
+                            <label for="city">City <span class="req">*</span></label>
+                            <input type="text" id="city" name="city" data-req placeholder="e.g. Kathmandu">
+                        </div>
+                    </div>
+
+                    <!-- Shown for Online and Hybrid -->
+                    <div class="cond" data-show-when="participation_mode:online,hybrid" hidden>
+                        <h3 class="sub">Online platform</h3>
+                        <div class="row">
+                            <div class="field">
+                                <label for="online_platform">Meeting platform <span class="req">*</span></label>
+                                <select id="online_platform" name="online_platform" data-req>
+                                    <option value="" disabled selected>Select a platform</option>
+                                    <option value="zoom">Zoom</option>
+                                    <option value="google-meet">Google Meet</option>
+                                    <option value="microsoft-teams">Microsoft Teams</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="online_link">Meeting link <span class="req">*</span></label>
+                                <input type="url" id="online_link" name="online_link" data-req placeholder="https://...">
+                            </div>
+                        </div>
+                        <label class="check-inline">
+                            <input type="checkbox" name="hide_link_until_confirmed" value="1">
+                            Keep the joining link hidden until registration is confirmed
+                        </label>
+                    </div>
+
+                    <div class="field">
+                        <label for="country">Country <span class="req">*</span></label>
+                        <select id="country" name="country" required>
+                            <option value="" disabled selected>Select a country</option>
+                            {% for c in countries %}<option value="{{ c }}">{{ c }}</option>{% endfor %}
+                        </select>
+                    </div>
+                </section>
+
+                <!-- ============ SECTION 3 ============ -->
+                <section class="form-card" id="sec-registration">
+                    <header class="form-card__head">
+                        <span class="form-card__num">3</span>
+                        <div>
+                            <h2>Registration &amp; Pricing</h2>
+                            <p>Helps participants decide whether they can attend.</p>
+                        </div>
+                    </header>
+
+                    <div class="field">
+                        <label>Is the event free or paid? <span class="req">*</span></label>
+                        {{ choices('pricing_type', [
+                            ('free', 'Free'),
+                            ('paid', 'Paid'),
+                            ('free-with-addons', 'Free with optional paid add-ons')
+                        ], kind='radio', required=true) }}
+                    </div>
+
+                    <!-- Shown for Paid -->
+                    <div class="cond" data-show-when="pricing_type:paid" hidden>
+                        <h3 class="sub">Pricing</h3>
+                        <div class="row">
+                            <div class="field">
+                                <label for="currency">Currency <span class="req">*</span></label>
+                                <select id="currency" name="currency" data-req>
+                                    <option value="NPR" selected>NPR</option>
+                                    <option value="USD">USD</option>
+                                    <option value="INR">INR</option>
+                                    <option value="EUR">EUR</option>
+                                    <option value="GBP">GBP</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="regular_price">Registration fee (regular price) <span class="req">*</span></label>
+                                <input type="number" id="regular_price" name="regular_price" data-req min="0" step="0.01" placeholder="0.00">
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label for="early_bird_price">Early-bird price <span class="field__optional">optional</span></label>
+                            <input type="number" id="early_bird_price" name="early_bird_price" min="0" step="0.01" placeholder="0.00">
+                        </div>
+                        <div class="field">
+                            <label for="payment_instructions">Payment method / instructions <span class="req">*</span></label>
+                            <textarea id="payment_instructions" name="payment_instructions" data-req rows="3"
+                                      placeholder="e.g. eSewa, Khalti or bank transfer, and where to send the receipt"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Shown for Free with add-ons -->
+                    <div class="cond" data-show-when="pricing_type:free-with-addons" hidden>
+                        <div class="field">
+                            <label for="addons_description">Describe the paid add-ons <span class="field__optional">optional</span></label>
+                            <textarea id="addons_description" name="addons_description" rows="3"
+                                      placeholder="e.g. Lunch pass NPR 500, printed certificate NPR 200"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="registration_url">Registration URL <span class="req">*</span></label>
+                        <input type="url" id="registration_url" name="registration_url" placeholder="https://..." required>
+                    </div>
+
+                    <div class="field">
+                        <label for="max_capacity">Maximum participant capacity <span class="field__optional">optional</span></label>
+                        <input type="number" id="max_capacity" name="max_capacity" min="1" step="1" placeholder="e.g. 100">
+                    </div>
+
+                    <div class="field">
+                        <label>Certificate provided? <span class="req">*</span></label>
+                        {{ choices('certificate', [('yes', 'Yes'), ('no', 'No')], kind='radio', required=true) }}
+                    </div>
+
+                    <div class="field">
+                        <label>Meals / accommodation provided? <span class="field__optional">optional</span></label>
+                        {{ choices('meals_accommodation', [('yes', 'Yes'), ('no', 'No'), ('partial', 'Partial')], kind='radio') }}
+                    </div>
+                </section>
+
+                <!-- ============ SECTION 4 ============ -->
+                <section class="form-card" id="sec-audience">
+                    <header class="form-card__head">
+                        <span class="form-card__num">4</span>
+                        <div>
+                            <h2>Audience, Skills &amp; Interest Matching</h2>
+                            <p>Who should be interested, and what participants will learn or need.</p>
+                        </div>
+                        <span class="pill">Used for recommendations</span>
+                    </header>
+
+                    <h3 class="sub">A. Topics covered</h3>
+                    <p class="sub-q">Which areas does this event focus on?</p>
+                    {{ choices('topics', [
+                        ('ai-ml', 'Artificial Intelligence & Machine Learning'),
+                        ('web-app-dev', 'Web Development & App Development'),
+                        ('cybersecurity-networking', 'Cybersecurity & Networking'),
+                        ('data-science-analytics', 'Data Science & Analytics'),
+                        ('entrepreneurship-business', 'Business, Entrepreneurship & Innovation')
+                    ], required=true) }}
+                    <div class="field field--tight">
+                        <label>Other topics <span class="field__optional">optional</span></label>
+                        {{ tag_input('topics_other', 'Add a custom topic and press Enter') }}
+                    </div>
+
+                    <h3 class="sub">B. Skills required or relevant</h3>
+                    <p class="sub-q">Which skills are relevant to this event?</p>
+                    {{ choices('skills', [
+                        ('programming', 'Programming & Software Development'),
+                        ('ai-ml-cv', 'AI, ML & Computer Vision'),
+                        ('data-science', 'Data Analysis & Research'),
+                        ('ui-ux-design', 'Design, UI/UX & Creativity'),
+                        ('communication-leadership', 'Communication, Leadership & Management')
+                    ], required=true) }}
+                    <div class="field field--tight">
+                        <label>Other skills <span class="field__optional">optional</span></label>
+                        {{ tag_input('skills_other', 'Add a custom skill and press Enter') }}
+                    </div>
+
+                    <h3 class="sub">C. Intended audience</h3>
+                    <p class="sub-q">Who can participate in this event?</p>
+                    {{ choices('audience', [
+                        ('school-students', 'School Students'),
+                        ('undergraduate', 'Undergraduate Students'),
+                        ('graduate-researchers', 'Graduate Students & Researchers'),
+                        ('professionals', 'Working Professionals'),
+                        ('everyone', 'Open to Everyone')
+                    ], required=true, exclusive='everyone') }}
+
+                    <h3 class="sub">D. Experience level</h3>
+                    <p class="sub-q">What level of experience is suitable?</p>
+                    {{ choices('experience_level', [
+                        ('beginner', 'Beginner – No prior knowledge required'),
+                        ('intermediate', 'Intermediate – Basic knowledge recommended'),
+                        ('advanced', 'Advanced – Prior experience required'),
+                        ('all-levels', 'All Levels – Everyone can participate'),
+                        ('not-applicable', 'Not Applicable')
+                    ], kind='radio', required=true) }}
+
+                    <h3 class="sub">E. Expected learning outcomes</h3>
+                    <p class="sub-q">What will participants gain from this event?</p>
+                    {{ choices('outcomes', [
+                        ('learn-skills', 'Learn new skills and concepts'),
+                        ('hands-on', 'Gain practical, hands-on experience'),
+                        ('portfolio', 'Build projects or create a portfolio'),
+                        ('networking', 'Network with professionals and communities'),
+                        ('career', 'Explore career, internship or research opportunities')
+                    ], required=true) }}
+                    <div class="field field--tight">
+                        <label for="outcomes_other">Additional learning outcomes <span class="field__optional">optional</span></label>
+                        <textarea id="outcomes_other" name="outcomes_other" rows="2"
+                                  placeholder="Anything else participants will gain?"></textarea>
+                    </div>
+                </section>
+
+                <!-- ============ SECTION 5 ============ -->
+                <section class="form-card" id="sec-organizer">
+                    <header class="form-card__head">
+                        <span class="form-card__num">5</span>
+                        <div>
+                            <h2>Organizer Information</h2>
+                            <p>Build trust and help participants identify who is behind the event.</p>
+                        </div>
+                    </header>
+
+                    <div class="row">
+                        <div class="field">
+                            <label for="organizer_name">Organizer / organization name <span class="req">*</span></label>
+                            <input type="text" id="organizer_name" name="organizer_name" required>
+                        </div>
+                        <div class="field">
+                            <label for="organizer_type">Organizer type <span class="req">*</span></label>
+                            <select id="organizer_type" name="organizer_type" required>
+                                <option value="" disabled selected>Select a type</option>
+                                <option value="college">College / University / Educational Institution</option>
+                                <option value="club">Student Club / Community</option>
+                                <option value="company">Company / Startup</option>
+                                <option value="ngo">NGO / Non-profit Organization</option>
+                                <option value="individual">Individual / Independent Organizer</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="organizer_logo">Organizer logo <span class="field__optional">recommended</span></label>
+                        <div class="upload upload--small" data-image-input data-max-mb="2">
+                            <input type="file" id="organizer_logo" name="organizer_logo" accept="image/png,image/jpeg,image/webp">
+                            <div class="upload__empty">
+                                <strong>Upload logo</strong>
+                                <span>PNG, JPG or WebP, up to 2 MB</span>
+                            </div>
+                            <img class="upload__preview" data-preview alt="Logo preview" hidden>
+                            <span class="upload__change">Change</span>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="organizer_description">Organizer description <span class="req">*</span></label>
+                        <textarea id="organizer_description" name="organizer_description" rows="4"
+                                  placeholder="Tell participants who you are and what you do" required></textarea>
+                    </div>
+
+                    <div class="row">
+                        <div class="field">
+                            <label for="official_email">Official email <span class="req">*</span></label>
+                            <input type="email" id="official_email" name="official_email" placeholder="contact@example.com" required>
+                        </div>
+                        <div class="field">
+                            <label for="contact_number">Contact number <span class="field__optional">optional</span></label>
+                            <input type="tel" id="contact_number" name="contact_number" placeholder="+977 98XXXXXXXX">
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="website">Official website <span class="field__optional">optional</span></label>
+                        <input type="url" id="website" name="website" placeholder="https://...">
+                    </div>
+
+                    <h3 class="sub">Social media &amp; online presence <span class="field__optional">all optional</span></h3>
+                    <div class="row">
+                        <div class="field"><label for="facebook">Facebook</label><input type="url" id="facebook" name="facebook" placeholder="https://facebook.com/..."></div>
+                        <div class="field"><label for="instagram">Instagram</label><input type="url" id="instagram" name="instagram" placeholder="https://instagram.com/..."></div>
+                        <div class="field"><label for="linkedin">LinkedIn</label><input type="url" id="linkedin" name="linkedin" placeholder="https://linkedin.com/..."></div>
+                        <div class="field"><label for="twitter">X (Twitter)</label><input type="url" id="twitter" name="twitter" placeholder="https://x.com/..."></div>
+                        <div class="field"><label for="youtube">YouTube</label><input type="url" id="youtube" name="youtube" placeholder="https://youtube.com/..."></div>
+                        <div class="field"><label for="discord">Discord / Community link</label><input type="url" id="discord" name="discord" placeholder="https://discord.gg/..."></div>
+                    </div>
+                    <div class="field">
+                        <label for="other_link">Other website or social profile</label>
+                        <input type="url" id="other_link" name="other_link" placeholder="https://...">
+                    </div>
+                </section>
+
+                <!-- ============ SECTION 6 ============ -->
+                <section class="form-card" id="sec-notes">
+                    <header class="form-card__head">
+                        <span class="form-card__num">6</span>
+                        <div>
+                            <h2>Important Notes &amp; Additional Information</h2>
+                            <p>Everything participants should know before registering or attending. All optional.</p>
+                        </div>
+                    </header>
+
+                    <div class="field">
+                        <label for="important_notes">Important notes</label>
+                        <textarea id="important_notes" name="important_notes" rows="3"
+                                  placeholder="e.g. Limited seats. Confirmation will be sent by email."></textarea>
+                    </div>
+                    <div class="field">
+                        <label for="eligibility">Eligibility requirements</label>
+                        <textarea id="eligibility" name="eligibility" rows="3"></textarea>
+                    </div>
+                    <div class="field">
+                        <label for="bring_items">What participants should bring</label>
+                        <textarea id="bring_items" name="bring_items" rows="3" placeholder="e.g. Your own laptop"></textarea>
+                    </div>
+                    <div class="field">
+                        <label for="prerequisites">Prerequisites</label>
+                        <textarea id="prerequisites" name="prerequisites" rows="3" placeholder="e.g. Basic Python knowledge recommended"></textarea>
+                    </div>
+                    <div class="field">
+                        <label for="rules">Rules &amp; regulations</label>
+                        <textarea id="rules" name="rules" rows="3"></textarea>
+                    </div>
+                    <div class="field">
+                        <label for="refund_policy">Cancellation / refund policy</label>
+                        <textarea id="refund_policy" name="refund_policy" rows="3"></textarea>
+                    </div>
+
+                    <h3 class="sub">Frequently asked questions</h3>
+                    <div class="faq-list" id="faqList"></div>
+                    <button type="button" class="btn-secondary" id="addFaq">+ Add a question</button>
+                </section>
+
+                <div class="ce-actions">
+                    <button type="submit" class="ce-submit">Submit event</button>
+                </div>
+
+            </form>
+        </div>
+    </main>
+
+    <!-- One FAQ row (copied by JavaScript) -->
+    <template id="faqTemplate">
+        <div class="faq-item">
+            <div class="faq-item__fields">
+                <input type="text" name="faq_question" placeholder="Question" maxlength="200">
+                <textarea name="faq_answer" rows="2" placeholder="Answer"></textarea>
+            </div>
+            <button type="button" class="faq-remove" aria-label="Remove this question">×</button>
+        </div>
+    </template>
+
+    <script src="{{ url_for('static', filename='general/js/create_event.js') }}"></script>
+</body>
+</html>

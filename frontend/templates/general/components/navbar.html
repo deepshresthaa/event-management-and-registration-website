@@ -16,7 +16,7 @@
 
     <!-- Middle: main links -->
     <nav class="navbar__links" aria-label="Main">
-      <a href="/"
+      <a href="/recommendation"
          class="navbar__link {% if active_page == 'recommended' %}is-active{% endif %}">Recommended</a>
       <a href="/upcoming"
          class="navbar__link {% if active_page == 'upcoming' %}is-active{% endif %}">Upcoming</a>
@@ -26,15 +26,25 @@
 
     <!-- Right: profile / sign in -->
     <div class="navbar__account">
-      {% if session.get('user') %}
+      {% if current_user %}
         <a href="/profile" class="profile-btn" aria-label="Go to your profile">
-          <span class="profile-btn__avatar"><img src="{{ current_user.picture }}" alt=""></span>
-          <span class="profile-btn__name">{{ current_user.name }}</span>
+          <span class="profile-btn__avatar">
+            {% if current_user.picture %}
+              <img src="{{ current_user.picture }}" alt="" referrerpolicy="no-referrer">
+            {% else %}
+              {{ (current_user.name or current_user.email or '?')[0] | upper }}
+            {% endif %}
+          </span>
+          <span class="profile-btn__name">{{ current_user.name or current_user.email }}</span>
         </a>
       {% else %}
-        <a href="/signin" class="btn btn--solid">Sign in</a>
-      {% endif %}
-    </div>
+       <a href="/signin" class="btn btn--solid">Sign in</a>
+    {% endif %}
+
+    <a href="/become-organizer" class="btn btn--solid">
+        Become an Organizer
+    </a>
+</div>
 
   </div>
 </header>

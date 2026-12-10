@@ -59,3 +59,37 @@ main{padding:48px 0 80px;display:grid;grid-template-columns:320px 1fr;gap:40px}
 .badge{margin-left:auto;font-size:12px;font-weight:600;padding:5px 12px;border-radius:999px;background:var(--cream-deep);white-space:nowrap}
 .badge.go{background:var(--accent);color:#fff}
 .empty{color:var(--ink-soft);padding:30px;text-align:center;border:1px dashed var(--border);border-radius:20px}
+.btn.logout{color:var(--ink-soft);background:#fc6666;}
+.btn.logout:hover{color:#b3261e;border-color:#b3261e;background:#fdf1ef}
+.av {
+    width: 160px !important;
+    height: 160px !important;
+
+    min-width: 160px;
+    min-height: 160px;
+    max-width: 160px;
+    max-height: 160px;
+
+    flex: 0 0 160px;
+
+    display: block;
+    position: relative;
+    overflow: hidden;
+    border-radius: 50%;
+    aspect-ratio: 1 / 1;
+}
+
+.av img {
+    position: absolute;
+    inset: 0;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    max-width: none;
+    object-fit: cover;
+    border-radius: 50%;
+}
+.pref-label { font-size: .8rem; margin: 14px 0 6px; opacity: .7; }
+.pref-label:first-of-type { margin-top: 0; }
+.pref-edit { display: inline-flex; align-items: center; justify-content: center; margin-top: 18px; font-size: 14px; }

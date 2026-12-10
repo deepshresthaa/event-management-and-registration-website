@@ -55,7 +55,15 @@
 }
 
 /* Right side */
-.navbar__account { justify-self: end; }
+.navbar__account {
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-direction: row;
+    gap: 12px;
+    white-space: nowrap;
+}
 
 .btn {
   display: inline-flex;
@@ -118,7 +126,12 @@
 @media (max-width: 640px) {
   .navbar__inner { padding: 0 14px; gap: 8px; }
   .navbar__brand-text { display: none; }
-  .navbar__link { padding: 8px 12px; font-size: 0.88rem; }
+.navbar__links {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+}
   .profile-btn { padding-right: 5px; }
   .profile-btn__name { display: none; }
 }
