@@ -64,6 +64,36 @@
 }
 
 /* Category buttons */
+.upcoming-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.upcoming-search .search-box { width: min(320px, 42vw); }
+.upcoming-search__submit {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  flex: 0 0 auto;
+  place-items: center;
+  padding: 0;
+  color: var(--cream);
+  background: var(--ink);
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, transform 0.15s;
+}
+.upcoming-search__submit:hover { background: var(--accent); border-color: var(--accent); }
+.upcoming-search__submit:active { transform: scale(0.96); }
+.upcoming-search__submit svg {
+  width: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 1.8;
+}
+
 .category-filter {
   display: flex;
   flex-wrap: wrap;

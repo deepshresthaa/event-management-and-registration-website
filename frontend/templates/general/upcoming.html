@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Workshops, meetups and community events coming up in Nepal.">
     <title>Upcoming Events | EventHub</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='general/resources/logo.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -28,7 +29,7 @@
             <h1 id="events-title">Mark your calendar for <span>what's next.</span></h1>
             <p class="events-hero__copy">Workshops, meetups and community gatherings happening soon. Plan ahead and register early so you never miss out.</p>
             <div class="events-hero__meta">
-                <span class="events-hero__count">{{ events|length }}</span>
+                <span class="events-hero__count">{{ total_events }}</span>
                 <span>events coming up</span>
             </div>
 
@@ -55,24 +56,30 @@
                     <h2>Events coming up</h2>
                 </div>
                 <div class="events-filters">
-                    <label class="search-box">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
-                        <span class="visually-hidden">Search events</span>
-                        <input id="event-search" type="search" placeholder="Search events, places, tags..." autocomplete="off">
-                    </label>
+                    <form id="event-search-form" class="upcoming-search" role="search">
+                        <label class="search-box">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
+                            <span class="visually-hidden">Search events</span>
+                            <input id="event-search" type="search" placeholder="Search events, places, tags..." autocomplete="off">
+                        </label>
+                        <button class="upcoming-search__submit" type="submit" aria-label="Search events">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
+                        </button>
+                    </form>
                 </div>
             </div>
 
             <!-- Category buttons (click again to clear the filter) -->
             <div class="category-filter" role="group" aria-label="Filter by category">
-                <button type="button" class="category-btn" data-category="workshops" aria-pressed="false">Workshops</button>
-                <button type="button" class="category-btn" data-category="meetups" aria-pressed="false">Meetups</button>
-                <button type="button" class="category-btn" data-category="community" aria-pressed="false">Community</button>
+                <button type="button" class="category-btn" data-category="workshops" aria-pressed="false">Workshops &amp; Training</button>
+                <button type="button" class="category-btn" data-category="hackathons" aria-pressed="false">Hackathons &amp; Competitions</button>
+                <button type="button" class="category-btn" data-category="seminars" aria-pressed="false">Seminars, Webinars &amp; Conferences</button>
+                <button type="button" class="category-btn" data-category="meetups" aria-pressed="false">Networking Events &amp; Meetups</button>
+                <button type="button" class="category-btn" data-category="community" aria-pressed="false">Community &amp; Social Events</button>
             </div>
 
             <p class="results-summary" id="results-summary" aria-live="polite">Showing {{ events|length }} of {{ total_events }} upcoming events</p>
 
-            {% if events %}
             <div class="events-grid" id="events-grid">
                 {% for event in events %}
                 <article class="event-card"
@@ -123,13 +130,6 @@
                 </article>
                 {% endfor %}
             </div>
-            {% else %}
-            <div class="events-empty">
-                <span class="events-empty__icon" aria-hidden="true">✳</span>
-                <h3>No upcoming events right now</h3>
-                <p>New events are added regularly. Check back soon.</p>
-            </div>
-            {% endif %}
 
             <div id="event-load-sentinel" aria-hidden="true"></div>
             <p id="event-load-status" class="results-summary" aria-live="polite" hidden>Loading more events…</p>

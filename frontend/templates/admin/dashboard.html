@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin review | EventHub</title>
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='general/resources/logo.png') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='general/css/base.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='general/css/components/navbar.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='admin/css/dashboard.css') }}">
+</head>
+<body>
+  {% include 'general/components/navbar.html' %}
+  <main class="admin-page">
+    <div class="admin-wrap">
+      {% include 'general/components/flash.html' %}
+      <header class="admin-header">
+        <div>
+          <p class="admin-eyebrow">EventHub administration</p>
+          <h1>Review submissions</h1>
+          <p>Review organization registrations and events before they appear publicly.</p>
+        </div>
+        <nav class="admin-shortcuts" aria-label="Review queues">
+          <a href="#organizations">Organizations <span>{{ organizations|length }}</span></a>
+          <a href="#events">Events <span>{{ events|length }}</span></a>
+        </nav>
+      </header>
+
+      <section class="review-section" id="organizations">
+        <div class="section-heading">
+          <div><p class="admin-eyebrow">Organization queue</p><h2>Organization applications</h2></div>
+          <span class="queue-count">{{ organizations|length }} pending</span>
+        </div>
+        {% if organizations %}
+        <div class="review-grid">
+          {% for organization in organizations %}
+          <article class="review-card">
+            <div class="review-card__top">
+              {% if organization.logo_path %}
+              <img class="review-logo" src="{{ url_for('static', filename=organization.logo_path) }}" alt="{{ organization.name }} logo">
+              {% endif %}
+              <div><h3>{{ organization.name }}</h3><p class="review-subtitle">Submitted by {{ organization.applicant_name or organization.applicant_email }}</p></div>
+            </div>
+            <p class="review-description">{{ organization.description }}</p>
+            <dl class="review-data">
+              <div><dt>Official email</dt><dd><a href="mailto:{{ organization.email }}">{{ organization.email }}</a></dd></div>
+              <div><dt>Contact</dt><dd>{{ organization.contact_number }}</dd></div>
+              <div><dt>Address</dt><dd>{{ organization.official_address }}</dd></div>
+              {% if organization.website %}<div><dt>Website</dt><dd><a href="{{ organization.website }}" target="_blank" rel="noopener noreferrer">{{ organization.website }}</a></dd></div>{% endif %}
+              {% if organization.email_domain %}<div><dt>Email domain</dt><dd>{{ organization.email_domain }}</dd></div>{% endif %}
+              <div><dt>Submitted</dt><dd>{{ organization.created_at }}</dd></div>
+            </dl>
+            <div class="social-links">
+              {% for label, field in [('Facebook','facebook'), ('Instagram','instagram'), ('LinkedIn','linkedin'), ('X','twitter'), ('YouTube','youtube'), ('Discord','discord')] %}
+                {% if organization[field] %}<a href="{{ organization[field] }}" target="_blank" rel="noopener noreferrer">{{ label }}</a>{% endif %}
+              {% endfor %}
+            </div>
+            <a class="document-link" href="{{ url_for('admin_organization_document', organization_id=organization.id) }}">Download verification document</a>
+            <form class="review-form" method="post" action="{{ url_for('admin_review_organization', organization_id=organization.id) }}" data-review-form>
+              <label for="org-note-{{ organization.id }}">Review note <span>(optional; shared on their profile)</span></label>
+              <textarea id="org-note-{{ organization.id }}" name="review_note" rows="2" maxlength="1000" placeholder="Explain any changes needed or the approval decision"></textarea>
+              <div class="review-actions">
+                <button class="review-button review-button--approve" name="decision" value="approved">Approve organization</button>
+                <button class="review-button review-button--reject" name="decision" value="rejected" data-reject>Reject</button>
+              </div>
+            </form>
+          </article>
+          {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">No organization applications are waiting for review.</div>
+        {% endif %}
+      </section>
+
+      <section class="review-section" id="events">
+        <div class="section-heading">
+          <div><p class="admin-eyebrow">Event queue</p><h2>Event submissions</h2></div>
+          <span class="queue-count">{{ events|length }} pending</span>
+        </div>
+        {% if events %}
+        <div class="review-grid">
+          {% for event in events %}
+          <article class="review-card">
+            {% if event.banner %}<img class="event-banner" src="{{ url_for('static', filename=event.banner) }}" alt="Banner for {{ event.title }}">{% endif %}
+            <div class="review-card__top"><div><h3>{{ event.title }}</h3><p class="review-subtitle">Submitted by {{ event.submitter_name or event.submitter_email or 'Unknown user' }} · {{ event.created_at }}</p></div></div>
+            {% if event.tagline %}<p class="event-tagline">{{ event.tagline }}</p>{% endif %}
+            <p class="review-description">{{ event.description }}</p>
+            <dl class="review-data">
+              <div><dt>Organizer</dt><dd>{{ event.organizer_name or event.organizer or 'Not specified' }}</dd></div>
+              <div><dt>Dates</dt><dd>{{ event.start_date or event.event_start_date }}{% if event.end_date or event.event_end_date %} – {{ event.end_date or event.event_end_date }}{% endif %}</dd></div>
+              {% if event.start_time %}<div><dt>Start time</dt><dd>{{ event.start_time }}</dd></div>{% endif %}
+              <div><dt>Location</dt><dd>{{ event.venue_name or event.location or 'Not specified' }}{% if event.venue_address %}, {{ event.venue_address }}{% endif %}</dd></div>
+              <div><dt>Mode</dt><dd>{{ event.participation_mode or event.presence or 'Not specified' }}</dd></div>
+              <div><dt>Cost</dt><dd>{{ event.cost or 'Not specified' }}</dd></div>
+              {% if event.registration_url or event.url_to_the_registration %}<div><dt>Registration</dt><dd><a href="{{ event.registration_url or event.url_to_the_registration }}" target="_blank" rel="noopener noreferrer">Open registration link</a></dd></div>{% endif %}
+              {% if event.venue_latitude is not none and event.venue_longitude is not none %}<div><dt>Venue coordinates</dt><dd>{{ event.venue_latitude }}, {{ event.venue_longitude }}</dd></div>{% endif %}
+            </dl>
+            {% if event.online_link %}<p class="private-event-link">{% if event.hide_link_until_confirmed %}Private online link (hidden from attendees): {% else %}Online link: {% endif %}<a href="{{ event.online_link }}" target="_blank" rel="noopener noreferrer">Open meeting link</a></p>{% endif %}
+            <details class="all-event-data">
+              <summary>View all submitted event fields</summary>
+              <dl class="review-data">
+                {% for field, value in event|dictsort %}
+                  {% if field not in ['id', 'created_at', 'submitted_by_user_id', 'reviewed_by_user_id', 'reviewed_at', 'review_status', 'review_note', 'online_link', 'banner'] and value is not none and value != '' %}
+                  <div><dt>{{ field|replace('_', ' ')|title }}</dt><dd>{{ value }}</dd></div>
+                  {% endif %}
+                {% endfor %}
+              </dl>
+            </details>
+            <form class="review-form" method="post" action="{{ url_for('admin_review_event', event_id=event.id) }}" data-review-form>
+              <label for="event-note-{{ event.id }}">Review note <span>(optional; shared on their profile)</span></label>
+              <textarea id="event-note-{{ event.id }}" name="review_note" rows="2" maxlength="1000" placeholder="Explain any changes needed or the approval decision"></textarea>
+              <div class="review-actions">
+                <button class="review-button review-button--approve" name="decision" value="approved">Approve event</button>
+                <button class="review-button review-button--reject" name="decision" value="rejected" data-reject>Reject</button>
+              </div>
+            </form>
+          </article>
+          {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">No event submissions are waiting for review.</div>
+        {% endif %}
+      </section>
+    </div>
+  </main>
+  <script src="{{ url_for('static', filename='admin/js/dashboard.js') }}"></script>
+</body>
+</html>

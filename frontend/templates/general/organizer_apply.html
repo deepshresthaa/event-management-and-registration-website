@@ -21,6 +21,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Become an Organizer | EventHub</title>
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='general/resources/logo.png') }}">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='general/css/base.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='general/css/components/navbar.css') }}">
@@ -51,23 +52,8 @@
       <header class="apply-card__head"><span class="apply-card__num">1</span><div><h2>Organization information</h2><p>Tell us about the group or organization behind your events.</p></div></header>
       <div class="grid">
         {{ field('organization_name', 'Organization name', req=true) }}
-        {{ select('organization_type', 'Organization type', [
-          ('educational-institution', 'College / University / Educational Institution'),
-          ('student-club', 'Student Club / Student Community'),
-          ('company-startup', 'Company / Startup'),
-          ('ngo-nonprofit', 'NGO / Non-profit Organization'),
-          ('other', 'Other Organization')]) }}
-        <label class="field field--wide" id="type-other" hidden>
-          <span>Specify the organization type</span>
-          <input name="organization_type_other" disabled required>
-        </label>
         {{ field('organization_logo', 'Organization logo', 'file', req=true, hint='PNG or JPG, up to 10 MB', attrs='accept=".png,.jpg,.jpeg"') }}
-        {{ field('year_established', 'Year established', 'number', attrs='min="1800" max="2026"') }}
         {{ field('organization_description', 'About the organization', 'textarea', req=true, wide=true) }}
-        {{ select('country', 'Country', [('Nepal','Nepal'), ('India','India'), ('Bangladesh','Bangladesh'), ('Bhutan','Bhutan'), ('Sri Lanka','Sri Lanka'), ('Other','Other')]) }}
-        {{ field('province_state', 'Province / State', req=true, attrs='list="provinces"') }}
-        <datalist id="provinces">{% for p in ['Koshi','Madhesh','Bagmati','Gandaki','Lumbini','Karnali','Sudurpashchim'] %}<option value="{{ p }}">{% endfor %}</datalist>
-        {{ field('city', 'City', req=true) }}
         {{ field('official_address', 'Full official address', req=true) }}
         {{ field('official_website', 'Official website', 'url', attrs='placeholder="https://"') }}
         {{ field('organization_email', 'Organization email', 'email', req=true) }}
@@ -76,21 +62,9 @@
     </section>
 
     <section class="apply-card" id="documents">
-      <header class="apply-card__head"><span class="apply-card__num">2</span><div><h2>Verification documents</h2><p>Student clubs can upload a recognition or authorization letter from their institution. Only admins can see these files.</p></div></header>
+      <header class="apply-card__head"><span class="apply-card__num">2</span><div><h2>Verification document</h2><p>Upload an official document that helps verify your organization. Only admins can see this file.</p></div></header>
       <div class="grid">
-        {{ select('document_type', 'Document type', [
-          ('government-registration', 'Government registration certificate'),
-          ('institution-authorization', 'College affiliation or authorization letter'),
-          ('club-recognition', 'Student club recognition letter'),
-          ('ngo-registration', 'NGO / Non-profit registration certificate'),
-          ('company-registration', 'Company registration certificate'),
-          ('other-authorization', 'Other official authorization document')]) }}
-        {{ field('issuing_authority', 'Issuing authority', hint='Required for registration certificates') }}
-        {{ field('primary_document', 'Primary document', 'file', req=true, hint='PDF, JPG or PNG, up to 10 MB', attrs='accept=".pdf,.png,.jpg,.jpeg"') }}
-        {{ field('additional_documents', 'Supporting documents', 'file', hint='You can pick several, up to 10 MB each', attrs='accept=".pdf,.png,.jpg,.jpeg" multiple') }}
-        {{ field('document_reference_number', 'Registration / reference number') }}
-        {{ field('document_issue_date', 'Issue date', 'date') }}
-        {{ field('document_expiry_date', 'Expiry date', 'date') }}
+        {{ field('primary_document', 'Document', 'file', req=true, hint='PDF, JPG or PNG, up to 10 MB | The document might be affiliation letter, registration document or else', attrs='accept=".pdf,.png,.jpg,.jpeg"') }}
       </div>
     </section>
 
@@ -102,22 +76,12 @@
         {% endfor %}
       </div>
       <div id="other-links"></div>
-      <button type="button" class="link-btn" id="add-link">Add another link</button>
     </section>
 
     <section class="apply-card" id="declaration">
-      <header class="apply-card__head"><span class="apply-card__num">4</span><div><h2>Additional information and declaration</h2><p>Help us understand the events you plan to host.</p></div></header>
+      <header class="apply-card__head"><span class="apply-card__num">4</span><div><h2>Declaration</h2><p>Confirm that you are authorized to represent this organization.</p></div></header>
       <div class="grid">
-        {{ field('application_reason', 'Why do you want to organize events here?', 'textarea', req=true, wide=true) }}
-        <fieldset class="field field--wide" id="event-types">
-          <legend>Types of events you plan to organize</legend>
-          {% for value, text in [('workshops','Workshops & Training'), ('hackathons','Hackathons & Competitions'), ('seminars','Seminars, Webinars & Conferences'), ('meetups','Networking Events & Meetups'), ('community','Community & Social Events')] %}
-            <label class="check"><input type="checkbox" name="planned_event_types" value="{{ value }}"> {{ text }}</label>
-          {% endfor %}
-        </fieldset>
-        {{ select('previous_events_count', 'Events organized before', [('0','None yet'), ('1-5','1 to 5'), ('6-20','6 to 20'), ('20+','More than 20')], req=false) }}
         {{ field('organization_email_domain', 'Official email domain', attrs='placeholder="college.edu.np"') }}
-        {{ field('verification_notes', 'Anything else that helps verification', 'textarea', wide=true) }}
       </div>
       <label class="check"><input type="checkbox" name="declaration_accuracy" value="yes" required> The information I have given is accurate.</label>
       <label class="check"><input type="checkbox" name="authorization_to_represent" value="yes" required> I am authorized to represent this organization.</label>

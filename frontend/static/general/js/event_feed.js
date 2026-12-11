@@ -2,6 +2,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const page = document.querySelector(".events-page");
   const grid = document.getElementById("events-grid");
   const search = document.getElementById("event-search");
+  const searchForm = document.getElementById("event-search-form");
   const timingFilter = document.getElementById("event-filter");
   const presenceFilter = document.getElementById("presence-filter");
   const costFilter = document.getElementById("cost-filter");
@@ -18,6 +19,7 @@ document.addEventListener("DOMContentLoaded", () => {
     offset: grid.querySelectorAll(".event-card").length,
     total: Number(page.dataset.totalEvents || 0),
     category: null,
+    query: "",
     controller: null,
     loading: false,
     requestId: 0,
@@ -32,8 +34,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function requestUrl(offset) {
     const params = new URLSearchParams({ offset: String(offset) });
-    const query = search?.value.trim();
-    if (query) params.set("q", query);
+    if (state.query) params.set("q", state.query);
     if (feedStatus === "upcoming") params.set("status", "upcoming");
     else if (timingFilter && timingFilter.value !== "all") {
       params.set("status", timingFilter.value);
@@ -108,11 +109,22 @@ document.addEventListener("DOMContentLoaded", () => {
   if (state.offset < state.total) observer.observe(sentinel);
   updateSummary();
 
-  let searchTimer;
-  search?.addEventListener("input", () => {
-    clearTimeout(searchTimer);
-    searchTimer = setTimeout(resetAndLoad, 250);
-  });
+  if (feedStatus === "upcoming") {
+    searchForm?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      state.query = search?.value.trim() || "";
+      resetAndLoad();
+    });
+  } else {
+    let searchTimer;
+    search?.addEventListener("input", () => {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => {
+        state.query = search.value.trim();
+        resetAndLoad();
+      }, 250);
+    });
+  }
   timingFilter?.addEventListener("change", resetAndLoad);
   presenceFilter?.addEventListener("change", resetAndLoad);
   costFilter?.addEventListener("change", resetAndLoad);

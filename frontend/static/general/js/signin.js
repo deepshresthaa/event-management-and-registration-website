@@ -1,43 +1,49 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const form = document.getElementById("signinForm");
-  const password1 = document.getElementById("password1");
-  const password2 = document.getElementById("password2");
-  const errorBox = document.getElementById("formError");
+  const tabs = Array.from(document.querySelectorAll("[data-auth-tab]"));
+  const panels = Array.from(document.querySelectorAll("[data-auth-panel]"));
 
-  function showError(message) {
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const selected = tab.dataset.authTab;
+      tabs.forEach((item) => {
+        const active = item === tab;
+        item.classList.toggle("is-active", active);
+        item.setAttribute("aria-selected", String(active));
+      });
+      panels.forEach((panel) => {
+        panel.hidden = panel.dataset.authPanel !== selected;
+      });
+    });
+  });
+
+  const signupForm = document.getElementById("signup-form");
+  const password = document.getElementById("signup-password");
+  const confirmation = document.getElementById("signup-password-confirm");
+  const errorBox = document.getElementById("signup-error");
+
+  function showPasswordError(message) {
     errorBox.textContent = message;
-    errorBox.classList.add("is-visible");
-    password2.classList.add("is-invalid");
-    errorBox.classList.remove("is-shaking");
-    void errorBox.offsetWidth;          // restart the animation
-    errorBox.classList.add("is-shaking");
+    errorBox.classList.add("is-visible", "is-shaking");
+    confirmation.classList.add("is-invalid");
   }
 
-  function clearError() {
+  function clearPasswordError() {
     errorBox.textContent = "";
     errorBox.classList.remove("is-visible", "is-shaking");
-    password2.classList.remove("is-invalid");
+    confirmation.classList.remove("is-invalid");
   }
 
-  // Block the submit if the two passwords differ
-  form.addEventListener("submit", (event) => {
-    if (password1.value !== password2.value) {
+  signupForm?.addEventListener("submit", (event) => {
+    if (password.value !== confirmation.value) {
       event.preventDefault();
-      showError("Passwords do not match. Please re-enter them.");
-      password2.focus();
+      showPasswordError("Passwords do not match. Please re-enter them.");
+      confirmation.focus();
     }
   });
-
-  // Tell the user as soon as they leave the confirm field
-  password2.addEventListener("blur", () => {
-    if (password2.value && password1.value !== password2.value) {
-      showError("Passwords do not match. Please re-enter them.");
-    }
+  [password, confirmation].forEach((input) => {
+    input?.addEventListener("input", clearPasswordError);
   });
 
-  [password1, password2].forEach((input) => input.addEventListener("input", clearError));
-
-  // Show / Hide password buttons
   document.querySelectorAll("[data-toggle-password]").forEach((button) => {
     button.addEventListener("click", () => {
       const input = document.getElementById(button.dataset.togglePassword);

@@ -25,6 +25,28 @@
 .auth__subtitle { margin: 0; color: var(--ink-soft); font-size: 0.95rem; }
 .auth__subtitle strong { color: var(--ink); word-break: break-all; }
 
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin: 0 0 22px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--cream-deep);
+}
+.auth-tab {
+  padding: 10px 14px;
+  color: var(--ink-soft);
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.auth-tab.is-active { color: var(--ink); background: var(--surface); box-shadow: 0 2px 8px rgba(43,37,32,.08); }
+.auth__hint { margin: 12px 0 0; text-align: center; color: var(--ink-soft); font-size: .82rem; }
+
 /* Fields */
 .field { margin-bottom: 16px; }
 .field label {
@@ -120,6 +142,7 @@
   transition: background 0.2s, border-color 0.2s, transform 0.15s;
 }
 .auth-btn:active { transform: scale(0.98); }
+.auth-btn:disabled { opacity: .55; cursor: not-allowed; transform: none; }
 
 .auth-btn--primary { background: var(--ink); color: var(--cream); }
 .auth-btn--primary:hover { background: var(--accent); }
@@ -155,6 +178,14 @@
   gap: 10px;
   margin: 8px 0 20px;
 }
+.otp-timer {
+  margin: -6px 0 16px;
+  color: var(--ink-soft);
+  text-align: center;
+  font-size: .9rem;
+  font-variant-numeric: tabular-nums;
+}
+.otp-timer.is-expired { color: #9c2f1f; font-weight: 600; }
 .code-box {
   width: 48px;
   height: 58px;

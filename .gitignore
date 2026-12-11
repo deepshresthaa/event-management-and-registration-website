@@ -4,3 +4,4 @@ myenv/
 __pycache__/
 *.py[cod]
 frontend/static/uploads/
+/backend/private_uploads/

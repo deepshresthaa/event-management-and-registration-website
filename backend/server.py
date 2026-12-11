@@ -1,24 +1,33 @@
 import json
+import hashlib
+import hmac
+import secrets
 import os
 import subprocess
 import re
 import uuid
-from datetime import date, datetime, time
+from datetime import date, datetime, time, timedelta, timezone
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from urllib.parse import urlsplit
 
 from authlib.integrations.flask_client import OAuth
 from dotenv import load_dotenv
-from flask import Flask, abort, flash, jsonify, redirect, render_template, request, session, url_for
+from flask import Flask, abort, flash, jsonify, redirect, render_template, request, send_file, session, url_for
 from werkzeug.utils import secure_filename
+from werkzeug.security import check_password_hash, generate_password_hash
 
 if __package__:
     from . import db
 else:
     import db
 
-load_dotenv()
+load_dotenv(dotenv_path=Path(__file__).resolve().parent / ".env")
+
+if __package__:
+    from .email_service import send_html_email
+else:
+    from email_service import send_html_email
 
 app = Flask(
     __name__,
@@ -26,12 +35,28 @@ app = Flask(
     static_folder="../frontend/static",
 )
 app.secret_key = os.getenv("FLASK_SECRET_KEY")
+app.config["PERMANENT_SESSION_LIFETIME"] = timedelta(days=7)
+app.config["SESSION_REFRESH_EACH_REQUEST"] = False
+ADMIN_EMAILS = {
+    email.strip().lower()
+    for email in os.getenv("ADMIN_EMAILS", "").split(",")
+    if email.strip()
+}
 
 # Database: create tables on startup, close the connection after each request
 db.init_db()
 app.teardown_appcontext(db.close_db)
 
 EVENT_UPLOAD_DIR = Path(__file__).resolve().parent.parent / "frontend" / "static" / "uploads" / "events"
+ORGANIZATION_LOGO_DIR = Path(__file__).resolve().parent.parent / "frontend" / "static" / "uploads" / "organizations"
+ORGANIZATION_DOCUMENT_DIR = Path(__file__).resolve().parent / "private_uploads" / "organizations"
+ORGANIZATION_FILE_LIMIT = 10 * 1024 * 1024
+ORGANIZATION_FILE_SIGNATURES = {
+    ".png": lambda content: content.startswith(b"\x89PNG\r\n\x1a\n"),
+    ".jpg": lambda content: content.startswith(b"\xff\xd8\xff"),
+    ".jpeg": lambda content: content.startswith(b"\xff\xd8\xff"),
+    ".pdf": lambda content: content.startswith(b"%PDF-"),
+}
 EVENT_IMAGE_LIMITS = {"banner": 5 * 1024 * 1024, "organizer_logo": 2 * 1024 * 1024}
 EVENT_IMAGE_SIGNATURES = {
     ".png": lambda content: content.startswith(b"\x89PNG\r\n\x1a\n"),
@@ -130,11 +155,19 @@ def current_user():
     user = db.get_user(user_id)
     if user is None:          # user was deleted from the DB; clear the stale session
         session.pop("user_id", None)
+    else:
+        user.pop("password_hash", None)
+        email = (user.get("email") or "").strip().lower()
+        user["is_admin"] = bool(user.get("is_admin")) or email in ADMIN_EMAILS
+        organization = db.get_organization(user["id"])
+        user["organization_status"] = organization.get("status") if organization else None
+        user["is_organizer"] = user["organization_status"] == "approved"
     return user
 
 
 def log_in(user_id):
     session.clear()
+    session.permanent = True
     session["user_id"] = user_id
 
 
@@ -228,6 +261,72 @@ def _image_upload(field, required, errors):
         errors.append(f"{field.replace('_', ' ').title()} is not a valid image file.")
         return None
     return upload, extension
+
+
+def _organization_upload(field, required=False):
+    upload = request.files.get(field)
+    if upload is None or not upload.filename:
+        if required:
+            return None, f"Please upload the {field.replace('_', ' ')}."
+        return None, None
+
+    safe_name = secure_filename(upload.filename)
+    extension = Path(safe_name).suffix.lower()
+    signature_check = ORGANIZATION_FILE_SIGNATURES.get(extension)
+    if extension not in ({".png", ".jpg", ".jpeg"} if field == "organization_logo" else {".pdf", ".png", ".jpg", ".jpeg"}):
+        return None, f"The {field.replace('_', ' ')} must be a PNG, JPG, or PDF file."
+    content = upload.stream.read(ORGANIZATION_FILE_LIMIT + 1)
+    upload.stream.seek(0)
+    if len(content) > ORGANIZATION_FILE_LIMIT:
+        return None, f"The {field.replace('_', ' ')} must be 10 MB or smaller."
+    if not signature_check or not signature_check(content):
+        return None, f"The {field.replace('_', ' ')} is not a valid file of that type."
+    return (upload, extension), None
+
+
+def _save_organization_upload(file_data, directory, static=False):
+    if not file_data:
+        return None
+    upload, extension = file_data
+    filename = f"{uuid.uuid4().hex}{extension}"
+    directory.mkdir(parents=True, exist_ok=True)
+    upload.save(directory / filename)
+    if static:
+        return f"uploads/organizations/{filename}"
+    return str(Path("private_uploads") / "organizations" / filename)
+
+
+def _organization_profile_data(form):
+    return {
+        "name": form.get("organization_name", "").strip(),
+        "description": form.get("organization_description", "").strip(),
+        "official_address": form.get("official_address", "").strip(),
+        "website": form.get("official_website", "").strip(),
+        "email": form.get("organization_email", "").strip(),
+        "contact_number": form.get("organization_contact_number", "").strip(),
+        "email_domain": form.get("organization_email_domain", "").strip().lower(),
+        "facebook": form.get("facebook", "").strip(),
+        "instagram": form.get("instagram", "").strip(),
+        "linkedin": form.get("linkedin", "").strip(),
+        "twitter": form.get("twitter", "").strip(),
+        "youtube": form.get("youtube", "").strip(),
+        "discord": form.get("discord", "").strip(),
+    }
+
+
+def _validate_organization_profile(organization):
+    errors = []
+    for field, label in (("name", "Organization name"), ("description", "About the organization"),
+                         ("official_address", "Full official address"), ("email", "Organization email"),
+                         ("contact_number", "Organization contact number")):
+        if not organization.get(field):
+            errors.append(f"{label} is required.")
+    if organization.get("email") and not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", organization["email"]):
+        errors.append("Enter a valid organization email address.")
+    for field in ("website", "facebook", "instagram", "linkedin", "twitter", "youtube", "discord"):
+        if not _valid_http_url(organization.get(field)):
+            errors.append(f"Enter a valid URL for {field.replace('_', ' ')}.")
+    return errors
 
 
 def _collect_event_submission():
@@ -425,6 +524,11 @@ def recommendation():
 
 @app.route("/create-event", methods=["GET", "POST"])
 def create_event():
+    user = current_user()
+    if user is None:
+        return redirect("/signin")
+    if not user.get("is_organizer"):
+        abort(403)
     if request.method == "POST":
         event, repeated, faq_pairs, uploads, errors = _collect_event_submission()
         if errors:
@@ -480,6 +584,8 @@ def create_event():
                 "url_to_the_registration": event["registration_url"],
                 "event_url": None,
                 "status": "upcoming",
+                "review_status": "pending",
+                "submitted_by_user_id": user["id"],
                 "hide_link_until_confirmed": int(request.form.get("hide_link_until_confirmed") == "1"),
             })
             event_id = db.insert_event(event)
@@ -491,8 +597,8 @@ def create_event():
             flash("We couldn't save the event. Please try again.", "error")
             return redirect("/create-event")
 
-        flash(f"Event submitted successfully (ID {event_id}).", "success")
-        return redirect("/create-event")
+        flash(f"Event submitted for admin review (ID {event_id}).", "success")
+        return redirect("/profile")
     return render_template("general/create_event.html")
 
 @app.route("/profile")
@@ -504,7 +610,116 @@ def profile():
         "general/profile.html",
         user=user,
         preferences=db.get_preferences(user["id"]),
+        organization=db.get_organization(user["id"]),
+        event_submissions=db.list_user_event_submissions(user["id"]),
     )
+
+
+@app.route("/profile/organization", methods=["POST"])
+def update_profile_organization():
+    user = current_user()
+    if user is None:
+        return redirect("/signin")
+    existing = db.get_organization(user["id"])
+    if not existing:
+        abort(404)
+
+    organization = _organization_profile_data(request.form)
+    organization["logo_path"] = existing.get("logo_path")
+    errors = _validate_organization_profile(organization)
+    logo_file, upload_error = _organization_upload("organization_logo")
+    if upload_error:
+        errors.append(upload_error)
+    if errors:
+        for error in errors:
+            flash(error, "error")
+        return redirect("/profile")
+
+    new_logo_path = _save_organization_upload(
+        logo_file, ORGANIZATION_LOGO_DIR, static=True
+    )
+    if new_logo_path:
+        organization["logo_path"] = new_logo_path
+    try:
+        db.update_organization(user["id"], organization)
+    except Exception:
+        db.get_db().rollback()
+        if new_logo_path:
+            (ORGANIZATION_LOGO_DIR / Path(new_logo_path).name).unlink(missing_ok=True)
+        app.logger.exception("Failed to update organization profile")
+        flash("We couldn't update the organization profile. Please try again.", "error")
+        return redirect("/profile")
+
+    flash("Organization profile updated.", "success")
+    return redirect("/profile")
+
+
+def _admin_for_request():
+    user = current_user()
+    if user is None:
+        return None
+    if not user.get("is_admin"):
+        abort(403)
+    return user
+
+
+@app.route("/admin")
+def admin_dashboard():
+    admin = _admin_for_request()
+    if admin is None:
+        return redirect("/signin")
+    return render_template(
+        "admin/dashboard.html",
+        organizations=db.list_pending_organizations(),
+        events=db.list_pending_events(),
+    )
+
+
+@app.route("/admin/organizations/<int:organization_id>/document")
+def admin_organization_document(organization_id):
+    admin = _admin_for_request()
+    if admin is None:
+        return redirect("/signin")
+    organization = db.get_organization_by_id(organization_id)
+    if organization is None:
+        abort(404)
+    document_path = (
+        Path(__file__).resolve().parent / organization["verification_document_path"]
+    ).resolve()
+    private_root = ORGANIZATION_DOCUMENT_DIR.resolve()
+    if private_root not in document_path.parents or not document_path.is_file():
+        abort(404)
+    return send_file(document_path, as_attachment=True)
+
+
+@app.route("/admin/organizations/<int:organization_id>/review", methods=["POST"])
+def admin_review_organization(organization_id):
+    admin = _admin_for_request()
+    if admin is None:
+        return redirect("/signin")
+    decision = request.form.get("decision")
+    if decision not in {"approved", "rejected"}:
+        abort(400)
+    note = request.form.get("review_note", "").strip()[:1000] or None
+    if not db.review_organization(organization_id, decision, admin["id"], note):
+        abort(404)
+    flash(f"Organization application {decision}.", "success")
+    return redirect("/admin#organizations")
+
+
+@app.route("/admin/events/<int:event_id>/review", methods=["POST"])
+def admin_review_event(event_id):
+    admin = _admin_for_request()
+    if admin is None:
+        return redirect("/signin")
+    decision = request.form.get("decision")
+    if decision not in {"approved", "rejected"}:
+        abort(400)
+    note = request.form.get("review_note", "").strip()[:1000] or None
+    if not db.review_event(event_id, decision, admin["id"], note):
+        abort(404)
+    flash(f"Event submission {decision}.", "success")
+    return redirect("/admin#events")
 
 
 @app.route("/events")
@@ -808,40 +1023,173 @@ def logout():
     return redirect("/")
 
 
-# ---------- email signup ----------
+# ---------- email signup and password sign-in ----------
 
-# TODO(backend): real signup, see the notes at the top of signin.html
+def _email_verification_hash(email, code):
+    secret = str(app.secret_key or "").encode("utf-8")
+    return hmac.new(
+        secret,
+        f"{email}:{code}".encode("utf-8"),
+        hashlib.sha256,
+    ).hexdigest()
+
+
+def _send_signup_code(email, name, password_hash):
+    code = f"{secrets.randbelow(1_000_000):06d}"
+    expires_at = datetime.now(timezone.utc) + timedelta(minutes=5)
+    db.save_email_verification(
+        email=email,
+        name=name,
+        password_hash=password_hash,
+        code_hash=_email_verification_hash(email, code),
+        expires_at=expires_at.isoformat(),
+    )
+    send_html_email(
+        email,
+        "Your EventHub verification code",
+        "<div style=\"font-family:Arial,sans-serif;max-width:520px;margin:auto;color:#2b2520\">"
+        "<h2>Verify your email</h2>"
+        "<p>Use this code to finish creating your EventHub account:</p>"
+        f"<p style=\"font-size:32px;font-weight:700;letter-spacing:8px\">{code}</p>"
+        "<p>This code expires in 5 minutes. If you did not request it, you can ignore this email.</p>"
+        "</div>",
+    )
+
+
+def _signin_redirect(sign_up=False):
+    return redirect(url_for("signin", mode="sign_up") if sign_up else url_for("signin"))
+
+
 @app.route("/signin", methods=["GET", "POST"])
 def signin():
-    if request.method == "POST":
-        session["pending_email"] = request.form["email"].strip().lower()
-        session["pending_username"] = request.form["username"].strip()
-        return redirect("/verify")
-    return render_template("general/signin.html")
+    if request.method == "GET":
+        return render_template("general/signin.html")
+
+    action = request.form.get("auth_action")
+    email = request.form.get("email", "").strip().lower()
+    if not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", email):
+        flash("Enter a valid email address.", "error")
+        return _signin_redirect(action == "sign_up")
+
+    if action == "sign_in":
+        user = db.get_user_by_email(email)
+        password = request.form.get("password", "")
+        if not user or not user.get("password_hash") or not check_password_hash(
+            user["password_hash"], password
+        ):
+            flash("Email or password is incorrect. You can also continue with Google.", "error")
+            return redirect("/signin")
+        log_in(user["id"])
+        return after_login_redirect(user["id"])
+
+    if action != "sign_up":
+        abort(400)
+
+    name = request.form.get("username", "").strip()
+    password = request.form.get("password1", "")
+    confirm = request.form.get("password2", "")
+    if not name or len(name) > 100:
+        flash("Enter your name (up to 100 characters).", "error")
+        return _signin_redirect(sign_up=True)
+    if len(password) < 8:
+        flash("Choose a password with at least 8 characters.", "error")
+        return _signin_redirect(sign_up=True)
+    if password != confirm:
+        flash("The passwords do not match.", "error")
+        return _signin_redirect(sign_up=True)
+
+    existing_user = db.get_user_by_email(email)
+    if existing_user and existing_user.get("password_hash"):
+        flash("An account already uses that email. Please sign in instead.", "error")
+        return _signin_redirect(sign_up=True)
+
+    password_hash = generate_password_hash(password)
+    try:
+        _send_signup_code(email, name, password_hash)
+    except Exception as error:
+        db.delete_email_verification(email)
+        app.logger.error("Could not send signup verification email: %s", error)
+        flash("We couldn't send the verification email. Please try again shortly.", "error")
+        return _signin_redirect(sign_up=True)
+
+    session["pending_email"] = email
+    flash("We sent a verification code to your email.", "success")
+    return redirect("/verify")
 
 
-# TODO(backend): generate, email and verify the real 6-digit code (stub accepts 123456)
 @app.route("/verify", methods=["GET", "POST"])
 def verify():
-    if "pending_email" not in session:
+    email = session.get("pending_email")
+    verification = db.get_email_verification(email) if email else None
+    if not email or not verification:
+        session.pop("pending_email", None)
+        flash("Start signup again to request a new verification code.", "error")
         return redirect("/signin")
+
     if request.method == "POST":
-        if request.form["code"] == "123456":
-            user_id = db.get_or_create_email_user(
-                email=session["pending_email"],
-                name=session.get("pending_username"),
-            )
-            log_in(user_id)   # also clears pending_email / pending_username
+        code = request.form.get("code", "")
+        if not re.fullmatch(r"\d{6}", code):
+            flash("Enter the 6-digit verification code.", "error")
+            return redirect("/verify")
+
+        status, user_id = db.verify_email_signup(
+            email,
+            _email_verification_hash(email, code),
+            datetime.now(timezone.utc).isoformat(),
+        )
+        if status == "verified":
+            log_in(user_id)
             return after_login_redirect(user_id)
-        flash("Invalid or expired code. Please try again.", "error")
+        messages = {
+            "invalid": "That code is incorrect. Please try again.",
+            "expired": "That code has expired. Request a new code to continue.",
+            "locked": "Too many incorrect attempts. Request a new code to continue.",
+            "already_registered": "This email already has a password. Please sign in.",
+            "missing": "Start signup again to request a new verification code.",
+        }
+        flash(messages.get(status, "We couldn't verify that code. Please try again."), "error")
+        if status in {"already_registered", "missing"}:
+            session.pop("pending_email", None)
+            return redirect("/signin")
         return redirect("/verify")
-    return render_template("general/verify.html")
+
+    try:
+        expires_at = datetime.fromisoformat(verification["expires_at"])
+        if expires_at.tzinfo is None:
+            expires_at = expires_at.replace(tzinfo=timezone.utc)
+        seconds_left = max(
+            0,
+            int((expires_at - datetime.now(timezone.utc)).total_seconds() + 0.999),
+        )
+    except (TypeError, ValueError):
+        seconds_left = 0
+    return render_template(
+        "general/verify.html",
+        pending_email=email,
+        seconds_left=seconds_left,
+    )
 
 
-# TODO(backend): send a new code by email
 @app.route("/resend-code", methods=["POST"])
 def resend_code():
-    flash("A new code has been sent.", "success")
+    email = session.get("pending_email")
+    verification = db.get_email_verification(email) if email else None
+    if not email or not verification:
+        session.pop("pending_email", None)
+        flash("Start signup again to request a new verification code.", "error")
+        return redirect("/signin")
+
+    try:
+        _send_signup_code(
+            email,
+            verification["name"],
+            verification["password_hash"],
+        )
+    except Exception as error:
+        app.logger.error("Could not resend signup verification email: %s", error)
+        flash("We couldn't send a new code. Please try again shortly.", "error")
+        return redirect("/verify")
+    flash("A new verification code was sent. It expires in 5 minutes.", "success")
     return redirect("/verify")
 
 
@@ -867,10 +1215,49 @@ def become_organizer():
     if user is None:
         return redirect("/signin")
     if request.method == "POST":
-        print(request.form.to_dict(flat=False))
-        print(request.files.to_dict(flat=False))
-        flash("Application received (test only, not saved).", "success")
-        return redirect("/become-organizer")
+        if db.get_organization(user["id"]):
+            flash("You already have an organization profile. Edit it from your profile page.", "error")
+            return redirect("/profile")
+
+        organization = _organization_profile_data(request.form)
+        errors = _validate_organization_profile(organization)
+        logo_file, logo_error = _organization_upload("organization_logo", required=True)
+        document_file, document_error = _organization_upload("primary_document", required=True)
+        if logo_error:
+            errors.append(logo_error)
+        if document_error:
+            errors.append(document_error)
+        if request.form.get("declaration_accuracy") != "yes":
+            errors.append("Confirm that the application information is accurate.")
+        if request.form.get("authorization_to_represent") != "yes":
+            errors.append("Confirm that you are authorized to represent the organization.")
+        if errors:
+            for error in errors:
+                flash(error, "error")
+            return redirect("/become-organizer")
+
+        organization["logo_path"] = None
+        organization["verification_document_path"] = None
+        try:
+            organization["logo_path"] = _save_organization_upload(
+                logo_file, ORGANIZATION_LOGO_DIR, static=True
+            )
+            organization["verification_document_path"] = _save_organization_upload(
+                document_file, ORGANIZATION_DOCUMENT_DIR
+            )
+            db.create_organization(user["id"], organization)
+        except Exception:
+            db.get_db().rollback()
+            if organization.get("logo_path"):
+                (ORGANIZATION_LOGO_DIR / Path(organization["logo_path"]).name).unlink(missing_ok=True)
+            if organization.get("verification_document_path"):
+                (ORGANIZATION_DOCUMENT_DIR / Path(organization["verification_document_path"]).name).unlink(missing_ok=True)
+            app.logger.exception("Failed to save organizer application")
+            flash("We couldn't save your application. Please try again.", "error")
+            return redirect("/become-organizer")
+
+        flash("Your organization application was saved and is pending review.", "success")
+        return redirect("/profile")
     return render_template("general/organizer_apply.html")
 
 

@@ -26,6 +26,13 @@
   gap: 10px;
   justify-self: start;
 }
+.navbar__logo {
+  display: block;
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  border-radius: 8px;
+}
 .navbar__brand-text {
   font-size: 1.15rem;
   font-weight: 700;
@@ -56,7 +63,10 @@
 
 /* Right side */
 .navbar__account {
-    justify-self: end;
+    position: absolute;
+    top: 50%;
+    right: 24px;
+    transform: translateY(-50%);
     display: flex;
     align-items: center;
     justify-content: flex-end;
@@ -79,15 +89,28 @@
 .btn:active { transform: scale(0.97); }
 .btn--solid { background: var(--ink); color: var(--cream); }
 .btn--solid:hover { background: var(--accent); }
+.navbar__account .btn--solid { background: var(--ink); color: var(--cream); }
+.navbar__account .btn--solid:hover { background: var(--accent); color: var(--cream); }
+.navbar__organizer-short { display: none; }
+.navbar__organizer--verified {
+  background: #218653;
+  border-color: #218653;
+  color: #fff;
+}
+.navbar__organizer--verified:hover {
+  background: #176b40;
+  border-color: #176b40;
+  color: #fff;
+}
 
 /* Profile button (signed in) */
 .profile-btn {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 5px 14px 5px 5px;
-  background: var(--surface);
-  border: 1px solid var(--border);
+  justify-content: center;
+  padding: 3px;
+  background: transparent;
+  border: 1px solid transparent;
   border-radius: 999px;
   transition: border-color 0.2s;
 }
@@ -95,8 +118,8 @@
 .profile-btn__avatar {
   display: grid;
   place-items: center;
-  width: 30px;
-  height: 30px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   overflow: hidden;
   flex-shrink: 0;
@@ -112,16 +135,6 @@
   border-radius: 50%;
   display: block;
 }
-.profile-btn__name {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--ink);
-  max-width: 120px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
 /* Small screens: keep everything, just tighten */
 @media (max-width: 640px) {
   .navbar__inner { padding: 0 14px; gap: 8px; }
@@ -132,7 +145,10 @@
     gap: 6px;
     min-width: 0;
 }
-  .profile-btn { padding-right: 5px; }
-  .profile-btn__name { display: none; }
+  .profile-btn { padding: 2px; }
+  .navbar__account { right: 14px; gap: 6px; }
+  .navbar__account .btn { padding: 8px 10px; font-size: .76rem; }
+  .navbar__organizer-full { display: none; }
+  .navbar__organizer-short { display: inline; }
 }
 

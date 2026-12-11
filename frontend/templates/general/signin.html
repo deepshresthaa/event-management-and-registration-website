@@ -4,104 +4,101 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sign in | EventHub</title>
-
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='general/resources/logo.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
     <link rel="stylesheet" href="{{ url_for('static', filename='general/css/base.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='general/css/components/navbar.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='general/css/auth.css') }}">
 </head>
 <body>
-
     {% set active_page = 'signin' %}
     {% include 'general/components/navbar.html' %}
 
     <main class="auth">
         <section class="auth__card">
-
             <header class="auth__header">
                 <h1 class="auth__title">Welcome to EventHub</h1>
-                <p class="auth__subtitle">Create your account to discover and register for events.</p>
+                <p class="auth__subtitle">Sign in to find your next event, or create an account to get started.</p>
             </header>
 
             {% include 'general/components/flash.html' %}
 
-            {# BACKEND TODO: POST /signin
-                Receives: username, email, password1, password2
-                Tasks:
-                    1. Check username and email are not already taken.
-                    2. Check password1 == password2 and meets the strength rules.
-                    3. Hash the password (werkzeug.security.generate_password_hash).
-                    4. Generate a 6-digit code with an expiry, email it to the user.
-                    5. session["pending_email"] = email, then redirect to /verify.
-                On any problem: flash("message", "error") and redirect to /signin. #}
+            {% set signup_mode = request.args.get('mode') == 'sign_up' %}
+            <div class="auth-tabs" role="tablist" aria-label="Account access">
+                <button class="auth-tab {% if not signup_mode %}is-active{% endif %}" type="button" role="tab" id="tab-sign-in"
+                        aria-selected="{{ 'false' if signup_mode else 'true' }}" aria-controls="panel-sign-in" data-auth-tab="sign_in">Sign in</button>
+                <button class="auth-tab {% if signup_mode %}is-active{% endif %}" type="button" role="tab" id="tab-sign-up"
+                        aria-selected="{{ 'true' if signup_mode else 'false' }}" aria-controls="panel-sign-up" data-auth-tab="sign_up">Sign up</button>
+            </div>
 
-
-            <form id="signinForm" method="POST" action="/signin">
-                {# BACKEND TODO (CSRF protection):
-                    If you enable Flask-WTF CSRFProtect, add this line inside the form:
-                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                    Do the same in the forms in verify.html. Left out for now so the page renders. #}
-
-                <div class="field">
-                    <label for="username">Username</label>
-                    <input type="text" id="username" name="username"
-                           placeholder="e.g. anish_k" autocomplete="username" required>
-                </div>
-
-                <div class="field">
-                    <label for="email">Email</label>
-                    <input type="email" id="email" name="email"
-                           placeholder="you@example.com" autocomplete="email" required>
-                </div>
-
-                <div class="field field--password">
-                    <label for="password1">Password</label>
-                    <div class="field__control">
-                        <input type="password" id="password1" name="password1"
-                               placeholder="At least 8 characters" minlength="8"
-                               autocomplete="new-password" required>
-                        <button type="button" class="field__toggle" data-toggle-password="password1">Show</button>
+            <section id="panel-sign-in" role="tabpanel" aria-labelledby="tab-sign-in" data-auth-panel="sign_in" {% if signup_mode %}hidden{% endif %}>
+                <form method="POST" action="/signin">
+                    <input type="hidden" name="auth_action" value="sign_in">
+                    <div class="field">
+                        <label for="signin-email">Email</label>
+                        <input type="email" id="signin-email" name="email" placeholder="you@example.com"
+                               autocomplete="email" required>
                     </div>
-                </div>
-
-                <div class="field field--password">
-                    <label for="password2">Confirm password</label>
-                    <div class="field__control">
-                        <input type="password" id="password2" name="password2"
-                               placeholder="Re-enter your password" minlength="8"
-                               autocomplete="new-password" required>
-                        <button type="button" class="field__toggle" data-toggle-password="password2">Show</button>
+                    <div class="field field--password">
+                        <label for="signin-password">Password</label>
+                        <div class="field__control">
+                            <input type="password" id="signin-password" name="password" autocomplete="current-password" required>
+                            <button type="button" class="field__toggle" data-toggle-password="signin-password">Show</button>
+                        </div>
                     </div>
-                </div>
+                    <button type="submit" class="auth-btn auth-btn--primary">Sign in</button>
+                </form>
+            </section>
 
-                <div class="form-error" id="formError" role="alert"></div>
+            <section id="panel-sign-up" role="tabpanel" aria-labelledby="tab-sign-up" data-auth-panel="sign_up" {% if not signup_mode %}hidden{% endif %}>
+                <form id="signup-form" method="POST" action="/signin">
+                    <input type="hidden" name="auth_action" value="sign_up">
+                    <div class="field">
+                        <label for="signup-name">Your name</label>
+                        <input type="text" id="signup-name" name="username" placeholder="Your name"
+                               autocomplete="name" maxlength="100" required>
+                    </div>
+                    <div class="field">
+                        <label for="signup-email">Email</label>
+                        <input type="email" id="signup-email" name="email" placeholder="you@example.com"
+                               autocomplete="email" required>
+                    </div>
+                    <div class="field field--password">
+                        <label for="signup-password">Password</label>
+                        <div class="field__control">
+                            <input type="password" id="signup-password" name="password1"
+                                   placeholder="At least 8 characters" minlength="8" autocomplete="new-password" required>
+                            <button type="button" class="field__toggle" data-toggle-password="signup-password">Show</button>
+                        </div>
+                    </div>
+                    <div class="field field--password">
+                        <label for="signup-password-confirm">Confirm password</label>
+                        <div class="field__control">
+                            <input type="password" id="signup-password-confirm" name="password2"
+                                   placeholder="Re-enter your password" minlength="8" autocomplete="new-password" required>
+                            <button type="button" class="field__toggle" data-toggle-password="signup-password-confirm">Show</button>
+                        </div>
+                    </div>
+                    <p class="form-error" id="signup-error" role="alert"></p>
+                    <button type="submit" class="auth-btn auth-btn--primary">Create account</button>
+                    <p class="auth__hint">We’ll email you a code to verify your address.</p>
+                </form>
+            </section>
 
-                <button type="submit" class="auth-btn auth-btn--primary">Submit</button>
-            </form>
-
-            <div class="auth__divider"><span>or</span></div>
-
-
-            {# BACKEND TODO: GET /auth/google
-   Redirect to Google's OAuth consent page (e.g. Authlib).
-   Callback route (/auth/google/callback): read the Google email and name,
-   find or create the user, set session["user"], redirect to "/". #}
-            <a href="login/google" class="auth-btn auth-btn--google">
+            <div class="auth__divider"><span>or continue with</span></div>
+            <a href="{{ url_for('google_login') }}" class="auth-btn auth-btn--google">
                 <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
                     <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
                     <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
                     <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
                     <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
                 </svg>
-                Sign in with Google
+                Continue with Google
             </a>
-
         </section>
     </main>
-
     <script src="{{ url_for('static', filename='general/js/signin.js') }}"></script>
 </body>
 </html>

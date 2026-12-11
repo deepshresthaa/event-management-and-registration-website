@@ -3,6 +3,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const boxes = Array.from(document.querySelectorAll(".code-box"));
   const hidden = document.getElementById("code");
   const errorBox = document.getElementById("formError");
+  const timer = document.getElementById("otp-timer");
+  const verifyButton = document.getElementById("verify-submit");
 
   // Join the 6 boxes into the hidden "code" field
   const sync = () => { hidden.value = boxes.map((b) => b.value).join(""); };
@@ -40,5 +42,23 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  boxes[0].focus();
+  let secondsLeft = Number(timer?.dataset.secondsLeft || 0);
+  function renderTimer() {
+    if (secondsLeft <= 0) {
+      timer.textContent = "This code has expired. Resend a code to continue.";
+      timer.classList.add("is-expired");
+      verifyButton.disabled = true;
+      verifyButton.setAttribute("aria-disabled", "true");
+      return;
+    }
+    const minutes = String(Math.floor(secondsLeft / 60)).padStart(2, "0");
+    const seconds = String(secondsLeft % 60).padStart(2, "0");
+    timer.textContent = `Code expires in ${minutes}:${seconds}`;
+    secondsLeft -= 1;
+  }
+  renderTimer();
+  if (secondsLeft > 0) {
+    window.setInterval(renderTimer, 1000);
+    boxes[0].focus();
+  }
 });

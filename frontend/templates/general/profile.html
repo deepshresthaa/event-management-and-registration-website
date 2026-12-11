@@ -1,18 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Phantom 122 · EventHub</title>
-  <meta name="claude:search"
-    content="A profile page for EventHub, a Nepal events calendar. Shows a user's avatar, bio, stats, interests and tabs for registered, saved and past events. Warm cream and terracotta design, similar to an Eventbrite or Meetup profile.">
+  <title>{{ current_user.name or current_user.email }} | EventHub</title>
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='general/resources/logo.png') }}">
+  <meta name="description" content="Manage your EventHub profile and review requests.">
   <link rel="stylesheet" href="{{ url_for('static', filename='general/css/base.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='general/css/components/navbar.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='general/css/profile.css') }}">
-
 </head>
-
 <body>
   {% include 'general/components/navbar.html' %}
 
@@ -28,9 +25,7 @@
         </div>
         <div>
           <div class="eyebrow">Your profile</div>
-          <h1>{{ current_user.name }}</h1>
-          <p class="meta">Engineering student and event-goer. Always up for a hackathon, a good workshop, or a meetup
-            with free snacks.</p>
+          <h1>{{ current_user.name or current_user.email }}</h1>
         </div>
         <div class="actions">
           <button class="btn" id="share-profile" type="button">Share</button>
@@ -39,62 +34,117 @@
           </form>
         </div>
       </div>
-      <div class="stats">
-        <div><b>12</b><span>events attended</span></div>
-        <div><b>5</b><span>upcoming</span></div>
-        <div><b>18</b><span>saved</span></div>
-        <div><b>3</b><span>hackathons</span></div>
-      </div>
     </div>
   </section>
 
   <div class="wrap">
-    <main>
+    {% include 'general/components/flash.html' %}
+    <main class="profile-main">
       <aside>
-        <div class="card">
-          <h3>About</h3>
-          <ul class="info">
-            <li><span>Location</span>Kathmandu, Nepal</li>
-            <li><span>Member since</span>Jan 2026</li>
-            <li><span>Username</span>@phantom122</li>
-            <li><span>Format</span>In person</li>
-          </ul>
-        </div>
         {% set titles = {
-  'interests': 'Interests',
-  'skills': 'Skills',
-  'goals': 'Goals',
-  'event_categories': 'Event categories',
-  'participation_mode': 'Participation mode'
-} %}
-
-<div class="card">
-  <h3>Preferences</h3>
-  {% if preferences %}
-    {% for field, title in titles.items() %}
-      {% if preferences.get(field) %}
-        <h4 class="pref-label">{{ title }}</h4>
-        <div class="tags">
-          {% for item in preferences[field] %}
-            <span class="tag">{{ item | replace('-', ' ') | title }}</span>
-          {% endfor %}
+          'interests': 'Interests',
+          'skills': 'Skills',
+          'goals': 'Goals',
+          'event_categories': 'Event categories',
+          'participation_mode': 'Participation mode'
+        } %}
+        <div class="card">
+          <h3>Preferences</h3>
+          {% if preferences %}
+            {% for field, title in titles.items() %}
+              {% if preferences.get(field) %}
+                <h4 class="pref-label">{{ title }}</h4>
+                <div class="tags">
+                  {% for item in preferences[field] %}
+                    <span class="tag">{{ item | replace('-', ' ') | title }}</span>
+                  {% endfor %}
+                </div>
+              {% endif %}
+            {% endfor %}
+            <a class="btn primary pref-edit" href="/preferences">Edit preferences</a>
+          {% else %}
+            <p>No preferences yet. <a href="/preferences">Add some</a></p>
+          {% endif %}
         </div>
-      {% endif %}
-    {% endfor %}
-    <a class="btn primary pref-edit" href="/preferences">Edit preferences</a>
-  {% else %}
-    <p>No preferences yet. <a href="/preferences">Add some</a></p>
-  {% endif %}
-</div>
       </aside>
 
-      <section>
-        <div class="tabs" id="tabs">
-          <button class="tab on" data-t="up">Registered</button>
-          <button class="tab" data-t="saved">Saved</button>
-          <button class="tab" data-t="past">Past events</button>
+      <section class="profile-reviews" aria-labelledby="review-requests-title">
+        <header class="profile-reviews__heading">
+          <p class="eyebrow">Your submissions</p>
+          <h2 id="review-requests-title">Review requests</h2>
+          <p>Track the review status of your organization and event submissions.</p>
+        </header>
+
+        <div class="profile-review-cards">
+          {% if current_user.is_organization %}
+          <article class="card organization-card">
+            <h3>Organization registration</h3>
+            {% if organization %}
+              <div class="submission-review-heading">
+                <h4>{{ organization.name }}</h4>
+                <span class="review-badge review-badge--{{ organization.status }}">{{ organization.status|title }}</span>
+              </div>
+              {% if organization.logo_path %}
+              <img class="organization-logo" src="{{ url_for('static', filename=organization.logo_path) }}" alt="{{ organization.name }} logo">
+              {% endif %}
+              {% if organization.review_note %}<p class="review-note">Admin note: {{ organization.review_note }}</p>{% endif %}
+              {% if organization.description %}<p>{{ organization.description }}</p>{% endif %}
+              <ul class="info organization-info">
+                {% if organization.official_address %}<li><span>Address</span>{{ organization.official_address }}</li>{% endif %}
+                {% if organization.email %}<li><span>Email</span><a href="mailto:{{ organization.email }}">{{ organization.email }}</a></li>{% endif %}
+                {% if organization.contact_number %}<li><span>Phone</span><a href="tel:{{ organization.contact_number }}">{{ organization.contact_number }}</a></li>{% endif %}
+                {% if organization.email_domain %}<li><span>Official email domain</span>{{ organization.email_domain }}</li>{% endif %}
+                {% if organization.website %}<li><span>Website</span><a href="{{ organization.website }}" target="_blank" rel="noopener noreferrer">{{ organization.website }}</a></li>{% endif %}
+                {% for field, label in [('facebook', 'Facebook'), ('instagram', 'Instagram'), ('linkedin', 'LinkedIn'), ('twitter', 'X / Twitter'), ('youtube', 'YouTube'), ('discord', 'Discord / community')] %}
+                  {% if organization[field] %}<li><span>{{ label }}</span><a href="{{ organization[field] }}" target="_blank" rel="noopener noreferrer">Visit</a></li>{% endif %}
+                {% endfor %}
+              </ul>
+              <details class="organization-edit">
+                <summary>Edit organization details</summary>
+                <form method="post" action="/profile/organization" enctype="multipart/form-data" class="organization-edit-form">
+                  <label>Organization name<input name="organization_name" required maxlength="160" value="{{ organization.name }}"></label>
+                  <label>About the organization<textarea name="organization_description" rows="4" required>{{ organization.description }}</textarea></label>
+                  <label>Full official address<input name="official_address" required value="{{ organization.official_address }}"></label>
+                  <label>Organization website<input type="url" name="official_website" placeholder="https://" value="{{ organization.website or '' }}"></label>
+                  <label>Organization email<input type="email" name="organization_email" required value="{{ organization.email }}"></label>
+                  <label>Contact number<input type="tel" name="organization_contact_number" required value="{{ organization.contact_number }}"></label>
+                  <label>Official email domain<input name="organization_email_domain" placeholder="college.edu.np" value="{{ organization.email_domain or '' }}"></label>
+                  <label>Facebook<input type="url" name="facebook" placeholder="https://" value="{{ organization.facebook or '' }}"></label>
+                  <label>Instagram<input type="url" name="instagram" placeholder="https://" value="{{ organization.instagram or '' }}"></label>
+                  <label>LinkedIn page<input type="url" name="linkedin" placeholder="https://" value="{{ organization.linkedin or '' }}"></label>
+                  <label>X (Twitter)<input type="url" name="twitter" placeholder="https://" value="{{ organization.twitter or '' }}"></label>
+                  <label>YouTube<input type="url" name="youtube" placeholder="https://" value="{{ organization.youtube or '' }}"></label>
+                  <label>Discord / community<input type="url" name="discord" placeholder="https://" value="{{ organization.discord or '' }}"></label>
+                  <label>Replace organization logo (optional)<input type="file" name="organization_logo" accept=".png,.jpg,.jpeg"></label>
+                  <button class="btn primary" type="submit">Save organization details</button>
+                </form>
+              </details>
+            {% else %}
+              <p>Your organization profile is being set up. Contact support if this message stays here.</p>
+            {% endif %}
+          </article>
+          {% endif %}
+
+          <article class="card submission-review-card">
+            <h3>Event submissions</h3>
+            {% if event_submissions %}
+              <div class="submission-review-list">
+                {% for submission in event_submissions %}
+                <article class="submission-review-item">
+                  <div class="submission-review-heading">
+                    <h4>{{ submission.title }}</h4>
+                    <span class="review-badge review-badge--{{ submission.review_status }}">{{ submission.review_status|title }}</span>
+                  </div>
+                  <p>{{ submission.event_start_date or 'Date not set' }}{% if submission.location %} · {{ submission.location }}{% endif %}</p>
+                  {% if submission.review_note %}<p class="review-note">Admin note: {{ submission.review_note }}</p>{% endif %}
+                </article>
+                {% endfor %}
+              </div>
+            {% else %}
+              <p>You have no event submissions waiting for or completing review.</p>
+            {% endif %}
+          </article>
         </div>
-        <div class="list" id="list"></div>
       </section>
     </main>
   </div>
@@ -107,7 +157,6 @@
         text: `Check out ${document.querySelector(".head h1").textContent}'s EventHub profile`,
         url: window.location.href
       };
-
       try {
         if (navigator.share) {
           await navigator.share(shareData);
@@ -119,41 +168,9 @@
           window.prompt("Copy this profile link:", shareData.url);
         }
       } catch (error) {
-        if (error.name !== "AbortError") {
-          window.prompt("Copy this profile link:", shareData.url);
-        }
+        if (error.name !== "AbortError") window.prompt("Copy this profile link:", shareData.url);
       }
     });
   </script>
-
-  <script>
-    const data = {
-      up: [
-        { d: "14", m: "Dec", t: "From Cloud to Code", p: "Kathmandu · In person", b: "Going" },
-        { d: "21", m: "Dec", t: "Launchpad Hackathon", p: "Lalitpur · In person", b: "Going" },
-        { d: "04", m: "Jan", t: "Robotics Workshop", p: "Pokhara · In person", b: "Going" }
-      ],
-      saved: [
-        { d: "18", m: "Jan", t: "Nepal AI Meetup", p: "Kathmandu · In person", b: "Saved" },
-        { d: "02", m: "Feb", t: "Startup Weekend", p: "Bhaktapur · In person", b: "Saved" }
-      ],
-      past: [
-        { d: "09", m: "Nov", t: "Open Source Day", p: "Kathmandu · In person", b: "Attended" },
-        { d: "26", m: "Oct", t: "IoT Bootcamp", p: "Lalitpur · In person", b: "Attended" }
-      ]
-    };
-    const list = document.getElementById("list");
-    function show(k) {
-      const rows = data[k] || [];
-      list.innerHTML = rows.length ? rows.map(e => `<a class="ev" href="#"><div class="date"><b>${e.d}</b><span>${e.m}</span></div><div><h4>${e.t}</h4><p>${e.p}</p></div><span class="badge ${e.b === "Going" ? "go" : ""}">${e.b}</span></a>`).join("") : '<div class="empty">Nothing here yet.</div>';
-    }
-    document.getElementById("tabs").addEventListener("click", e => {
-      const b = e.target.closest(".tab"); if (!b) return;
-      document.querySelectorAll(".tab").forEach(t => t.classList.remove("on"));
-      b.classList.add("on"); show(b.dataset.t);
-    });
-    show("up");
-  </script>
 </body>
-
 </html>

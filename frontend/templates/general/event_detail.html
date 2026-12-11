@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Event details for {{ event.title }} on EventHub.">
     <title>{{ event.title }} | EventHub</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='general/resources/logo.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -101,6 +102,13 @@
                              aria-label="Map showing the event venue"></div>
                         <a class="event-detail-map-link" href="https://www.openstreetmap.org/?mlat={{ event.map_latitude }}&amp;mlon={{ event.map_longitude }}#map=16/{{ event.map_latitude }}/{{ event.map_longitude }}"
                            target="_blank" rel="noopener noreferrer">Open this location in OpenStreetMap</a>
+                        <button class="event-detail-uber-button" id="openUberRoute" type="button"
+                                data-latitude="{{ event.map_latitude }}"
+                                data-longitude="{{ event.map_longitude }}"
+                                data-name="{{ event.venue_name or event.title }}"
+                                data-address="{{ event.venue_address or event.location }}{% if event.city %}, {{ event.city }}{% endif %}{% if event.country %}, {{ event.country }}{% endif %}">
+                            Open route in Uber
+                        </button>
                     </section>
                     {% endif %}
                 </div>

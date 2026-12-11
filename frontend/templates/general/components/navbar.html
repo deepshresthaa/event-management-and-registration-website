@@ -3,15 +3,8 @@
 
     <!-- Left: logo -->
     <a href="/" class="navbar__brand" aria-label="EventHub home">
-      <svg class="navbar__logo" width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-        <rect width="32" height="32" rx="9" fill="#2b2520"/>
-        <rect x="7" y="9" width="18" height="16" rx="3" stroke="#faf6ee" stroke-width="1.8"/>
-        <line x1="7" y1="14" x2="25" y2="14" stroke="#faf6ee" stroke-width="1.8"/>
-        <line x1="12" y1="6.5" x2="12" y2="11" stroke="#faf6ee" stroke-width="1.8" stroke-linecap="round"/>
-        <line x1="20" y1="6.5" x2="20" y2="11" stroke="#faf6ee" stroke-width="1.8" stroke-linecap="round"/>
-        <circle cx="16" cy="20" r="2" fill="#c8643c"/>
-      </svg>
-      <span class="navbar__brand-text">Event<span>Hub</span></span>
+      <img class="navbar__logo" src="{{ url_for('static', filename='general/resources/logo.png') }}" alt="" aria-hidden="true">
+      <span class="navbar__brand-text">Omni<span>Events</span></span>
     </a>
 
     <!-- Middle: main links -->
@@ -22,10 +15,38 @@
          class="navbar__link {% if active_page == 'upcoming' %}is-active{% endif %}">Upcoming</a>
       <a href="/events"
          class="navbar__link {% if active_page == 'events' %}is-active{% endif %}">Events</a>
+      {% if current_user and current_user.is_admin %}
+        <a href="/admin" class="navbar__link">Admin review</a>
+      {% endif %}
     </nav>
 
     <!-- Right: profile / sign in -->
     <div class="navbar__account">
+      {% if not current_user %}
+        <a href="/signin" class="btn btn--solid">Sign in</a>
+      {% endif %}
+
+      {% if current_user and current_user.is_organizer %}
+        <a href="/create-event" class="btn btn--solid navbar__create" aria-label="Create an event">
+          Create
+        </a>
+      {% endif %}
+      {% if current_user and current_user.is_organizer %}
+        <a href="/profile" class="btn navbar__organizer navbar__organizer--verified" aria-label="You are an organizer">
+          <span class="navbar__organizer-full">You are an Organizer</span>
+          <span class="navbar__organizer-short">Organizer</span>
+        </a>
+      {% elif current_user and current_user.is_organization %}
+        <a href="/profile" class="btn btn--solid navbar__organizer">
+          <span class="navbar__organizer-full">Organization application</span>
+          <span class="navbar__organizer-short">Application</span>
+        </a>
+      {% else %}
+        <a href="/become-organizer" class="btn btn--solid navbar__organizer">
+          <span class="navbar__organizer-full">Become an Organizer</span>
+          <span class="navbar__organizer-short">Organizer</span>
+        </a>
+      {% endif %}
       {% if current_user %}
         <a href="/profile" class="profile-btn" aria-label="Go to your profile">
           <span class="profile-btn__avatar">
@@ -35,16 +56,9 @@
               {{ (current_user.name or current_user.email or '?')[0] | upper }}
             {% endif %}
           </span>
-          <span class="profile-btn__name">{{ current_user.name or current_user.email }}</span>
         </a>
-      {% else %}
-       <a href="/signin" class="btn btn--solid">Sign in</a>
-    {% endif %}
-
-    <a href="/become-organizer" class="btn btn--solid">
-        Become an Organizer
-    </a>
-</div>
+      {% endif %}
+    </div>
 
   </div>
 </header>

@@ -1,6 +1,7 @@
 import json
+import hmac
 import sqlite3
-from datetime import date, datetime
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 from flask import g
@@ -9,6 +10,13 @@ from flask import g
 DB_PATH = Path(__file__).resolve().parent / "db" / "main.db"
 
 PREFERENCE_FIELDS = ["interests", "skills", "goals", "event_categories", "participation_mode"]
+CATEGORY_ALIASES = {
+    "workshops": ("workshops", "workshops & training"),
+    "hackathons": ("hackathons", "hackathons & competitions"),
+    "seminars": ("seminars", "seminars, webinars & conferences"),
+    "meetups": ("meetups", "networking events & meetups"),
+    "community": ("community", "community & social events"),
+}
 
 # Fields from the create-event form that do not already exist on the events
 # table. Multi-value form fields and FAQ inputs are stored as JSON text; uploads
@@ -71,6 +79,12 @@ CREATE_EVENT_COLUMNS = {
     "refund_policy": "TEXT",
     "faq_question": "TEXT",
     "faq_answer": "TEXT",
+    # Existing catalog rows remain visible; newly submitted rows are explicitly pending.
+    "submitted_by_user_id": "INTEGER REFERENCES users(id)",
+    "review_status": "TEXT NOT NULL DEFAULT 'approved'",
+    "reviewed_by_user_id": "INTEGER REFERENCES users(id)",
+    "reviewed_at": "TEXT",
+    "review_note": "TEXT",
 }
 CREATE_EVENT_COLUMNS_SQL = ",\n            ".join(
     f"{column} {definition}" for column, definition in CREATE_EVENT_COLUMNS.items()
@@ -132,7 +146,39 @@ def init_db():
             email TEXT UNIQUE,
             name TEXT,
             picture TEXT,
+            password_hash TEXT,
+            email_verified INTEGER NOT NULL DEFAULT 0 CHECK (email_verified IN (0, 1)),
+            is_organization INTEGER NOT NULL DEFAULT 0 CHECK (is_organization IN (0, 1)),
+            is_admin INTEGER NOT NULL DEFAULT 0 CHECK (is_admin IN (0, 1)),
             created_at TEXT DEFAULT CURRENT_TIMESTAMP
+        );
+
+        CREATE TABLE IF NOT EXISTS organizations (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_id INTEGER NOT NULL UNIQUE,
+            name TEXT NOT NULL,
+            logo_path TEXT,
+            description TEXT NOT NULL,
+            official_address TEXT NOT NULL,
+            website TEXT,
+            email TEXT NOT NULL,
+            contact_number TEXT NOT NULL,
+            email_domain TEXT,
+            facebook TEXT,
+            instagram TEXT,
+            linkedin TEXT,
+            twitter TEXT,
+            youtube TEXT,
+            discord TEXT,
+            verification_document_path TEXT NOT NULL,
+            status TEXT NOT NULL DEFAULT 'pending'
+                CHECK (status IN ('pending', 'approved', 'rejected')),
+            reviewed_at TEXT,
+            reviewed_by_user_id INTEGER REFERENCES users(id),
+            review_note TEXT,
+            created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
         );
 
         CREATE TABLE IF NOT EXISTS user_preferences (
@@ -145,6 +191,16 @@ def init_db():
             participation_mode TEXT,
             FOREIGN KEY (user_id) REFERENCES users(id)
         );
+
+        CREATE TABLE IF NOT EXISTS email_verifications (
+            email TEXT PRIMARY KEY,
+            name TEXT NOT NULL,
+            password_hash TEXT NOT NULL,
+            code_hash TEXT NOT NULL,
+            expires_at TEXT NOT NULL,
+            attempts INTEGER NOT NULL DEFAULT 0,
+            created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+        );
     """)
 
     existing_columns = {
@@ -153,6 +209,32 @@ def init_db():
     for column, definition in CREATE_EVENT_COLUMNS.items():
         if column not in existing_columns:
             conn.execute(f"ALTER TABLE events ADD COLUMN {column} {definition}")
+
+    user_columns = {
+        row["name"] for row in conn.execute("PRAGMA table_info(users)").fetchall()
+    }
+    if "is_organization" not in user_columns:
+        conn.execute(
+            "ALTER TABLE users ADD COLUMN is_organization INTEGER NOT NULL DEFAULT 0"
+        )
+    if "is_admin" not in user_columns:
+        conn.execute("ALTER TABLE users ADD COLUMN is_admin INTEGER NOT NULL DEFAULT 0")
+    if "password_hash" not in user_columns:
+        conn.execute("ALTER TABLE users ADD COLUMN password_hash TEXT")
+    if "email_verified" not in user_columns:
+        conn.execute(
+            "ALTER TABLE users ADD COLUMN email_verified INTEGER NOT NULL DEFAULT 0"
+        )
+
+    organization_columns = {
+        row["name"] for row in conn.execute("PRAGMA table_info(organizations)").fetchall()
+    }
+    if "reviewed_by_user_id" not in organization_columns:
+        conn.execute(
+            "ALTER TABLE organizations ADD COLUMN reviewed_by_user_id INTEGER REFERENCES users(id)"
+        )
+    if "review_note" not in organization_columns:
+        conn.execute("ALTER TABLE organizations ADD COLUMN review_note TEXT")
 
     conn.commit()
     conn.close()
@@ -249,8 +331,17 @@ def list_events(
     elif mode == "offline":
         clauses.append("LOWER(presence) IN ('offline', 'hybrid')")
     if category:
-        clauses.append("LOWER(type) LIKE ?")
-        params.append(f'%"{category.lower()}"%')
+        category_key = category.strip().lower()
+        aliases = CATEGORY_ALIASES.get(category_key)
+        if aliases is None:
+            aliases = next(
+                (values for values in CATEGORY_ALIASES.values() if category_key in values),
+                (category_key,),
+            )
+        clauses.append(
+            "(" + " OR ".join("LOWER(COALESCE(type, '')) LIKE ?" for _ in aliases) + ")"
+        )
+        params.extend(f'%"{alias}"%' for alias in aliases)
     if presence == "onsite":
         clauses.append("LOWER(presence) = 'offline'")
     elif presence == "remote":
@@ -266,7 +357,8 @@ def list_events(
         pattern = f"%{query.strip().lower()}%"
         params.extend([pattern] * 5)
 
-    where = f"WHERE {' AND '.join(clauses)}" if clauses else ""
+    clauses.append("LOWER(COALESCE(review_status, 'approved')) = 'approved'")
+    where = f"WHERE {' AND '.join(clauses)}"
     conn = get_db()
     total = conn.execute(f"SELECT COUNT(*) FROM events {where}", params).fetchone()[0]
     rows = conn.execute(
@@ -295,7 +387,10 @@ def insert_event(event):
 
 def get_event_details(event_id):
     """Return one complete event row, decoding values stored as JSON text."""
-    row = get_db().execute("SELECT * FROM events WHERE id = ?", (event_id,)).fetchone()
+    row = get_db().execute(
+        "SELECT * FROM events WHERE id = ? AND LOWER(COALESCE(review_status, 'approved')) = 'approved'",
+        (event_id,),
+    ).fetchone()
     if row is None:
         return None
 
@@ -319,6 +414,40 @@ def get_event_details(event_id):
     return event
 
 
+def list_pending_events():
+    rows = get_db().execute(
+        """SELECT e.*, u.name AS submitter_name, u.email AS submitter_email
+           FROM events e LEFT JOIN users u ON u.id = e.submitted_by_user_id
+           WHERE LOWER(COALESCE(e.review_status, 'approved')) = 'pending'
+           ORDER BY e.created_at ASC, e.id ASC"""
+    ).fetchall()
+    return [dict(row) for row in rows]
+
+
+def list_user_event_submissions(user_id):
+    rows = get_db().execute(
+        """SELECT id, title, event_start_date, location, review_status, review_note,
+                  created_at, reviewed_at
+           FROM events WHERE submitted_by_user_id = ?
+           ORDER BY created_at DESC, id DESC""",
+        (user_id,),
+    ).fetchall()
+    return [dict(row) for row in rows]
+
+
+def review_event(event_id, status, reviewer_id, note=None):
+    if status not in {"approved", "rejected"}:
+        raise ValueError("Invalid event review status")
+    cursor = get_db().execute(
+        """UPDATE events SET review_status = ?, reviewed_by_user_id = ?,
+                  reviewed_at = CURRENT_TIMESTAMP, review_note = ?
+           WHERE id = ? AND LOWER(COALESCE(review_status, 'approved')) = 'pending'""",
+        (status, reviewer_id, note, event_id),
+    )
+    get_db().commit()
+    return cursor.rowcount > 0
+
+
 # ---------- users ----------
 
 def _normalize_email(email):
@@ -328,6 +457,167 @@ def _normalize_email(email):
 def get_user(user_id):
     row = get_db().execute("SELECT * FROM users WHERE id = ?", (user_id,)).fetchone()
     return dict(row) if row else None
+
+
+def get_user_by_email(email):
+    row = get_db().execute(
+        "SELECT * FROM users WHERE email = ?", (_normalize_email(email),)
+    ).fetchone()
+    return dict(row) if row else None
+
+
+def save_email_verification(email, name, password_hash, code_hash, expires_at):
+    get_db().execute(
+        """INSERT INTO email_verifications
+               (email, name, password_hash, code_hash, expires_at, attempts)
+           VALUES (?, ?, ?, ?, ?, 0)
+           ON CONFLICT(email) DO UPDATE SET
+               name = excluded.name,
+               password_hash = excluded.password_hash,
+               code_hash = excluded.code_hash,
+               expires_at = excluded.expires_at,
+               attempts = 0,
+               created_at = CURRENT_TIMESTAMP""",
+        (_normalize_email(email), name, password_hash, code_hash, expires_at),
+    )
+    get_db().commit()
+
+
+def get_email_verification(email):
+    row = get_db().execute(
+        "SELECT * FROM email_verifications WHERE email = ?",
+        (_normalize_email(email),),
+    ).fetchone()
+    return dict(row) if row else None
+
+
+def delete_email_verification(email):
+    get_db().execute(
+        "DELETE FROM email_verifications WHERE email = ?", (_normalize_email(email),)
+    )
+    get_db().commit()
+
+
+def verify_email_signup(email, submitted_code_hash, now=None):
+    """Verify a pending email signup and create or link its user account."""
+    db = get_db()
+    email = _normalize_email(email)
+    now = now or datetime.now(timezone.utc).isoformat()
+    row = db.execute(
+        "SELECT * FROM email_verifications WHERE email = ?", (email,)
+    ).fetchone()
+    if row is None:
+        return "missing", None
+    if row["expires_at"] <= now:
+        return "expired", None
+    if row["attempts"] >= 5:
+        return "locked", None
+    if not hmac.compare_digest(row["code_hash"], submitted_code_hash):
+        attempts = row["attempts"] + 1
+        db.execute(
+            "UPDATE email_verifications SET attempts = attempts + 1 WHERE email = ?",
+            (email,),
+        )
+        db.commit()
+        if attempts >= 5:
+            return "locked", None
+        return "invalid", None
+
+    user = db.execute("SELECT id, password_hash FROM users WHERE email = ?", (email,)).fetchone()
+    if user and user["password_hash"]:
+        db.execute("DELETE FROM email_verifications WHERE email = ?", (email,))
+        db.commit()
+        return "already_registered", None
+
+    if user:
+        user_id = user["id"]
+        db.execute(
+            """UPDATE users SET name = COALESCE(name, ?), password_hash = ?,
+                      email_verified = 1 WHERE id = ?""",
+            (row["name"], row["password_hash"], user_id),
+        )
+    else:
+        cursor = db.execute(
+            """INSERT INTO users (email, name, password_hash, email_verified)
+               VALUES (?, ?, ?, 1)""",
+            (email, row["name"], row["password_hash"]),
+        )
+        user_id = cursor.lastrowid
+    db.execute("DELETE FROM email_verifications WHERE email = ?", (email,))
+    db.commit()
+    return "verified", user_id
+
+
+ORGANIZATION_PROFILE_FIELDS = (
+    "name", "logo_path", "description", "official_address", "website", "email",
+    "contact_number", "email_domain", "facebook", "instagram", "linkedin",
+    "twitter", "youtube", "discord",
+)
+
+
+def get_organization(user_id):
+    row = get_db().execute(
+        "SELECT * FROM organizations WHERE user_id = ?", (user_id,)
+    ).fetchone()
+    return dict(row) if row else None
+
+
+def get_organization_by_id(organization_id):
+    row = get_db().execute(
+        "SELECT * FROM organizations WHERE id = ?", (organization_id,)
+    ).fetchone()
+    return dict(row) if row else None
+
+
+def list_pending_organizations():
+    rows = get_db().execute(
+        """SELECT o.*, u.name AS applicant_name, u.email AS applicant_email
+           FROM organizations o JOIN users u ON u.id = o.user_id
+           WHERE o.status = 'pending' ORDER BY o.created_at ASC, o.id ASC"""
+    ).fetchall()
+    return [dict(row) for row in rows]
+
+
+def review_organization(organization_id, status, reviewer_id, note=None):
+    if status not in {"approved", "rejected"}:
+        raise ValueError("Invalid organization review status")
+    cursor = get_db().execute(
+        """UPDATE organizations SET status = ?, reviewed_by_user_id = ?,
+                  reviewed_at = CURRENT_TIMESTAMP, review_note = ?,
+                  updated_at = CURRENT_TIMESTAMP
+           WHERE id = ? AND status = 'pending'""",
+        (status, reviewer_id, note, organization_id),
+    )
+    get_db().commit()
+    return cursor.rowcount > 0
+
+
+def create_organization(user_id, organization):
+    db = get_db()
+    fields = (*ORGANIZATION_PROFILE_FIELDS, "verification_document_path")
+    values = [organization.get(field) for field in fields]
+    cursor = db.execute(
+        f"INSERT INTO organizations (user_id, {', '.join(fields)}) "
+        f"VALUES (?, {', '.join('?' for _ in fields)})",
+        (user_id, *values),
+    )
+    db.execute("UPDATE users SET is_organization = 1 WHERE id = ?", (user_id,))
+    db.commit()
+    return cursor.lastrowid
+
+
+def update_organization(user_id, organization):
+    db = get_db()
+    fields = ORGANIZATION_PROFILE_FIELDS
+    assignments = ", ".join(f"{field} = ?" for field in fields)
+    values = [organization.get(field) for field in fields]
+    cursor = db.execute(
+        f"UPDATE organizations SET {assignments}, updated_at = CURRENT_TIMESTAMP "
+        "WHERE user_id = ?",
+        (*values, user_id),
+    )
+    db.commit()
+    return cursor.rowcount > 0
 
 
 def upsert_google_user(google_sub, email, name, picture):
@@ -364,20 +654,6 @@ def upsert_google_user(google_sub, email, name, picture):
         "INSERT INTO users (google_sub, email, name, picture) VALUES (?, ?, ?, ?)",
         (google_sub, email, name, picture),
     )
-    db.commit()
-    return cur.lastrowid
-
-
-def get_or_create_email_user(email, name):
-    """Find or create a user from email signup. Returns the user id."""
-    db = get_db()
-    email = _normalize_email(email)
-
-    row = db.execute("SELECT id FROM users WHERE email = ?", (email,)).fetchone()
-    if row:
-        return row["id"]
-
-    cur = db.execute("INSERT INTO users (email, name) VALUES (?, ?)", (email, name))
     db.commit()
     return cur.lastrowid
 
