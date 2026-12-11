@@ -1,122 +1,178 @@
 import json
 import os
+import sqlite3
 import sys
-from dataclasses import dataclass
+import time
 from pathlib import Path
 
 import chromadb
 from dotenv import load_dotenv
-
-from sentence_transformers import SentenceTransformer
-from groq import Groq
+from langchain_voyageai import VoyageAIEmbeddings
 
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-load_dotenv()
-
-GROQ_API_KEY=os.getenv("GROQ_API_KEY")
-
-DATA_FILE = Path(__file__).resolve().parents[2] / "data" / "all_events.json"
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+DATABASE_PATH = PROJECT_ROOT / "backend" / "db" / "main.db"
+ENV_FILE = PROJECT_ROOT / ".env"
 CHROMA_PATH = Path(__file__).resolve().parent / "chroma_db"
+COLLECTION_NAME = "omni_events"
+MODEL_NAME = "voyage-4-large"
+EMBEDDING_SIZE = 1024
+MAX_TOKENS_PER_REQUEST = 8000
+SECONDS_BETWEEN_REQUESTS = 61
 
 
-@dataclass
-class SearchResult:
-    score: float
-    payload: dict
+def _decode_json(value):
+    if not value:
+        return []
+    try:
+        decoded = json.loads(value)
+    except (TypeError, ValueError):
+        return [value]
+    return decoded if isinstance(decoded, list) else [decoded]
 
 
 def create_embedding_text(event):
-    title = event.get("title", "")
-    description = event.get("description", "")
-
-    tags = ", ".join(event.get("tags") or [])
-    event_types = ", ".join(event.get("type") or [])
-    location=event.get("location",None)
-    date=event.get()
-
-    text = f"""
-    {title}
-
-    Event description: {description}
-
-    Topics: {tags}
-
-    Event categories: {event_types}
-    """
-
-    return text.strip()
-
-
-##------------connect to chromadb-------------
-client=chromadb.PersistentClient(path=str(CHROMA_PATH))
-
-print("Connected to ChromaDB!")
-
-
-## ------------create chromadb collection------------
-
-collection_name="omni_events"
-embedding_size=384
-
-# delete collection if it already exists
-if collection_name in {collection.name for collection in client.list_collections()}:
-    print(f"Deleting existing collection: {collection_name}")
-    client.delete_collection(collection_name)
-
-# Create collection
-collection=client.create_collection(
-    name=collection_name,
-    metadata={"hnsw:space": "cosine"},
-)
-
-print(f"Create collection: {collection_name}")
-print(f"Vector size: {embedding_size}")
-print("Distance: COSINE")
-
-
-### ---------------LOAD KNOWLEDGE-----------
-
-with DATA_FILE.open("r", encoding="utf-8") as event_file:
-    events=json.load(event_file)
-
-documents=[create_embedding_text(event) for event in events]
-
-print(f"Loaded {len(documents)} documents")
-# print(documents)
-
-### --------------------Create Embeddings------------------
-
-print("Loading embedding model")
-embedding_model=SentenceTransformer("all-MiniLM-L6-v2")
-print("Embedding model ready!")
-
-embeddings=embedding_model.encode(documents)
-
-print(f"Generated {len(embeddings)} embeddings")
-print(f"Embedding size: {len(embeddings[0])}")
-
-if len(embeddings[0]) != embedding_size:
-    raise ValueError(
-        f"Expected {embedding_size}-dimensional embeddings, "
-        f"but the model generated {len(embeddings[0])}"
+    """Build searchable text from the event's descriptive database fields."""
+    fields = {
+        "Title": event.get("title"),
+        "Tagline": event.get("tagline"),
+        "Description": event.get("description"),
+        "Topics": _decode_json(event.get("tags")),
+        "Categories": _decode_json(event.get("type")),
+        "Organizer": event.get("organizer"),
+        "Location": ", ".join(filter(None, (
+            event.get("venue_name"), event.get("venue_address"),
+            event.get("city"), event.get("location"),
+        ))),
+        "Dates": ", ".join(filter(None, (
+            event.get("start_date"), event.get("event_start_date"),
+            event.get("end_date"), event.get("event_end_date"),
+        ))),
+        "Participation mode": event.get("participation_mode") or event.get("presence"),
+        "Cost": " ".join(filter(None, (
+            str(event.get("cost") or ""), str(event.get("pricing_type") or ""),
+            str(event.get("currency") or ""), str(event.get("regular_price") or ""),
+        ))),
+        "Audience": event.get("audience"),
+        "Experience level": event.get("experience_level"),
+        "Skills": _decode_json(event.get("skills")),
+        "Learning outcomes": _decode_json(event.get("outcomes")),
+        "Certificate": event.get("certificate"),
+    }
+    return "\n".join(
+        f"{label}: {', '.join(map(str, value)) if isinstance(value, list) else value}"
+        for label, value in fields.items()
+        if value
     )
 
 
-### --------------upload to chromadb------------
+def _load_events():
+    """Load the same approved event rows shown by the website."""
+    with sqlite3.connect(DATABASE_PATH) as connection:
+        connection.row_factory = sqlite3.Row
+        rows = connection.execute(
+            "SELECT * FROM events "
+            "WHERE LOWER(COALESCE(review_status, 'approved')) = 'approved' "
+            "ORDER BY id"
+        ).fetchall()
 
-collection.add(
-    ids=[str(i + 1) for i in range(len(events))],
-    embeddings=[embedding.tolist() for embedding in embeddings],
-    documents=documents,
-    metadatas=[
-        {
-            "text": documents[i],
-            "event": json.dumps(events[i], ensure_ascii=False),
+    events = []
+    documents = []
+    ids = []
+    for row in rows:
+        event = dict(row)
+        event_payload = {
+            "id": event["id"],
+            "title": event.get("title"),
+            "location": event.get("location"),
+            "event_date": {
+                "start": event.get("event_start_date") or event.get("start_date"),
+                "end": event.get("event_end_date") or event.get("end_date"),
+            },
+            "registration_ends": event.get("registration_ends") or event.get("registration_deadline"),
+            "organizer": event.get("organizer"),
+            "cost": event.get("cost") or event.get("regular_price"),
+            "presence": event.get("presence") or event.get("participation_mode"),
+            "tags": _decode_json(event.get("tags")),
+            "description": event.get("description"),
+            "url_to_the_registration": event.get("url_to_the_registration"),
+            "image_url": event.get("image_url") or event.get("banner"),
+            "type": _decode_json(event.get("type")),
+            "event_url": event.get("event_url"),
+            "status": event.get("status"),
         }
-        for i in range(len(events))
-    ],
-)
+        events.append(event_payload)
+        documents.append(create_embedding_text(event))
+        ids.append(str(event["id"]))
 
-print(f"Uploaded {len(events)} documents to ChromaDB!!")
+    return events, documents, ids
+
+
+def main():
+    load_dotenv(dotenv_path=ENV_FILE)
+    voyage_api_key = os.getenv("VOYAGE_API_KEY")
+    if not voyage_api_key:
+        raise RuntimeError(f"VOYAGE_API_KEY must be set in {ENV_FILE} or the environment.")
+
+    events, documents, ids = _load_events()
+    if not events:
+        raise RuntimeError(f"No approved events found in {DATABASE_PATH}.")
+
+    print(f"Loaded {len(events)} approved events from the website database.")
+    print(f"Generating embeddings with Voyage AI model {MODEL_NAME}...")
+    embedding_model = VoyageAIEmbeddings(
+        model=MODEL_NAME,
+        voyage_api_key=voyage_api_key,
+    )
+    batches = []
+    batch = []
+    batch_tokens = 0
+    for document in documents:
+        token_count = embedding_model._client.count_tokens(
+            [document], model=MODEL_NAME
+        )
+        if batch and batch_tokens + token_count > MAX_TOKENS_PER_REQUEST:
+            batches.append(batch)
+            batch = []
+            batch_tokens = 0
+        batch.append(document)
+        batch_tokens += token_count
+    if batch:
+        batches.append(batch)
+
+    embeddings = []
+    for batch_index, batch in enumerate(batches, start=1):
+        print(f"Embedding batch {batch_index}/{len(batches)} ({len(batch)} events)...")
+        embeddings.extend(embedding_model.embed_documents(batch))
+        if batch_index < len(batches):
+            print(f"Waiting {SECONDS_BETWEEN_REQUESTS}s for Voyage AI rate limits...")
+            time.sleep(SECONDS_BETWEEN_REQUESTS)
+
+    if len(embeddings[0]) != EMBEDDING_SIZE:
+        raise ValueError(
+            f"Expected {EMBEDDING_SIZE}-dimensional vectors, got {len(embeddings[0])}."
+        )
+
+    # Keep any existing index intact until all remote embeddings have succeeded.
+    client = chromadb.PersistentClient(path=str(CHROMA_PATH))
+    if COLLECTION_NAME in {collection.name for collection in client.list_collections()}:
+        client.delete_collection(COLLECTION_NAME)
+    collection = client.create_collection(
+        name=COLLECTION_NAME,
+        metadata={"hnsw:space": "cosine", "embedding_model": MODEL_NAME},
+    )
+    collection.add(
+        ids=ids,
+        embeddings=embeddings,
+        documents=documents,
+        metadatas=[
+            {"event": json.dumps(event, ensure_ascii=False)} for event in events
+        ],
+    )
+    print(f"Saved {collection.count()} event embeddings in {CHROMA_PATH}.")
+
+
+if __name__ == "__main__":
+    main()

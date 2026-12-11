@@ -4,12 +4,12 @@ import sys
 from pathlib import Path
 
 import chromadb
-from sentence_transformers import SentenceTransformer
+from langchain_voyageai import VoyageAIEmbeddings
 
 
 CHROMA_PATH = Path(__file__).resolve().parent / "chroma_db"
 COLLECTION_NAME = "omni_events"
-MODEL_NAME = "all-MiniLM-L6-v2"
+MODEL_NAME = "voyage-4-large"
 MINIMUM_SIMILARITY = 0.4
 
 _embedding_model = None
@@ -19,7 +19,7 @@ _collection = None
 def _get_embedding_model():
     global _embedding_model
     if _embedding_model is None:
-        _embedding_model = SentenceTransformer(MODEL_NAME)
+        _embedding_model = VoyageAIEmbeddings(model=MODEL_NAME)
     return _embedding_model
 
 
@@ -38,10 +38,7 @@ def search_events(query, top_k=3):
     if top_k < 1:
         raise ValueError("top_k must be at least 1.")
 
-    query_embedding = _get_embedding_model().encode(
-        query,
-        normalize_embeddings=True,
-    ).tolist()
+    query_embedding = _get_embedding_model().embed_query(query)
     collection = _get_collection()
 
     results = collection.query(

@@ -23,6 +23,7 @@ else:
     import db
 
 load_dotenv(dotenv_path=Path(__file__).resolve().parent / ".env")
+load_dotenv(dotenv_path=Path(__file__).resolve().parent.parent / ".env")
 
 if __package__:
     from .email_service import send_html_email
