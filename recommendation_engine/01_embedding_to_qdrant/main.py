@@ -60,6 +60,28 @@ def create_embedding_text(event):
         "Skills": _decode_json(event.get("skills")),
         "Learning outcomes": _decode_json(event.get("outcomes")),
         "Certificate": event.get("certificate"),
+        "Start and end times": " ".join(filter(None, (event.get("start_time"), event.get("end_time")))),
+        "Registration deadline": event.get("registration_deadline") or event.get("registration_ends"),
+        "Venue": " ".join(filter(None, (event.get("venue_name"), event.get("venue_address"), event.get("city")))),
+        "Online platform": event.get("online_platform"),
+        "Payment instructions": event.get("payment_instructions"),
+        "Add-ons": event.get("addons_description"),
+        "Meals and accommodation": event.get("meals_accommodation"),
+        "Organizer description": event.get("organizer_description"),
+        "Eligibility": event.get("eligibility"),
+        "What to bring": event.get("bring_items"),
+        "Prerequisites": event.get("prerequisites"),
+        "Rules": event.get("rules"),
+        "Refund policy": event.get("refund_policy"),
+        "Important notes": event.get("important_notes"),
+        "FAQs": " ".join(
+            f"{question}: {answer}"
+            for question, answer in zip(
+                _decode_json(event.get("faq_question")),
+                _decode_json(event.get("faq_answer")),
+            )
+            if question or answer
+        ),
     }
     return "\n".join(
         f"{label}: {', '.join(map(str, value)) if isinstance(value, list) else value}"

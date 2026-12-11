@@ -223,6 +223,26 @@ def search_events(query, top_k=3, min_similarity=MINIMUM_SIMILARITY):
     return matches[:top_k]
 
 
+def search_event_context(event_id, query):
+    """Find the cosine match for one event's stored vector, without crossing events."""
+    collection = _get_collection()
+    stored = collection.get(ids=[str(event_id)], include=["documents", "embeddings", "metadatas"])
+    if not stored.get("ids") or (stored.get("metadatas") or [{}])[0].get("review_status") != "approved":
+        return ""
+    query_vector = _get_embedding_model().embed_query(query)
+    document_vector = stored["embeddings"][0]
+    query_norm = math.sqrt(sum(value * value for value in query_vector))
+    document_norm = math.sqrt(sum(value * value for value in document_vector))
+    score = (
+        sum(left * right for left, right in zip(query_vector, document_vector))
+        / (query_norm * document_norm)
+        if query_norm and document_norm else 0.0
+    )
+    if score < 0.1:
+        return ""
+    return json.dumps({"cosine_similarity": round(score, 4), "event_details": stored["documents"][0]}, ensure_ascii=False)
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
@@ -237,10 +257,13 @@ def main():
     )
     parser.add_argument("--top-k", type=int, default=3)
     parser.add_argument("--min-similarity", type=float, default=MINIMUM_SIMILARITY)
+    parser.add_argument("--event-context-event-id", type=int)
     args = parser.parse_args()
 
     if args.sync_event is not None:
         result = sync_event_embedding(args.sync_event, args.review_status)
+    elif args.event_context_event_id is not None:
+        result = search_event_context(args.event_context_event_id, args.query)
     else:
         result = search_events(args.query, args.top_k, args.min_similarity)
     print(json.dumps(result, ensure_ascii=False))

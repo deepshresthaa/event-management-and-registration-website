@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='general/css/components/navbar.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='general/css/events.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='general/css/event_detail.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='general/css/event_assistant.css') }}">
     {% if event.map_latitude is defined %}
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
           integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
@@ -136,10 +137,32 @@
         </div>
     </main>
 
+    <section class="event-assistant" data-event-id="{{ event.id }}" aria-label="Event assistant">
+        <div class="event-assistant__panel" id="eventAssistantPanel" hidden>
+            <header class="event-assistant__header">
+                <div class="event-assistant__avatar" aria-hidden="true">✦</div>
+                <div><strong>Event assistant</strong><span>Ask about {{ event.title }}</span></div>
+                <button class="event-assistant__close" id="eventAssistantClose" type="button" aria-label="Close assistant">×</button>
+            </header>
+            <div class="event-assistant__messages" id="eventAssistantMessages" aria-live="polite">
+                <p class="event-assistant__welcome">Hi! I can help with questions about this event. What would you like to know?</p>
+            </div>
+            <form class="event-assistant__form" id="eventAssistantForm">
+                <label class="visually-hidden" for="eventAssistantInput">Your question</label>
+                <input id="eventAssistantInput" maxlength="1000" placeholder="Ask about this event…" autocomplete="off" required>
+                <button type="submit" aria-label="Send question">Send</button>
+            </form>
+        </div>
+        <button class="event-assistant__launcher" id="eventAssistantOpen" type="button" aria-expanded="false" aria-controls="eventAssistantPanel">
+            <span class="event-assistant__launcher-icon" aria-hidden="true">✦</span><span>Ask about this event</span>
+        </button>
+    </section>
+
     {% if event.map_latitude is defined %}
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
             integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
     <script src="{{ url_for('static', filename='general/js/event_detail.js') }}"></script>
     {% endif %}
+    <script src="{{ url_for('static', filename='general/js/event_assistant.js') }}"></script>
 </body>
 </html>

@@ -214,6 +214,18 @@ def init_db():
         );
         CREATE UNIQUE INDEX IF NOT EXISTS idx_event_registrations_user
             ON event_registrations(event_id, user_id) WHERE user_id IS NOT NULL;
+
+        CREATE TABLE IF NOT EXISTS event_chat_messages (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            event_id INTEGER NOT NULL REFERENCES events(id) ON DELETE CASCADE,
+            user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,
+            chat_key TEXT NOT NULL,
+            role TEXT NOT NULL CHECK (role IN ('user', 'assistant')),
+            content TEXT NOT NULL,
+            created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+        );
+        CREATE INDEX IF NOT EXISTS idx_event_chat_history
+            ON event_chat_messages(event_id, chat_key, id);
     """)
 
     existing_columns = {
@@ -465,6 +477,24 @@ def save_event_form_schema(event_id, user_id, schema):
     )
     get_db().commit()
     return cursor.rowcount > 0
+
+
+def list_event_chat_messages(event_id, chat_key, limit=30):
+    rows = get_db().execute(
+        """SELECT role, content FROM event_chat_messages
+           WHERE event_id = ? AND chat_key = ? ORDER BY id DESC LIMIT ?""",
+        (event_id, chat_key, max(1, min(int(limit), 50))),
+    ).fetchall()
+    return [dict(row) for row in reversed(rows)]
+
+
+def add_event_chat_message(event_id, user_id, chat_key, role, content):
+    get_db().execute(
+        """INSERT INTO event_chat_messages (event_id, user_id, chat_key, role, content)
+           VALUES (?, ?, ?, ?, ?)""",
+        (event_id, user_id, chat_key, role, content),
+    )
+    get_db().commit()
 
 
 def event_registration_count(event_id):
