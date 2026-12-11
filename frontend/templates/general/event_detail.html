@@ -26,6 +26,12 @@
         <div class="event-detail-wrap">
             <a class="event-detail-back" href="{{ url_for('events') }}">← Back to events</a>
 
+            {% if event.is_pending_review %}
+            <div class="event-review-preview" role="status">
+                This event is awaiting admin review. It is not listed with public events, and registration opens after approval.
+            </div>
+            {% endif %}
+
             <header class="event-detail-hero">
                 {% if event.banner_url %}
                 <div class="event-detail-hero__image">
@@ -42,8 +48,8 @@
                         {% if event.display_mode %}<span>{{ event.display_mode }}</span>{% endif %}
                         {% if event.cost %}<span>{{ event.cost }}</span>{% endif %}
                     </div>
-                    {% if event.display_registration_url %}
-                    <a class="event-detail-register" href="{{ event.display_registration_url }}" target="_blank" rel="noopener noreferrer">Register / visit event</a>
+                    {% if event.registration_href %}
+                    <a class="event-detail-register" href="{{ event.registration_href }}" {% if not event.registration_form_schema %}target="_blank" rel="noopener noreferrer"{% endif %}>{{ event.registration_label }}</a>
                     {% endif %}
                 </div>
             </header>
@@ -121,8 +127,8 @@
                         {% if event.location %}<p>{{ event.location }}</p>{% endif %}
                         {% if event.display_organizer %}<p>Organized by {{ event.display_organizer }}</p>{% endif %}
                         {% if event.display_registration_deadline %}<p>Registration closes {{ event.display_registration_deadline }}</p>{% endif %}
-                        {% if event.display_registration_url %}
-                        <a class="event-detail-register event-detail-register--full" href="{{ event.display_registration_url }}" target="_blank" rel="noopener noreferrer">Register / visit event</a>
+                        {% if event.registration_href %}
+                        <a class="event-detail-register event-detail-register--full" href="{{ event.registration_href }}" {% if not event.registration_form_schema %}target="_blank" rel="noopener noreferrer"{% endif %}>{{ event.registration_label }}</a>
                         {% endif %}
                     </section>
                 </aside>

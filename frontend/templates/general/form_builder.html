@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registration form · {{ event.title }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='general/css/base.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='general/css/components/navbar.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='general/css/custom_form.css') }}">
+</head>
+<body>
+  {% set active_page = 'events' %}
+  {% include 'general/components/navbar.html' %}
+  <main class="cf">
+    {% include 'general/components/flash.html' %}
+    {% if form_locked %}
+      <section class="cf-card">
+        <h1 class="cf-form__title">Registration form is locked</h1>
+        <p>This form has {{ registration_count }} response{{ '' if registration_count == 1 else 's' }}. To preserve submitted answers, questions can’t be changed after the first registration.</p>
+        <p><a class="cf-btn" href="{{ url_for('event_registration_responses', event_id=event.id) }}">View responses</a></p>
+      </section>
+    {% else %}
+    <form id="builderForm" method="post" action="{{ url_for('event_registration_form', event_id=event.id) }}">
+      <input type="hidden" name="schema" id="schemaInput">
+      <div class="cf-top">
+        <a class="cf-back" href="{{ url_for('profile') }}">‹ Profile</a>
+        <div class="cf-tabs" role="tablist" aria-label="Registration form editor">
+          <button type="button" class="is-active" data-tab="edit">Questions</button>
+          <button type="button" data-tab="preview">Preview</button>
+        </div>
+        <button type="submit" class="cf-btn">Save form</button>
+      </div>
+      <p class="cf-banner cf-banner--error" id="saveError" role="alert" hidden></p>
+      <p class="cf-banner cf-banner--info">For event: {{ event.title }}. Add questions for the information you need from participants.</p>
+      <div id="editPane">
+        <section class="cf-card cf-card--title">
+          <input class="cf-title" id="formTitle" placeholder="Form title" maxlength="150" aria-label="Form title"
+                 value="Registration for {{ event.title }}">
+          <div class="cf-rte" data-rte id="descRte"></div>
+        </section>
+        <div id="qList"></div>
+        <button type="button" class="cf-add" id="addQ">+ Add question</button>
+        <section class="cf-card">
+          <h2>After someone submits</h2>
+          <textarea class="cf-input" id="formConfirm" rows="2" maxlength="300" aria-label="Confirmation message"></textarea>
+        </section>
+      </div>
+      <div id="previewPane" hidden></div>
+    </form>
+    {% endif %}
+  </main>
+  {% if not form_locked %}
+  <script type="application/json" id="initialSchema">{{ form_schema|tojson }}</script>
+  <script src="{{ url_for('static', filename='general/js/form_renderer.js') }}"></script>
+  <script src="{{ url_for('static', filename='general/js/form_builder.js') }}"></script>
+  {% endif %}
+</body>
+</html>

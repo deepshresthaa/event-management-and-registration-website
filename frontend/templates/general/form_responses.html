@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registration responses · {{ event.title }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='general/css/base.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='general/css/components/navbar.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='general/css/custom_form.css') }}">
+</head>
+<body>
+  {% set active_page = 'events' %}
+  {% include 'general/components/navbar.html' %}
+  <main class="cf cf--wide">
+    <div class="cf-top">
+      <a class="cf-back" href="{{ url_for('profile') }}">‹ Profile</a>
+      <div class="cf-tabs" role="tablist" aria-label="Registration responses">
+        <button type="button" class="is-active" data-view="summary">Summary</button>
+        <button type="button" data-view="table">Responses</button>
+      </div>
+      <button type="button" class="cf-btn cf-btn--light" id="exportCsv">Export CSV</button>
+    </div>
+    <div class="cf-stats">
+      <div class="cf-stat"><span>Responses</span><strong id="respCount">0</strong></div>
+      <div class="cf-stat"><span>Event</span><strong style="font-size:1rem">{{ event.title }}</strong></div>
+    </div>
+    <div id="summaryView"></div>
+    <div id="tableView" hidden></div>
+  </main>
+  <script type="application/json" id="respData">{{ payload|tojson }}</script>
+  <script src="{{ url_for('static', filename='general/js/form_renderer.js') }}"></script>
+  <script src="{{ url_for('static', filename='general/js/form_responses.js') }}"></script>
+</body>
+</html>

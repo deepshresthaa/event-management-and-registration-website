@@ -46,6 +46,7 @@ CREATE_EVENT_COLUMNS = {
     "payment_instructions": "TEXT",
     "addons_description": "TEXT",
     "registration_url": "TEXT",
+    "registration_form_schema": "TEXT",
     "max_capacity": "INTEGER",
     "certificate": "TEXT",
     "meals_accommodation": "TEXT",
@@ -201,6 +202,18 @@ def init_db():
             attempts INTEGER NOT NULL DEFAULT 0,
             created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
         );
+
+        CREATE TABLE IF NOT EXISTS event_registrations (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            event_id INTEGER NOT NULL REFERENCES events(id) ON DELETE CASCADE,
+            user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+            respondent_name TEXT,
+            respondent_email TEXT,
+            answers TEXT NOT NULL,
+            created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+        );
+        CREATE UNIQUE INDEX IF NOT EXISTS idx_event_registrations_user
+            ON event_registrations(event_id, user_id) WHERE user_id IS NOT NULL;
     """)
 
     existing_columns = {
@@ -385,12 +398,27 @@ def insert_event(event):
     return cursor.lastrowid
 
 
-def get_event_details(event_id):
-    """Return one complete event row, decoding values stored as JSON text."""
-    row = get_db().execute(
-        "SELECT * FROM events WHERE id = ? AND LOWER(COALESCE(review_status, 'approved')) = 'approved'",
-        (event_id,),
-    ).fetchone()
+def get_event_details(event_id, preview_user_id=None, include_pending=False):
+    """Return an approved event, a public pending detail, or its owner's preview."""
+    if include_pending:
+        row = get_db().execute(
+            """SELECT * FROM events WHERE id = ? AND
+                   LOWER(COALESCE(review_status, 'approved')) IN ('approved', 'pending')""",
+            (event_id,),
+        ).fetchone()
+    elif preview_user_id is None:
+        row = get_db().execute(
+            "SELECT * FROM events WHERE id = ? AND LOWER(COALESCE(review_status, 'approved')) = 'approved'",
+            (event_id,),
+        ).fetchone()
+    else:
+        row = get_db().execute(
+            """SELECT * FROM events WHERE id = ? AND (
+                   LOWER(COALESCE(review_status, 'approved')) = 'approved'
+                   OR (submitted_by_user_id = ? AND LOWER(COALESCE(review_status, 'approved')) = 'pending')
+               )""",
+            (event_id, preview_user_id),
+        ).fetchone()
     if row is None:
         return None
 
@@ -411,7 +439,91 @@ def get_event_details(event_id):
         for question, answer in zip(event["faq_question"], event["faq_answer"])
         if question or answer
     ]
+    try:
+        event["registration_form_schema"] = (
+            json.loads(event["registration_form_schema"])
+            if event.get("registration_form_schema") else None
+        )
+    except (TypeError, ValueError):
+        event["registration_form_schema"] = None
     return event
+
+
+def get_owned_event(event_id, user_id):
+    row = get_db().execute(
+        "SELECT * FROM events WHERE id = ? AND submitted_by_user_id = ?",
+        (event_id, user_id),
+    ).fetchone()
+    return dict(row) if row else None
+
+
+def save_event_form_schema(event_id, user_id, schema):
+    cursor = get_db().execute(
+        """UPDATE events SET registration_form_schema = ?
+           WHERE id = ? AND submitted_by_user_id = ?""",
+        (json.dumps(schema, ensure_ascii=False), event_id, user_id),
+    )
+    get_db().commit()
+    return cursor.rowcount > 0
+
+
+def event_registration_count(event_id):
+    return get_db().execute(
+        "SELECT COUNT(*) FROM event_registrations WHERE event_id = ?", (event_id,)
+    ).fetchone()[0]
+
+
+def user_has_event_registration(event_id, user_id):
+    if user_id is None:
+        return False
+    return get_db().execute(
+        "SELECT 1 FROM event_registrations WHERE event_id = ? AND user_id = ?",
+        (event_id, user_id),
+    ).fetchone() is not None
+
+
+def list_user_event_registrations(user_id):
+    rows = get_db().execute(
+        """SELECT r.id AS registration_id, r.created_at AS registered_at,
+                  e.id AS event_id, e.title, e.event_start_date, e.event_end_date,
+                  e.location, e.image_url, e.presence
+           FROM event_registrations r
+           JOIN events e ON e.id = r.event_id
+           WHERE r.user_id = ?
+           ORDER BY e.event_start_date ASC, r.created_at DESC""",
+        (user_id,),
+    ).fetchall()
+    return [dict(row) for row in rows]
+
+
+def insert_event_registration(event_id, user_id, name, email, answers):
+    cursor = get_db().execute(
+        """INSERT INTO event_registrations
+               (event_id, user_id, respondent_name, respondent_email, answers)
+           VALUES (?, ?, ?, ?, ?)""",
+        (event_id, user_id, name, email, json.dumps(answers, ensure_ascii=False)),
+    )
+    get_db().commit()
+    return cursor.lastrowid
+
+
+def list_event_registrations(event_id):
+    rows = get_db().execute(
+        """SELECT id, respondent_name AS name, respondent_email AS email,
+                  answers, created_at
+           FROM event_registrations WHERE event_id = ?
+           ORDER BY created_at DESC, id DESC""",
+        (event_id,),
+    ).fetchall()
+    responses = []
+    for row in rows:
+        response = dict(row)
+        try:
+            response["answers"] = json.loads(response["answers"])
+        except (TypeError, ValueError):
+            response["answers"] = {}
+        responses.append(response)
+    return responses
 
 
 def list_pending_events():
@@ -427,6 +539,7 @@ def list_pending_events():
 def list_user_event_submissions(user_id):
     rows = get_db().execute(
         """SELECT id, title, event_start_date, location, review_status, review_note,
+                  registration_form_schema,
                   created_at, reviewed_at
            FROM events WHERE submitted_by_user_id = ?
            ORDER BY created_at DESC, id DESC""",

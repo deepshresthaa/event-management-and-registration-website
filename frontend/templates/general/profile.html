@@ -20,7 +20,9 @@
           {% if current_user.picture %}
           <img src="{{ current_user.picture }}" alt="" referrerpolicy="no-referrer">
           {% else %}
-          {{ (current_user.name or current_user.email or '?')[0] | upper }}
+          {% set avatar_name = current_user.name or current_user.email or '?' %}
+          {% set avatar_parts = avatar_name.split() %}
+          {% if avatar_parts|length > 1 %}{{ (avatar_parts[0][0] ~ avatar_parts[-1][0]) | upper }}{% else %}{{ avatar_name[:2] | upper }}{% endif %}
           {% endif %}
         </div>
         <div>
@@ -28,7 +30,6 @@
           <h1>{{ current_user.name or current_user.email }}</h1>
         </div>
         <div class="actions">
-          <button class="btn" id="share-profile" type="button">Share</button>
           <form action="/logout" method="post" style="display:contents">
             <button type="submit" class="btn logout">Log out</button>
           </form>
@@ -137,6 +138,12 @@
                   </div>
                   <p>{{ submission.event_start_date or 'Date not set' }}{% if submission.location %} · {{ submission.location }}{% endif %}</p>
                   {% if submission.review_note %}<p class="review-note">Admin note: {{ submission.review_note }}</p>{% endif %}
+                  <div class="submission-actions">
+                    <a href="{{ url_for('event_registration_form', event_id=submission.id) }}">Build / edit registration form</a>
+                    {% if submission.registration_form_schema %}
+                    <a href="{{ url_for('event_registration_responses', event_id=submission.id) }}">View responses</a>
+                    {% endif %}
+                  </div>
                 </article>
                 {% endfor %}
               </div>
@@ -145,32 +152,41 @@
             {% endif %}
           </article>
         </div>
+
+        <section class="profile-registrations" aria-labelledby="registration-history-title">
+          <header class="profile-reviews__heading">
+            <p class="eyebrow">Your events</p>
+            <h2 id="registration-history-title">Your registrations</h2>
+            <p>Events you have registered for, grouped by when they take place.</p>
+          </header>
+          {% if registration_groups.upcoming or registration_groups.ongoing or registration_groups.past %}
+          <div class="profile-registration-groups">
+            {% for key, label in [('upcoming', 'Upcoming'), ('ongoing', 'Ongoing'), ('past', 'Past')] %}
+              {% if registration_groups[key] %}
+              <section class="card profile-registration-group">
+                <h3>{{ label }}</h3>
+                <ul>
+                  {% for registration in registration_groups[key] %}
+                  <li>
+                    <a href="{{ url_for('event_detail', event_id=registration.event_id) }}">{{ registration.title }}</a>
+                    <span>{{ registration.event_start_date }}{% if registration.location %} · {{ registration.location }}{% endif %}</span>
+                  </li>
+                  {% endfor %}
+                </ul>
+              </section>
+              {% endif %}
+            {% endfor %}
+          </div>
+          {% else %}
+          <article class="card profile-registration-empty">
+            <p>You haven’t registered for any events yet.</p>
+            <a href="{{ url_for('events') }}">Browse events</a>
+          </article>
+          {% endif %}
+        </section>
       </section>
     </main>
   </div>
 
-  <script>
-    const shareButton = document.getElementById("share-profile");
-    shareButton.addEventListener("click", async () => {
-      const shareData = {
-        title: document.title,
-        text: `Check out ${document.querySelector(".head h1").textContent}'s EventHub profile`,
-        url: window.location.href
-      };
-      try {
-        if (navigator.share) {
-          await navigator.share(shareData);
-        } else if (navigator.clipboard?.writeText) {
-          await navigator.clipboard.writeText(shareData.url);
-          shareButton.textContent = "Link copied!";
-          setTimeout(() => { shareButton.textContent = "Share"; }, 2000);
-        } else {
-          window.prompt("Copy this profile link:", shareData.url);
-        }
-      } catch (error) {
-        if (error.name !== "AbortError") window.prompt("Copy this profile link:", shareData.url);
-      }
-    });
-  </script>
 </body>
 </html>

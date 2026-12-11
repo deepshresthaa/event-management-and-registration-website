@@ -113,6 +113,18 @@ main{padding:48px 0 80px;display:grid;grid-template-columns:320px 1fr;gap:40px}
 .submission-review-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .submission-review-heading h4{font-size:16px;overflow-wrap:anywhere}
 .submission-review-item>p{margin-top:5px;color:var(--ink-soft);font-size:14px}
+.submission-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font-size:13px;font-weight:600}
+.submission-actions a{color:var(--accent-dark);text-decoration:underline;text-underline-offset:2px}
+.profile-registrations{margin-top:34px}
+.profile-registration-groups{display:grid;gap:14px}
+.profile-registration-group h3{margin-bottom:12px}
+.profile-registration-group ul{display:grid;gap:12px;list-style:none;padding:0}
+.profile-registration-group li{display:grid;gap:3px;padding-top:10px;border-top:1px solid var(--border)}
+.profile-registration-group li:first-child{padding-top:0;border-top:0}
+.profile-registration-group li a{font-weight:650}
+.profile-registration-group li span{color:var(--ink-soft);font-size:13px}
+.profile-registration-empty{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.profile-registration-empty a{color:var(--accent-dark);font-weight:600;text-decoration:underline;text-underline-offset:2px}
 .review-badge{flex:0 0 auto;padding:5px 10px;border-radius:999px;background:var(--cream-deep);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
 .review-badge--pending{color:#805c13;background:#fff2cd}.review-badge--approved{color:#285b32;background:#e4f1e5}.review-badge--rejected{color:#8b321e;background:#f8e6e0}
 .profile-reviews__heading{margin:0 0 18px}

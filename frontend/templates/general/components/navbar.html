@@ -53,12 +53,57 @@
             {% if current_user.picture %}
               <img src="{{ current_user.picture }}" alt="" referrerpolicy="no-referrer">
             {% else %}
-              {{ (current_user.name or current_user.email or '?')[0] | upper }}
+              {% set avatar_name = current_user.name or current_user.email or '?' %}
+              {% set avatar_parts = avatar_name.split() %}
+              {% if avatar_parts|length > 1 %}{{ (avatar_parts[0][0] ~ avatar_parts[-1][0]) | upper }}{% else %}{{ avatar_name[:2] | upper }}{% endif %}
             {% endif %}
           </span>
         </a>
       {% endif %}
     </div>
 
+    <button class="navbar__mobile-toggle" id="navbar-menu-toggle" type="button"
+            aria-label="Open navigation menu" aria-expanded="false" aria-controls="navbar-mobile-menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16"></path>
+      </svg>
+    </button>
+
+  </div>
+
+  <div class="navbar__mobile-menu" id="navbar-mobile-menu" hidden>
+    <nav class="navbar__mobile-links" aria-label="Mobile main navigation">
+      <a href="/recommendation" class="navbar__link {% if active_page == 'recommended' %}is-active{% endif %}">Recommended</a>
+      <a href="/upcoming" class="navbar__link {% if active_page == 'upcoming' %}is-active{% endif %}">Upcoming</a>
+      <a href="/events" class="navbar__link {% if active_page == 'events' %}is-active{% endif %}">Events</a>
+      {% if current_user and current_user.is_admin %}<a href="/admin" class="navbar__link">Admin review</a>{% endif %}
+    </nav>
+    <div class="navbar__mobile-actions">
+      {% if not current_user %}<a href="/signin" class="btn btn--solid">Sign in</a>{% endif %}
+      {% if current_user and current_user.is_organizer %}
+        <a href="/create-event" class="btn btn--solid">Create event</a>
+      {% endif %}
+      {% if current_user and current_user.is_organizer %}
+        <a href="/profile" class="btn navbar__organizer navbar__organizer--verified">You are an Organizer</a>
+      {% elif current_user and current_user.is_organization %}
+        <a href="/profile" class="btn btn--solid navbar__organizer">Organization application</a>
+      {% else %}
+        <a href="/become-organizer" class="btn btn--solid navbar__organizer">Become an Organizer</a>
+      {% endif %}
+      {% if current_user %}
+        <a href="/profile" class="profile-btn" aria-label="Go to your profile">
+          <span class="profile-btn__avatar">
+            {% if current_user.picture %}
+              <img src="{{ current_user.picture }}" alt="" referrerpolicy="no-referrer">
+            {% else %}
+              {% set avatar_name = current_user.name or current_user.email or '?' %}
+              {% set avatar_parts = avatar_name.split() %}
+              {% if avatar_parts|length > 1 %}{{ (avatar_parts[0][0] ~ avatar_parts[-1][0]) | upper }}{% else %}{{ avatar_name[:2] | upper }}{% endif %}
+            {% endif %}
+          </span>
+        </a>
+      {% endif %}
+    </div>
   </div>
 </header>
+<script src="{{ url_for('static', filename='general/js/navbar.js') }}" defer></script>

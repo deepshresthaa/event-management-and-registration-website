@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Register · {{ event.title }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='general/css/base.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='general/css/components/navbar.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='general/css/custom_form.css') }}">
+</head>
+<body>
+  {% set active_page = 'events' %}
+  {% include 'general/components/navbar.html' %}
+  <main class="cf">
+    <a class="cf-back" href="{{ url_for('event_detail', event_id=event.id) }}">‹ Back to event</a>
+    <p class="muted" style="margin:14px 0 18px">{{ event.title }} · {{ event.start_date or event.event_start_date }}</p>
+    {% if preview_only %}
+      <p class="cf-banner cf-banner--info">Preview only: participants can register after the event is approved.</p>
+      <script type="application/json" id="formSchema">{{ form_schema|tojson }}</script>
+      <div id="formRoot"></div>
+      <script src="{{ url_for('static', filename='general/js/form_renderer.js') }}"></script>
+      <script>
+        CustomForm.render(document.getElementById("formRoot"),
+          JSON.parse(document.getElementById("formSchema").textContent), { preview: true });
+      </script>
+    {% elif already_registered %}
+      <p class="cf-banner cf-banner--info">You are already registered for this event.</p>
+    {% elif registration_closed %}
+      <p class="cf-banner cf-banner--error">Registration for this event is closed.</p>
+    {% else %}
+      <div id="formRoot"></div>
+      <script type="application/json" id="formSchema">{{ form_schema|tojson }}</script>
+      <script src="{{ url_for('static', filename='general/js/form_renderer.js') }}"></script>
+      <script>
+        CustomForm.render(
+          document.getElementById("formRoot"),
+          JSON.parse(document.getElementById("formSchema").textContent),
+          { action: "{{ url_for('submit_event_registration', event_id=event.id) }}", submitLabel: "Register" }
+        );
+      </script>
+    {% endif %}
+  </main>
+</body>
+</html>

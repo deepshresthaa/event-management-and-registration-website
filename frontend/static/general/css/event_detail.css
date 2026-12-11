@@ -54,3 +54,13 @@
   .event-detail-map { height: 270px; }
   .event-detail-uber-button { margin-left: 0; }
 }
+.event-review-preview {
+  margin: 18px 0;
+  padding: 13px 16px;
+  border: 1px solid #e4c777;
+  border-radius: 12px;
+  background: #fff5d8;
+  color: #6d5313;
+  font-size: .92rem;
+}
+

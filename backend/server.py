@@ -6,6 +6,8 @@ import os
 import subprocess
 import re
 import uuid
+from html import escape
+from html.parser import HTMLParser
 from datetime import date, datetime, time, timedelta, timezone
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
@@ -43,7 +45,14 @@ ADMIN_EMAILS = {
     for email in os.getenv("ADMIN_EMAILS", "").split(",")
     if email.strip()
 }
+from werkzeug.middleware.proxy_fix import ProxyFix
 
+app.wsgi_app = ProxyFix(
+    app.wsgi_app,
+    x_for=1,
+    x_proto=1,
+    x_host=1
+)
 # Database: create tables on startup, close the connection after each request
 db.init_db()
 app.teardown_appcontext(db.close_db)
@@ -175,6 +184,13 @@ def log_in(user_id):
 def after_login_redirect(user_id):
     """New users pick preferences first; returning users go home."""
     return redirect("/" if db.get_preferences(user_id) else "/preferences")
+
+
+def _safe_local_next(value):
+    if not value or not isinstance(value, str) or not value.startswith("/") or value.startswith("//"):
+        return None
+    parsed = urlsplit(value)
+    return value if not parsed.scheme and not parsed.netloc else None
 
 
 @app.context_processor
@@ -374,7 +390,7 @@ def _collect_event_submission():
     for name in (
         "title", "tagline", "description", "start_date", "end_date", "start_time",
         "end_time", "registration_deadline", "participation_mode",
-        "pricing_type", "registration_url", "certificate", "organizer_name",
+        "pricing_type", "certificate", "organizer_name",
         "organizer_type", "organizer_description", "official_email", "experience_level",
     ):
         if not event.get(name):
@@ -602,7 +618,7 @@ def create_event():
                 "presence": mode,
                 "tags": event["tags"],
                 "type": event["categories"],
-                "url_to_the_registration": event["registration_url"],
+                "url_to_the_registration": None,
                 "event_url": None,
                 "status": "upcoming",
                 "review_status": "pending",
@@ -618,8 +634,8 @@ def create_event():
             flash("We couldn't save the event. Please try again.", "error")
             return redirect("/create-event")
 
-        flash(f"Event submitted for admin review (ID {event_id}).", "success")
-        return redirect("/profile")
+        flash(f"Event submitted for admin review (ID {event_id}). Build its registration form below.", "success")
+        return redirect(url_for("event_registration_form", event_id=event_id))
     return render_template("general/create_event.html")
 
 @app.route("/profile")
@@ -627,12 +643,28 @@ def profile():
     user = current_user()
     if user is None:
         return redirect("/signin")
+    registration_groups = {"upcoming": [], "ongoing": [], "past": []}
+    today = date.today()
+    for registration in db.list_user_event_registrations(user["id"]):
+        try:
+            start = date.fromisoformat((registration.get("event_start_date") or "")[:10])
+            end = date.fromisoformat((registration.get("event_end_date") or "")[:10])
+        except ValueError:
+            registration_groups["upcoming"].append(registration)
+            continue
+        if start > today:
+            registration_groups["upcoming"].append(registration)
+        elif end < today:
+            registration_groups["past"].append(registration)
+        else:
+            registration_groups["ongoing"].append(registration)
     return render_template(
         "general/profile.html",
         user=user,
         preferences=db.get_preferences(user["id"]),
         organization=db.get_organization(user["id"]),
         event_submissions=db.list_user_event_submissions(user["id"]),
+        registration_groups=registration_groups,
     )
 
 
@@ -1034,17 +1066,402 @@ def _event_detail_sections(event):
 
 @app.route("/events/<int:event_id>")
 def event_detail(event_id):
-    event = db.get_event_details(event_id)
+    user = current_user()
+    event = db.get_event_details(
+        event_id,
+        preview_user_id=user["id"] if user else None,
+        include_pending=True,
+    )
     if event is None:
         abort(404)
+    event["is_pending_review"] = (event.get("review_status") or "approved").lower() == "pending"
+    event["is_event_owner"] = bool(user and event.get("submitted_by_user_id") == user["id"])
+    if event["is_pending_review"]:
+        event["registration_href"] = (
+            url_for("event_register", event_id=event_id)
+            if event.get("registration_form_schema") and event["is_event_owner"] else None
+        )
+        event["registration_label"] = "Preview registration form"
+    elif event.get("registration_form_schema"):
+        event["registration_href"] = url_for("event_register", event_id=event_id)
+        event["registration_label"] = "Register"
+    else:
+        event["registration_href"] = event.get("display_registration_url")
+        event["registration_label"] = "Register / visit event"
     event = _event_detail_sections(event)
     return render_template("general/event_detail.html", event=event)
+
+
+FORM_QUESTION_TYPES = {"short", "paragraph", "radio", "checkbox", "dropdown", "scale", "date", "time"}
+FORM_CHOICE_TYPES = {"radio", "checkbox", "dropdown"}
+FORM_ALLOWED_HTML = {"b", "strong", "i", "em", "u", "a", "br", "p", "div", "span", "ul", "ol", "li"}
+
+
+class _FormMarkupSanitizer(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.output = []
+
+    def handle_starttag(self, tag, attrs):
+        tag = tag.lower()
+        if tag not in FORM_ALLOWED_HTML:
+            return
+        if tag == "a":
+            href = dict(attrs).get("href", "").strip()
+            parsed = urlsplit(href)
+            safe_href = (
+                href if parsed.scheme in {"http", "https"} and parsed.netloc
+                else href if parsed.scheme == "mailto" and parsed.path
+                else ""
+            )
+            if safe_href:
+                self.output.append(
+                    f'<a href="{escape(safe_href, quote=True)}" target="_blank" rel="noopener noreferrer">'
+                )
+            else:
+                self.output.append("<a>")
+        elif tag == "br":
+            self.output.append("<br>")
+        else:
+            self.output.append(f"<{tag}>")
+
+    def handle_endtag(self, tag):
+        tag = tag.lower()
+        if tag in FORM_ALLOWED_HTML and tag != "br":
+            self.output.append(f"</{tag}>")
+
+    def handle_data(self, data):
+        self.output.append(escape(data))
+
+    def html(self):
+        return "".join(self.output)
+
+
+def _sanitize_form_html(value):
+    sanitizer = _FormMarkupSanitizer()
+    sanitizer.feed(value or "")
+    return sanitizer.html()
+
+
+def _validate_form_schema(raw_schema):
+    if not isinstance(raw_schema, dict) or raw_schema.get("version") != 1:
+        raise ValueError("The form format is invalid. Please reload the builder and try again.")
+    title = raw_schema.get("title")
+    if not isinstance(title, str) or not title.strip() or len(title.strip()) > 150:
+        raise ValueError("Give the registration form a title of 150 characters or fewer.")
+    questions = raw_schema.get("questions")
+    if not isinstance(questions, list) or not 1 <= len(questions) <= 50:
+        raise ValueError("Add between 1 and 50 registration questions.")
+
+    clean_questions = []
+    seen_ids = set()
+    for index, question in enumerate(questions, start=1):
+        if not isinstance(question, dict):
+            raise ValueError(f"Question {index} is invalid.")
+        question_id = question.get("id")
+        if not isinstance(question_id, str) or not re.fullmatch(r"q[a-zA-Z0-9_-]{3,40}", question_id):
+            raise ValueError(f"Question {index} has an invalid identifier.")
+        if question_id in seen_ids:
+            raise ValueError("Question identifiers must be unique.")
+        seen_ids.add(question_id)
+        question_type = question.get("type")
+        if not isinstance(question_type, str) or question_type not in FORM_QUESTION_TYPES:
+            raise ValueError(f"Question {index} has an unsupported type.")
+        question_title = question.get("title")
+        if not isinstance(question_title, str) or not question_title.strip() or len(question_title.strip()) > 300:
+            raise ValueError(f"Question {index} needs a title of 300 characters or fewer.")
+        description = question.get("description", "")
+        if not isinstance(description, str) or len(description) > 5000:
+            raise ValueError(f"Question {index} description is too long.")
+        required = question.get("required", False)
+        if not isinstance(required, bool):
+            raise ValueError(f"Question {index} has invalid required settings.")
+
+        clean = {
+            "id": question_id,
+            "type": question_type,
+            "title": question_title.strip(),
+            "description": _sanitize_form_html(description),
+            "required": required,
+        }
+        if question_type in FORM_CHOICE_TYPES:
+            options = question.get("options")
+            if not isinstance(options, list) or not 1 <= len(options) <= 30:
+                raise ValueError(f"Question {index} needs between 1 and 30 answer options.")
+            clean_options = []
+            for option in options:
+                if not isinstance(option, str) or not option.strip() or len(option.strip()) > 200:
+                    raise ValueError(f"Question {index} contains an invalid answer option.")
+                clean_options.append(option.strip())
+            if len({option.casefold() for option in clean_options}) != len(clean_options):
+                raise ValueError(f"Question {index} contains duplicate answer options.")
+            clean["options"] = clean_options
+            clean["other"] = bool(question.get("other")) and question_type != "dropdown"
+        elif question_type == "scale":
+            minimum, maximum = question.get("min"), question.get("max")
+            if (not isinstance(minimum, int) or isinstance(minimum, bool) or
+                    not isinstance(maximum, int) or isinstance(maximum, bool) or
+                    minimum < 0 or maximum > 10 or maximum <= minimum):
+                raise ValueError(f"Question {index} has an invalid scale range.")
+            clean.update({
+                "min": minimum,
+                "max": maximum,
+                "minLabel": str(question.get("minLabel") or "")[:60],
+                "maxLabel": str(question.get("maxLabel") or "")[:60],
+            })
+        clean_questions.append(clean)
+
+    form_description = raw_schema.get("description", "")
+    confirmation = raw_schema.get("confirmation", "")
+    if not isinstance(form_description, str) or len(form_description) > 10000:
+        raise ValueError("The form description is too long.")
+    if not isinstance(confirmation, str) or len(confirmation) > 300:
+        raise ValueError("The confirmation message must be 300 characters or fewer.")
+    return {
+        "version": 1,
+        "title": title.strip(),
+        "description": _sanitize_form_html(form_description),
+        "confirmation": confirmation.strip(),
+        "questions": clean_questions,
+    }
+
+
+def _validate_registration_answers(schema, answers):
+    if not isinstance(answers, dict):
+        raise ValueError("Your answers could not be read. Please try again.")
+    question_ids = {question["id"] for question in schema["questions"]}
+    if set(answers) - question_ids:
+        raise ValueError("The form changed. Reload it and try again.")
+
+    cleaned = {}
+    for question in schema["questions"]:
+        question_id = question["id"]
+        question_type = question["type"]
+        value = answers.get(question_id)
+        if value in (None, "") or value == []:
+            if question["required"]:
+                raise ValueError(f"{question['title']} is required.")
+            cleaned[question_id] = None
+            continue
+
+        options = question.get("options", [])
+        allow_other = question.get("other", False)
+        def valid_option(item):
+            return item in options or (
+                allow_other and isinstance(item, str) and
+                item.startswith("Other: ") and 7 < len(item) <= 207
+            )
+
+        if question_type in {"short", "paragraph"}:
+            limit = 500 if question_type == "short" else 5000
+            if not isinstance(value, str) or len(value) > limit:
+                raise ValueError(f"{question['title']} has an invalid answer.")
+            value = value.strip()
+            if (question_type == "short" and
+                    question["title"].strip().casefold() in {"email", "email address", "your email"} and
+                    value and not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", value)):
+                raise ValueError("Enter a valid email address.")
+            cleaned[question_id] = value or None
+        elif question_type == "radio":
+            if not valid_option(value):
+                raise ValueError(f"Choose a valid answer for {question['title']}.")
+            cleaned[question_id] = value
+        elif question_type == "checkbox":
+            if (not isinstance(value, list) or len(value) > len(options) + int(allow_other) or
+                    any(not valid_option(item) for item in value) or len(set(value)) != len(value)):
+                raise ValueError(f"Choose valid answers for {question['title']}.")
+            cleaned[question_id] = value or None
+        elif question_type == "dropdown":
+            if value not in options:
+                raise ValueError(f"Choose a valid answer for {question['title']}.")
+            cleaned[question_id] = value
+        elif question_type == "scale":
+            if not isinstance(value, int) or isinstance(value, bool) or not question["min"] <= value <= question["max"]:
+                raise ValueError(f"Choose a valid value for {question['title']}.")
+            cleaned[question_id] = value
+        elif question_type == "date":
+            try:
+                cleaned[question_id] = date.fromisoformat(value).isoformat() if isinstance(value, str) else None
+            except ValueError:
+                raise ValueError(f"Enter a valid date for {question['title']}.")
+            if cleaned[question_id] is None:
+                raise ValueError(f"Enter a valid date for {question['title']}.")
+        elif question_type == "time":
+            try:
+                cleaned[question_id] = time.fromisoformat(value).isoformat(timespec="minutes") if isinstance(value, str) else None
+            except ValueError:
+                raise ValueError(f"Enter a valid time for {question['title']}.")
+            if cleaned[question_id] is None:
+                raise ValueError(f"Enter a valid time for {question['title']}.")
+    return cleaned
+
+
+def _registration_closed(event):
+    deadline_value = event.get("registration_deadline") or event.get("registration_ends")
+    if deadline_value:
+        try:
+            deadline = datetime.fromisoformat(deadline_value)
+            now = datetime.now(deadline.tzinfo) if deadline.tzinfo else datetime.now()
+            if now >= deadline:
+                return True
+        except (TypeError, ValueError):
+            pass
+    capacity = event.get("max_capacity")
+    return bool(capacity and db.event_registration_count(event["id"]) >= capacity)
+
+
+def _answer_for_contact(schema, answers, kind):
+    candidates = {"name": {"name", "full name", "your name"}, "email": {"email", "email address", "your email"}}
+    for question in schema["questions"]:
+        if question["title"].strip().casefold() in candidates[kind]:
+            value = answers.get(question["id"])
+            return value if isinstance(value, str) else None
+    return None
+
+
+@app.route("/events/<int:event_id>/registration-form", methods=["GET", "POST"])
+def event_registration_form(event_id):
+    user = current_user()
+    if user is None:
+        return redirect("/signin")
+    if not user.get("is_organizer"):
+        abort(403)
+    event = db.get_owned_event(event_id, user["id"])
+    if event is None:
+        abort(404)
+
+    registration_count = db.event_registration_count(event_id)
+    if request.method == "POST":
+        if registration_count:
+            flash("This form can’t be changed after participants have registered.", "error")
+            return redirect(url_for("event_registration_form", event_id=event_id))
+        try:
+            schema = _validate_form_schema(json.loads(request.form.get("schema", "")))
+        except (ValueError, json.JSONDecodeError) as error:
+            flash(str(error) or "The form is invalid. Please review it and try again.", "error")
+            return redirect(url_for("event_registration_form", event_id=event_id))
+        db.save_event_form_schema(event_id, user["id"], schema)
+        flash("Registration form saved.", "success")
+        return redirect(url_for("event_registration_form", event_id=event_id))
+
+    try:
+        schema = json.loads(event.get("registration_form_schema") or "null")
+    except (TypeError, ValueError):
+        schema = None
+    if not schema:
+        schema = {
+            "version": 1,
+            "title": f"Registration for {event['title']}",
+            "description": "",
+            "confirmation": "Thank you! Your response has been recorded.",
+            "questions": [],
+        }
+    return render_template(
+        "general/form_builder.html",
+        event=event,
+        form_schema=schema,
+        form_locked=registration_count > 0,
+        registration_count=registration_count,
+    )
+
+
+@app.route("/events/<int:event_id>/register", methods=["GET"])
+def event_register(event_id):
+    user = current_user()
+    if user is None:
+        return redirect(url_for("signin", next=url_for("event_register", event_id=event_id)))
+    event = db.get_event_details(
+        event_id,
+        preview_user_id=user["id"],
+    )
+    if event is None or not event.get("registration_form_schema"):
+        abort(404)
+    preview_only = (event.get("review_status") or "approved").lower() == "pending"
+    return render_template(
+        "general/event_register.html",
+        event=event,
+        form_schema=event["registration_form_schema"],
+        already_registered=db.user_has_event_registration(event_id, user["id"]),
+        registration_closed=preview_only or _registration_closed(event),
+        preview_only=preview_only,
+    )
+
+
+@app.route("/events/<int:event_id>/register/submit", methods=["POST"])
+def submit_event_registration(event_id):
+    user = current_user()
+    if user is None:
+        return jsonify({
+            "error": "Sign in to register for this event.",
+            "redirect": url_for("signin", next=url_for("event_register", event_id=event_id)),
+        }), 401
+    event = db.get_event_details(event_id)
+    if event is None or not event.get("registration_form_schema"):
+        return jsonify({"error": "Registration is not available for this event."}), 404
+    if db.user_has_event_registration(event_id, user["id"]):
+        return jsonify({"error": "You are already registered for this event."}), 409
+    if _registration_closed(event):
+        return jsonify({"error": "Registration for this event is closed."}), 400
+
+    payload = request.get_json(silent=True)
+    if not isinstance(payload, dict):
+        return jsonify({"error": "Your answers could not be read. Please try again."}), 400
+    try:
+        answers = _validate_registration_answers(
+            event["registration_form_schema"], payload.get("answers")
+        )
+    except ValueError as error:
+        return jsonify({"error": str(error)}), 400
+
+    name = user.get("name") or _answer_for_contact(
+        event["registration_form_schema"], answers, "name"
+    )
+    email = user.get("email") or _answer_for_contact(
+        event["registration_form_schema"], answers, "email"
+    )
+    try:
+        db.insert_event_registration(
+            event_id, user["id"], name, email, answers
+        )
+    except Exception:
+        db.get_db().rollback()
+        if user and db.user_has_event_registration(event_id, user["id"]):
+            return jsonify({"error": "You are already registered for this event."}), 409
+        app.logger.exception("Could not save event registration")
+        return jsonify({"error": "We could not save your registration. Please try again."}), 500
+    return jsonify({"message": event["registration_form_schema"].get("confirmation") or "Your registration has been recorded."})
+
+
+@app.route("/events/<int:event_id>/registrations")
+def event_registration_responses(event_id):
+    user = current_user()
+    if user is None:
+        return redirect("/signin")
+    if not user.get("is_organizer"):
+        abort(403)
+    event = db.get_owned_event(event_id, user["id"])
+    if event is None:
+        abort(404)
+    try:
+        schema = json.loads(event.get("registration_form_schema") or "null")
+    except (TypeError, ValueError):
+        schema = None
+    if not schema:
+        abort(404)
+    return render_template(
+        "general/form_responses.html",
+        event=event,
+        payload={"schema": schema, "responses": db.list_event_registrations(event_id)},
+    )
 
 
 # ---------- Google login ----------
 
 @app.route("/login/google")
 def google_login():
+    next_url = _safe_local_next(request.args.get("next"))
+    if next_url:
+        session["post_login_next"] = next_url
     redirect_uri = url_for("google_callback", _external=True)
     return oauth.google.authorize_redirect(redirect_uri)
 
@@ -1060,7 +1477,10 @@ def google_callback():
         name=info.get("name"),
         picture=info.get("picture"),
     )
+    next_url = _safe_local_next(session.pop("post_login_next", None))
     log_in(user_id)
+    if next_url:
+        return redirect(next_url)
     return after_login_redirect(user_id)
 
 
@@ -1093,18 +1513,23 @@ def _send_signup_code(email, name, password_hash):
     )
     send_html_email(
         email,
-        "Your EventHub verification code",
+        "Your OmniEvents verification code",
         "<div style=\"font-family:Arial,sans-serif;max-width:520px;margin:auto;color:#2b2520\">"
         "<h2>Verify your email</h2>"
-        "<p>Use this code to finish creating your EventHub account:</p>"
+        "<p>Use this code to finish creating your OmniEvents account:</p>"
         f"<p style=\"font-size:32px;font-weight:700;letter-spacing:8px\">{code}</p>"
         "<p>This code expires in 5 minutes. If you did not request it, you can ignore this email.</p>"
         "</div>",
     )
 
 
-def _signin_redirect(sign_up=False):
-    return redirect(url_for("signin", mode="sign_up") if sign_up else url_for("signin"))
+def _signin_redirect(sign_up=False, next_url=None):
+    safe_next = _safe_local_next(next_url)
+    return redirect(url_for(
+        "signin",
+        **({"mode": "sign_up"} if sign_up else {}),
+        **({"next": safe_next} if safe_next else {}),
+    ))
 
 
 @app.route("/signin", methods=["GET", "POST"])
@@ -1113,10 +1538,11 @@ def signin():
         return render_template("general/signin.html")
 
     action = request.form.get("auth_action")
+    next_url = _safe_local_next(request.form.get("next") or request.args.get("next"))
     email = request.form.get("email", "").strip().lower()
     if not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", email):
         flash("Enter a valid email address.", "error")
-        return _signin_redirect(action == "sign_up")
+        return _signin_redirect(action == "sign_up", next_url)
 
     if action == "sign_in":
         user = db.get_user_by_email(email)
@@ -1125,8 +1551,10 @@ def signin():
             user["password_hash"], password
         ):
             flash("Email or password is incorrect. You can also continue with Google.", "error")
-            return redirect("/signin")
+            return _signin_redirect(next_url=next_url)
         log_in(user["id"])
+        if next_url:
+            return redirect(next_url)
         return after_login_redirect(user["id"])
 
     if action != "sign_up":
@@ -1137,27 +1565,30 @@ def signin():
     confirm = request.form.get("password2", "")
     if not name or len(name) > 100:
         flash("Enter your name (up to 100 characters).", "error")
-        return _signin_redirect(sign_up=True)
+        return _signin_redirect(sign_up=True, next_url=next_url)
     if len(password) < 8:
         flash("Choose a password with at least 8 characters.", "error")
-        return _signin_redirect(sign_up=True)
+        return _signin_redirect(sign_up=True, next_url=next_url)
     if password != confirm:
         flash("The passwords do not match.", "error")
-        return _signin_redirect(sign_up=True)
+        return _signin_redirect(sign_up=True, next_url=next_url)
 
     existing_user = db.get_user_by_email(email)
     if existing_user and existing_user.get("password_hash"):
         flash("An account already uses that email. Please sign in instead.", "error")
-        return _signin_redirect(sign_up=True)
+        return _signin_redirect(sign_up=True, next_url=next_url)
 
     password_hash = generate_password_hash(password)
+    if next_url:
+        session["post_login_next"] = next_url
     try:
         _send_signup_code(email, name, password_hash)
     except Exception as error:
         db.delete_email_verification(email)
+        session.pop("post_login_next", None)
         app.logger.error("Could not send signup verification email: %s", error)
         flash("We couldn't send the verification email. Please try again shortly.", "error")
-        return _signin_redirect(sign_up=True)
+        return _signin_redirect(sign_up=True, next_url=next_url)
 
     session["pending_email"] = email
     flash("We sent a verification code to your email.", "success")
@@ -1185,7 +1616,10 @@ def verify():
             datetime.now(timezone.utc).isoformat(),
         )
         if status == "verified":
+            next_url = _safe_local_next(session.pop("post_login_next", None))
             log_in(user_id)
+            if next_url:
+                return redirect(next_url)
             return after_login_redirect(user_id)
         messages = {
             "invalid": "That code is incorrect. Please try again.",
