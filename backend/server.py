@@ -135,6 +135,7 @@ def normalize_event(row):
     cost_category = "free" if str(cost).strip().lower().startswith("free") else "paid"
 
     return {
+        "id": row.get("id"),
         "title": row.get("title") or "Untitled event",
         "location": row.get("location") or "Location not specified",
         "event_date": event_date.isoformat() if event_date else "",
@@ -614,11 +615,6 @@ def home():
 
 @app.route("/recommendation")
 def recommendation():
-    return redirect(url_for("recommended_events"))
-
-
-@app.route("/recommended_events")
-def recommended_events():
     user = current_user()
     if user is None:
         return redirect(url_for("signin"))
@@ -630,26 +626,14 @@ def recommended_events():
 
     if preference_query:
         try:
-            matches = find_relevant_events(
-                preference_query,
-                top_k=10,
-                min_similarity=-1.0,
-            )
+            matches = find_relevant_events(preference_query, top_k=10, min_similarity=-1.0)
             for match in matches:
                 event = normalize_event(match["event"])
                 event["similarity"] = match["score"]
                 events.append(event)
-        except (
-            subprocess.CalledProcessError,
-            subprocess.TimeoutExpired,
-            OSError,
-            json.JSONDecodeError,
-        ) as error:
+        except (subprocess.CalledProcessError, subprocess.TimeoutExpired, OSError, json.JSONDecodeError):
             search_error = True
-            if isinstance(error, subprocess.CalledProcessError):
-                app.logger.error("Recommended event search failed: %s", error.stderr or error)
-            else:
-                app.logger.exception("Recommended event search failed")
+            app.logger.exception("Recommended event search failed")
 
     return render_template(
         "general/recommendation.html",
@@ -657,6 +641,11 @@ def recommended_events():
         has_preferences=bool(preference_query),
         search_error=search_error,
     )
+
+
+@app.route("/recommended_events")
+def recommended_events():
+    return redirect(url_for("recommendation"))
 
 @app.route("/create-event", methods=["GET", "POST"])
 def create_event():

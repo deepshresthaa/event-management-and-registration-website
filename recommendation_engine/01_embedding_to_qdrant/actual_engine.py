@@ -1,5 +1,6 @@
 import argparse
 import json
+import math
 import sqlite3
 import sys
 import time
@@ -187,42 +188,39 @@ def search_events(query, top_k=3, min_similarity=MINIMUM_SIMILARITY):
     collection = _get_collection()
     _sync_missing_approved_events(collection)
     query_embedding = _get_embedding_model().embed_query(query)
-    approved_ids = collection.get(
+    stored = collection.get(
         where={"review_status": "approved"},
-        include=[],
-    )["ids"]
-    approved_count = len(approved_ids)
-    if not approved_count:
+        include=["metadatas", "documents", "embeddings"],
+    )
+    if not stored.get("ids"):
         return []
 
-    results = collection.query(
-        query_embeddings=[query_embedding],
-        n_results=min(top_k, approved_count),
-        where={"review_status": "approved"},
-        include=["metadatas", "documents", "distances"],
-    )
-
     matches = []
-    for metadata, document, distance in zip(
-        results["metadatas"][0],
-        results["documents"][0],
-        results["distances"][0],
+    query_norm = math.sqrt(sum(value * value for value in query_embedding))
+    for metadata, document, embedding in zip(
+        stored["metadatas"], stored["documents"], stored["embeddings"]
     ):
         event_json = metadata.get("event")
         if not event_json:
             raise ValueError("Chroma result is missing its event payload.")
 
+        event_norm = math.sqrt(sum(value * value for value in embedding))
+        score = (
+            sum(left * right for left, right in zip(query_embedding, embedding))
+            / (query_norm * event_norm)
+            if query_norm and event_norm
+            else 0.0
+        )
+
         matches.append({
             "event": json.loads(event_json),
-            "score": 1 - distance,
+            "score": score,
             "document": document,
         })
 
-    return [
-        match
-        for match in matches
-        if match["score"] >= min_similarity
-    ]
+    matches = [match for match in matches if match["score"] >= min_similarity]
+    matches.sort(key=lambda match: match["score"], reverse=True)
+    return matches[:top_k]
 
 
 def main():
