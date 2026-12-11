@@ -207,6 +207,26 @@ def find_relevant_events(query, top_k=3):
     return json.loads(completed.stdout)
 
 
+def sync_event_embedding(event_id, review_status):
+    completed = subprocess.run(
+        [
+            str(ENGINE_PYTHON),
+            str(ENGINE_SCRIPT),
+            "--sync-event",
+            str(event_id),
+            "--review-status",
+            review_status,
+        ],
+        cwd=ENGINE_DIR,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        check=True,
+        timeout=180,
+    )
+    return json.loads(completed.stdout)
+
+
 def event_page_args(status=None):
     status = status or request.args.get("status")
     query = request.args.get("q", "")
@@ -719,6 +739,32 @@ def admin_review_event(event_id):
     note = request.form.get("review_note", "").strip()[:1000] or None
     if not db.review_event(event_id, decision, admin["id"], note):
         abort(404)
+    try:
+        sync_event_embedding(event_id, decision)
+    except (
+        subprocess.CalledProcessError,
+        subprocess.TimeoutExpired,
+        OSError,
+        json.JSONDecodeError,
+    ) as error:
+        if isinstance(error, subprocess.CalledProcessError):
+            app.logger.error(
+                "Could not sync event %s search index after %s review: %s",
+                event_id,
+                decision,
+                error.stderr or error,
+            )
+        else:
+            app.logger.exception(
+                "Could not sync event %s search index after %s review.",
+                event_id,
+                decision,
+            )
+        flash(
+            f"Event submission {decision}, but its search index could not be updated.",
+            "error",
+        )
+        return redirect("/admin#events")
     flash(f"Event submission {decision}.", "success")
     return redirect("/admin#events")
 

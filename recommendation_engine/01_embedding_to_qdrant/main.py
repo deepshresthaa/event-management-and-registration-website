@@ -68,6 +68,30 @@ def create_embedding_text(event):
     )
 
 
+def event_to_payload(event):
+    """Convert a database row to the source shape expected by the web layer."""
+    return {
+        "id": event["id"],
+        "title": event.get("title"),
+        "location": event.get("location"),
+        "event_date": {
+            "start": event.get("event_start_date") or event.get("start_date"),
+            "end": event.get("event_end_date") or event.get("end_date"),
+        },
+        "registration_ends": event.get("registration_ends") or event.get("registration_deadline"),
+        "organizer": event.get("organizer"),
+        "cost": event.get("cost") or event.get("regular_price"),
+        "presence": event.get("presence") or event.get("participation_mode"),
+        "tags": _decode_json(event.get("tags")),
+        "description": event.get("description"),
+        "url_to_the_registration": event.get("url_to_the_registration"),
+        "image_url": event.get("image_url") or event.get("banner"),
+        "type": _decode_json(event.get("type")),
+        "event_url": event.get("event_url"),
+        "status": event.get("status"),
+    }
+
+
 def _load_events():
     """Load the same approved event rows shown by the website."""
     with sqlite3.connect(DATABASE_PATH) as connection:
@@ -83,27 +107,7 @@ def _load_events():
     ids = []
     for row in rows:
         event = dict(row)
-        event_payload = {
-            "id": event["id"],
-            "title": event.get("title"),
-            "location": event.get("location"),
-            "event_date": {
-                "start": event.get("event_start_date") or event.get("start_date"),
-                "end": event.get("event_end_date") or event.get("end_date"),
-            },
-            "registration_ends": event.get("registration_ends") or event.get("registration_deadline"),
-            "organizer": event.get("organizer"),
-            "cost": event.get("cost") or event.get("regular_price"),
-            "presence": event.get("presence") or event.get("participation_mode"),
-            "tags": _decode_json(event.get("tags")),
-            "description": event.get("description"),
-            "url_to_the_registration": event.get("url_to_the_registration"),
-            "image_url": event.get("image_url") or event.get("banner"),
-            "type": _decode_json(event.get("type")),
-            "event_url": event.get("event_url"),
-            "status": event.get("status"),
-        }
-        events.append(event_payload)
+        events.append(event_to_payload(event))
         documents.append(create_embedding_text(event))
         ids.append(str(event["id"]))
 
@@ -161,14 +165,22 @@ def main():
         client.delete_collection(COLLECTION_NAME)
     collection = client.create_collection(
         name=COLLECTION_NAME,
-        metadata={"hnsw:space": "cosine", "embedding_model": MODEL_NAME},
+        metadata={
+            "hnsw:space": "cosine",
+            "embedding_model": MODEL_NAME,
+            "review_status_filter_version": 1,
+        },
     )
     collection.add(
         ids=ids,
         embeddings=embeddings,
         documents=documents,
         metadatas=[
-            {"event": json.dumps(event, ensure_ascii=False)} for event in events
+            {
+                "event": json.dumps(event, ensure_ascii=False),
+                "review_status": "approved",
+            }
+            for event in events
         ],
     )
     print(f"Saved {collection.count()} event embeddings in {CHROMA_PATH}.")
