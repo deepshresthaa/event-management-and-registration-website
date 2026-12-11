@@ -175,12 +175,14 @@ def _sync_missing_approved_events(collection):
             time.sleep(SECONDS_BETWEEN_REQUESTS)
 
 
-def search_events(query, top_k=3):
+def search_events(query, top_k=3, min_similarity=MINIMUM_SIMILARITY):
     query = query.strip()
     if not query:
         raise ValueError("Search query cannot be empty.")
     if top_k < 1:
         raise ValueError("top_k must be at least 1.")
+    if not -1.0 <= min_similarity <= 1.0:
+        raise ValueError("min_similarity must be between -1 and 1.")
 
     collection = _get_collection()
     _sync_missing_approved_events(collection)
@@ -219,7 +221,7 @@ def search_events(query, top_k=3):
     return [
         match
         for match in matches
-        if match["score"] >= MINIMUM_SIMILARITY
+        if match["score"] >= min_similarity
     ]
 
 
@@ -236,12 +238,13 @@ def main():
         default="pending",
     )
     parser.add_argument("--top-k", type=int, default=3)
+    parser.add_argument("--min-similarity", type=float, default=MINIMUM_SIMILARITY)
     args = parser.parse_args()
 
     if args.sync_event is not None:
         result = sync_event_embedding(args.sync_event, args.review_status)
     else:
-        result = search_events(args.query, args.top_k)
+        result = search_events(args.query, args.top_k, args.min_similarity)
     print(json.dumps(result, ensure_ascii=False))
 
 

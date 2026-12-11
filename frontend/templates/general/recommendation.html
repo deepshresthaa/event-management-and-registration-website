@@ -1,26 +1,70 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Discover Events | OmniEvents</title>
+    <meta name="description" content="Events selected for you based on your saved interests and goals.">
+    <title>Recommended events | OmniEvents</title>
     <link rel="icon" type="image/png" href="{{ url_for('static', filename='general/resources/logo.png') }}">
-
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
     <link rel="stylesheet" href="{{ url_for('static', filename='general/css/base.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='general/css/components/navbar.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='general/css/events.css') }}">
 </head>
 <body>
-
     {% set active_page = 'recommended' %}
     {% include 'general/components/navbar.html' %}
 
-    <main>
-        <!-- hero, events, footer components will be included here later -->
-    </main>
+    <main class="events-page">
+        <section class="events-hero" aria-labelledby="recommendations-title">
+            <p class="events-hero__eyebrow">Picked for your interests</p>
+            <h1 id="recommendations-title">Events for <span>you.</span></h1>
+            <p class="events-hero__copy">The ten closest event matches based on your saved interests, skills, goals, categories, and participation modes.</p>
+            <div class="events-hero__meta">
+                <span class="events-hero__count">{{ events|length }}</span>
+                <span>recommended events</span>
+            </div>
+            <div class="events-hero__art" aria-hidden="true">
+                <span class="art-dot art-dot--one"></span>
+                <span class="art-dot art-dot--two"></span>
+                <span class="art-ring"></span>
+                <span class="art-star">âœ¦</span>
+            </div>
+        </section>
 
+        <section class="events-content" aria-label="Recommended events">
+            <div class="events-toolbar">
+                <div class="events-toolbar__heading">
+                    <p class="section-eyebrow">Your profile match</p>
+                    <h2>Top event matches</h2>
+                </div>
+            </div>
+
+            {% if not has_preferences %}
+            <div class="events-empty">
+                <h3>Set your preferences to get recommendations</h3>
+                <p>Choose your interests, skills, goals, event categories, and preferred ways to participate.</p>
+                <a class="event-card__link" href="{{ url_for('preferences') }}">Set preferences</a>
+            </div>
+            {% elif search_error %}
+            <div class="events-empty">
+                <h3>Recommendations are temporarily unavailable</h3>
+                <p>Please try again in a moment.</p>
+            </div>
+            {% elif events %}
+            <p class="results-summary">Showing the {{ events|length }} closest matches to your preferences.</p>
+            <div class="events-grid">
+                {% include 'general/components/event_cards.html' %}
+            </div>
+            {% else %}
+            <div class="events-empty">
+                <h3>No approved events are available yet</h3>
+                <p>Check back after more events are added.</p>
+            </div>
+            {% endif %}
+        </section>
+    </main>
 </body>
 </html>
+

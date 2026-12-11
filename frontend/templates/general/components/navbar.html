@@ -9,7 +9,7 @@
 
     <!-- Middle: main links -->
     <nav class="navbar__links" aria-label="Main">
-      <a href="/recommendation"
+      <a href="/recommended_events"
          class="navbar__link {% if active_page == 'recommended' %}is-active{% endif %}">Recommended</a>
       <a href="/upcoming"
          class="navbar__link {% if active_page == 'upcoming' %}is-active{% endif %}">Upcoming</a>
@@ -73,7 +73,7 @@
 
   <div class="navbar__mobile-menu" id="navbar-mobile-menu" hidden>
     <nav class="navbar__mobile-links" aria-label="Mobile main navigation">
-      <a href="/recommendation" class="navbar__link {% if active_page == 'recommended' %}is-active{% endif %}">Recommended</a>
+      <a href="/recommended_events" class="navbar__link {% if active_page == 'recommended' %}is-active{% endif %}">Recommended</a>
       <a href="/upcoming" class="navbar__link {% if active_page == 'upcoming' %}is-active{% endif %}">Upcoming</a>
       <a href="/events" class="navbar__link {% if active_page == 'events' %}is-active{% endif %}">Events</a>
       {% if current_user and current_user.is_admin %}<a href="/admin" class="navbar__link">Admin review</a>{% endif %}

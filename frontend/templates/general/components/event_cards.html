@@ -37,6 +37,9 @@
         <div class="event-card__details">
             <span class="event-card__cost">{{ event.cost }}</span>
             {% if event.organizer %}<span class="event-card__organizer">By {{ event.organizer }}</span>{% endif %}
+            {% if event.similarity is defined %}
+            <span class="event-card__similarity">Cosine similarity: {{ "%.3f"|format(event.similarity) }}</span>
+            {% endif %}
         </div>
         {% if event.tags %}
         <div class="event-card__tags" aria-label="Event tags">

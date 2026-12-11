@@ -203,7 +203,7 @@ def load_events():
         rows = json.load(event_file)
     return [normalize_event(row) for row in rows]
 
-def find_relevant_events(query, top_k=3):
+def find_relevant_events(query, top_k=3, min_similarity=0.4):
     completed = subprocess.run(
         [
             str(ENGINE_PYTHON),
@@ -212,6 +212,8 @@ def find_relevant_events(query, top_k=3):
             query,
             "--top-k",
             str(top_k),
+            "--min-similarity",
+            str(min_similarity),
         ],
         cwd=ENGINE_DIR,
         capture_output=True,
@@ -221,6 +223,61 @@ def find_relevant_events(query, top_k=3):
         timeout=180,
     )
     return json.loads(completed.stdout)
+
+
+PREFERENCE_SECTION_LABELS = {
+    "interests": "Topics of interest",
+    "skills": "Skills and expertise",
+    "goals": "Learning and career goals",
+    "event_categories": "Preferred event categories",
+    "participation_mode": "Preferred participation modes",
+}
+PREFERENCE_VALUE_LABELS = {
+    "ai-ml": "Artificial Intelligence and Machine Learning",
+    "web-app-dev": "Web and App Development",
+    "cybersecurity-networking": "Cybersecurity and Networking",
+    "entrepreneurship-business": "Entrepreneurship and Business",
+    "design-creativity-media": "Design, Creativity and Digital Media",
+    "programming": "Programming and Software Development",
+    "data-science": "Data Science and Analytics",
+    "ai-ml-cv": "Artificial Intelligence, Machine Learning and Computer Vision",
+    "ui-ux-design": "UI/UX and Graphic Design",
+    "communication-leadership": "Communication, Leadership and Management",
+    "learn-skills": "Learning new skills and gaining knowledge",
+    "build-projects": "Building projects and gaining practical experience",
+    "hackathons-competitions": "Participating in hackathons and competitions",
+    "internships-jobs": "Finding internships and job opportunities",
+    "networking": "Networking and connecting with professionals",
+    "workshops": "Workshops and Training Sessions",
+    "hackathons": "Hackathons and Coding Competitions",
+    "seminars": "Seminars, Webinars and Conferences",
+    "meetups": "Networking Events and Meetups",
+    "community": "Community, Volunteering and Social Events",
+    "online": "Online Events",
+    "offline": "Offline and In-person Events",
+    "hybrid": "Hybrid Events",
+    "international": "International Events, including online events",
+    "no-preference": "Open to all participation modes",
+}
+
+
+def format_preferences_for_embedding(preferences):
+    sections = []
+    for field, label in PREFERENCE_SECTION_LABELS.items():
+        values = preferences.get(field) or []
+        if isinstance(values, str):
+            values = [values]
+        readable_values = [
+            PREFERENCE_VALUE_LABELS.get(
+                str(value).strip().lower(),
+                str(value).strip().replace("-", " ").replace("_", " "),
+            )
+            for value in values
+            if str(value).strip()
+        ]
+        if readable_values:
+            sections.append(f"{label}: {', '.join(readable_values)}.")
+    return "\n".join(sections)
 
 
 def sync_event_embedding(event_id, review_status):
@@ -557,7 +614,49 @@ def home():
 
 @app.route("/recommendation")
 def recommendation():
-    return render_template("general/recommendation.html")
+    return redirect(url_for("recommended_events"))
+
+
+@app.route("/recommended_events")
+def recommended_events():
+    user = current_user()
+    if user is None:
+        return redirect(url_for("signin"))
+
+    preferences = db.get_preferences(user["id"])
+    preference_query = format_preferences_for_embedding(preferences)
+    events = []
+    search_error = False
+
+    if preference_query:
+        try:
+            matches = find_relevant_events(
+                preference_query,
+                top_k=10,
+                min_similarity=-1.0,
+            )
+            for match in matches:
+                event = normalize_event(match["event"])
+                event["similarity"] = match["score"]
+                events.append(event)
+        except (
+            subprocess.CalledProcessError,
+            subprocess.TimeoutExpired,
+            OSError,
+            json.JSONDecodeError,
+        ) as error:
+            search_error = True
+            if isinstance(error, subprocess.CalledProcessError):
+                app.logger.error("Recommended event search failed: %s", error.stderr or error)
+            else:
+                app.logger.exception("Recommended event search failed")
+
+    return render_template(
+        "general/recommendation.html",
+        events=events,
+        has_preferences=bool(preference_query),
+        search_error=search_error,
+    )
 
 @app.route("/create-event", methods=["GET", "POST"])
 def create_event():
